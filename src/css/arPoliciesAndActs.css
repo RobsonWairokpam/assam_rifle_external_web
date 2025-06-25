@@ -1,0 +1,4 @@
+/* In your global stylesheet or component CSS */
+.bg-press-release {
+  background-image: url('/images/policy.png');
+}
