@@ -2,117 +2,115 @@ import React, { useRef } from "react";
 import { useQueryARNews } from "../useHook/query/useQueryARNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AiOutlineRight } from "react-icons/ai";
 
 const ARNewsContent = () => {
   const { data, isLoading, isError, error } = useQueryARNews();
   const navigate = useNavigate();
   const { t } = useTranslation();
-   const marqueeRef = useRef(null);
+  const marqueeRef = useRef(null);
   return (
-    <section className="bg-black text-white py-16 px-6 md:px-12 flex flex-col md:flex-row gap-12 border-t border-white/20">
-      {/* News Block */}
-      {/* Mission Statement */}
-      <div className="flex flex-1 flex-col align-items-center justify-center">
-        <p className="text-yellow-400 uppercase tracking-widest mb-4">
-          {t("news")} 
-          {/* <span className="text-yellow-400">―</span> */}
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-          AR &nbsp; News
-          <br />
-          Update <br />
-          <span className="text-yellow-400">―</span>
-        </h1>
-        <p
-          onClick={() => navigate("/ar-news")}
-          className="text-yellow-400 text-lg font-semibold mt-4 cursor-pointer hover:text-emerald-400  hover:underline"
-        >
-          {t("readMore")}
-          {/* <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1" /> */}
-        </p>
-
-        {/* Static News Items */}
-      </div>{" "}
-      <div className="flex-1 md:px-20">
-        <p className="text-yellow-400 text-2xl uppercase tracking-widest mb-4">
-          {t("latest")}
-        </p>
-        {isLoading ? (
-          <div className="w-full text-center my-10">
-            <div className="flex flex-col justify-center items-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-              <p className="text-gray-500">{t("loading")}</p>
-            </div>
-          </div>
-        ) : isError ? (
-          <>{error?.message}</>
-        ) : (
-          <div className="mt-6 space-y-6 max-h-[300px] overflow-auto">
-            <marquee
-              ref={marqueeRef}
-              behavior="scroll"
-              direction="up"
-              scrollamount="6"
-              onMouseOver={() =>
-                marqueeRef.current && marqueeRef.current.stop()
-              }
-              onMouseOut={() =>
-                marqueeRef.current && marqueeRef.current.start()
-              }
-              className=" text-[clamp(0.75rem,1.5vw,1rem)]"
-              // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+    <section className="text-white py-10 px-4 md:px-4 border-t border-white/20">
+      <div className=" mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
+        {/* Left Section: Featured Article */}
+        <div className="md:col-span-8 bg-bgOffWhite ">
+          <div className="bg-blue-900  overflow-hidden shadow-md hover:shadow-xl transition">
+            <img
+              src="/images/join-assam-rifles.jpg"
+              alt={t(`joinAssamRifles`)}
+              className="w-full h-[420px] object-cover object-center"
+            />
+            <div
+              className="p-2 cursor-pointer"
+              onClick={() => navigate("/join-assam-rifles")}
             >
-            {data?.rData?.newsList?.map((news, index) => {
-              return (
-                <div
-                  key={index}
-                  className="border-b  border-gray-700 pb-4 cursor-pointer  hover:underline text-start"
-                  onClick={() => {
-                    window.open(news?.navigate_url, "_blank");
-                  }}
-                >
-                  <h3 className="text-xl font-semibold text-white">
-                    {news?.subject !== "NA" ? news?.subject : "No Title"}
-                  </h3>
-                  <p className="text-sm text-gray-400">{news?.date_uploaded}</p>
-                  <p className="text-gray-300 mt-2">{news?.details}</p>
-                </div>
-              );
-            })}
-            </marquee>
-            {/* {staticNews.slice(0, 3).map((news, index) => (
-            <div key={index} className="border-b border-gray-700 pb-4">
-              <h3 className="text-xl font-semibold text-white">{news.title}</h3>
-              <p className="text-sm text-gray-400">{news.date}</p>
-              <p className="text-gray-300 mt-2">{news.summary}</p>
+              <h3 className="text-xl font-semibold text-white mb-1">
+                {t(`joinAssamRifles`)}
+              </h3>
+              {/* <p className="text-gray-300 text-sm">{item.summary}</p> */}
+              <p className="text-yellow-300 text-sm mt-1 hover:underline">
+                {t("readMore")}
+              </p>
             </div>
-          ))} */}
           </div>
-        )}
-      </div>{" "}
+        </div>
+
+        {/* Right Section: Latest News */}
+        <div className="md:col-span-4 border bg-bgOffWhite ">
+          <div className="flex flex-row items-center justify-between p-2 px-3  bg-blue-900">
+            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+              {t("latest")} Notifications
+            </p>
+            {/* <AiOutlineForward className="text-white" /> */}
+            <AiOutlineRight
+              className="text-white cursor-pointer "
+              onClick={() => navigate("/")}
+            />
+          </div>
+
+          {isLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className="text-gray-500">{t("loading")}</p>
+              </div>
+            </div>
+          ) : isError ? (
+            <>{error?.message}</>
+          ) : (
+            <div className="h-[400px] px-4 overflow-hidden relative">
+              <marquee
+                ref={marqueeRef}
+                behavior="scroll"
+                direction="up"
+                scrollamount="4"
+                onMouseOver={() => marqueeRef.current?.stop()}
+                onMouseOut={() => marqueeRef.current?.start()}
+                className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px]"
+              >
+                {data?.rData?.newsList?.map((news, index) => (
+                  <div
+                    key={index}
+                    className="border-b border-gray-700 pb-4 cursor-pointer hover:underline text-start"
+                    onClick={() => window.open(news?.navigate_url, "_blank")}
+                  >
+                    <h3 className="text-lg font-semibold  text-[#0b2e1d] dark:text-gray-300">
+                      {news?.subject !== "NA" ? news.subject : "No Title"}
+                    </h3>
+                    <p className="text-sm text-[#0b2e1d] dark:text-gray-300">
+                      {news?.date_uploaded}
+                    </p>
+                    <p className=" text-[#0b2e1d] dark:text-gray-300 mt-2">{news?.details}</p>
+                  </div>
+                ))}
+              </marquee>
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   );
 };
 
 export default ARNewsContent;
 
-const staticNews = [
-  {
-    title: "CBI Cracks Major Cyber Fraud Case",
-    date: "May 28, 2025",
-    summary:
-      "CBI successfully dismantled a large-scale cyber fraud ring operating across multiple states.",
-  },
-  {
-    title: "New Training Program for Officers",
-    date: "May 15, 2025",
-    summary:
-      "CBI launches an advanced training module focused on digital forensics and cybercrime prevention.",
-  },
-  {
-    title: "Inter-State Operation Nets Key Suspect",
-    date: "April 30, 2025",
-    summary:
-      "Joint operation led to the arrest of a fugitive involved in high-profile economic offences.",
-  },
-];
+// const staticNews = [
+//   {
+//     title: "CBI Cracks Major Cyber Fraud Case",
+//     date: "May 28, 2025",
+//     summary:
+//       "CBI successfully dismantled a large-scale cyber fraud ring operating across multiple states.",
+//   },
+//   {
+//     title: "New Training Program for Officers",
+//     date: "May 15, 2025",
+//     summary:
+//       "CBI launches an advanced training module focused on digital forensics and cybercrime prevention.",
+//   },
+//   {
+//     title: "Inter-State Operation Nets Key Suspect",
+//     date: "April 30, 2025",
+//     summary:
+//       "Joint operation led to the arrest of a fugitive involved in high-profile economic offences.",
+//   },
+// ];

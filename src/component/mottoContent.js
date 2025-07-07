@@ -4,7 +4,8 @@ import React from "react";
 const MottoContent = ({t}) => {
   // const{t}=useTranslation()
   return (
-    <section className="bg-black text-white py-16 px-6 md:px-12  flex flex-col md:flex-row gap-12">
+    <section className="bg-transparent
+     text-white py-16 px-6 md:px-12  flex flex-col md:flex-row gap-12">
       {/* Motto */}
       <div className="flex-1">
         <p className="text-yellow-400 uppercase tracking-widest mb-4">

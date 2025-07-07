@@ -581,7 +581,6 @@
   "FAQ": "FAQ",
   "FAQS": "FAQS",
   "Right To Information": "Right To Information",
-  "RTI": "RTI",
   "Honours & Awards": "Honours & Awards",
   "Awards": "Awards",
   "CSOC": "CSOC",
@@ -645,6 +644,14 @@
   "DhaiMurtiPageP1":"During the World War II, troops of 2 Lakhimpur Battalion (now 2 Assam Rifles) were deployed along the Indo-Burma border with the British Indian Gorkhas. The war witnessed an onslaught by the mighty Japanese Army in Burma, which resulted in major infiltration of injured and marooned refugees in India through the Indo-Burma border.",
   "DhaiMurtiPageP2":"The Second Lakhimpur Battalion rose to the occasion and carried out massive evacuation and provided relief to the distressed Burmese refugees, tea planters, and injured troops of the British Army against all odds and adverse conditions. Poorly clad, trekking for months, suffering from diarrhea, dehydration, malnutrition, and malaria, and hounded by the Japanese snipers, these Burmese people were provided with succor and hope by the gallant men of the Assam Rifles.",
   "DhaiMurtiPageP3":"To acknowledge the selfless role of the Force, the Burmese government, the corporation of tea planters, and hundreds of locals collected donations and presented a sum of money to the Battalion, with which a beautiful silver trophy was carved depicting an Assam Rifles soldier assisting a lady and carrying her child, epitomizing the humanitarian effort by the Force. The trophy is fondly named as Dhai Murti and now is an insignia of grit, determination, and selfless service of the Force. The trophy is not a mere symbol of good work but also the face of Assam Rifles from which the entire Force draws inspiration.",
-  "DhaiMurtiPageP4":"In the modern era, the statue signifies the bonding and close relationship of the personnel of the Force with the locals of North East. Be it providing a sense of security against insurgents, assistance during natural calamities, or help in community building, the Assam Rifles true to its insignia, The Dhai Murti stands with the people of North East thereby living to its motto Friends of the North East and Sentinels of the North East."
+  "DhaiMurtiPageP4":"In the modern era, the statue signifies the bonding and close relationship of the personnel of the Force with the locals of North East. Be it providing a sense of security against insurgents, assistance during natural calamities, or help in community building, the Assam Rifles true to its insignia, The Dhai Murti stands with the people of North East thereby living to its motto Friends of the North East and Sentinels of the North East.",
+  "publication": "Publications",
+  "organization": "Organization",
+  "atrc": "ATRC",
+  "opAcheivement": "Operational Achievements",
+ "website_visitor": "Website Visitor",
+ "ar_managed_by":"Assam Rifles Website Managed by",
+ "web_oned_provided":"Website Content Owned and Provided by Assam Rifles",
+ "WelcometoArWeb": "Welcome to Assam Rifles Website"
 
 }

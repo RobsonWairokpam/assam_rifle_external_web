@@ -1,108 +1,214 @@
-import React, { use, useRef } from "react";
+import React, { useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { useQueryNews } from "../useHook/query/useQueryNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AiOutlineForward, AiOutlineRight } from "react-icons/ai";
 
 const NewsContent = () => {
-  const lang = localStorage.getItem("language");
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
   const marqueeRef = useRef(null);
+  const marqueeRefAcheivement = useRef(null);
 
   const navigate = useNavigate();
 
   return (
-    <section className="bg-black text-white py-16 px-6 md:px-12 flex flex-col md:flex-row gap-12 border-t border-white/20">
-      {/* News Block */}
-      <div className="flex flex-1 flex-col align-items-center justify-center">
-        <p className="text-yellow-400 uppercase tracking-widest mb-4">
-          {/* <span className="text-yellow-400">―</span> */}
-          {t("news")}
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-          News
-          <br />
-          Update
-        </h1>
-        <span className="text-yellow-400 text-5xl">―</span>
-        <p
-          onClick={() => navigate("/news")}
-          className="text-yellow-400 text-lg font-semibold mt-4 cursor-pointer hover:text-emerald-400 hover:underline "
-        >
-          {t("readMore")}
-          {/* <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1" /> */}
-        </p>
-
-        {/* Static News Items */}
-      </div>
-
-      {/* Mission Statement */}
-      <div className="flex-1 md:px-20">
-        <p className="text-yellow-400 text-2xl uppercase tracking-widest mb-4">
-          {t("latest")}
-        </p>
-        {isLoading ? (
-          <div className="w-full text-center my-10">
-            <div className="flex flex-col justify-center items-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-              <p className="text-gray-300">{t("loading")}</p>
-            </div>
+    <section className=" dark:bg-gray-800 py-10 px-4 md:px-4 flex flex-col md:flex-row gap-12 border-t border-white/20">
+      <div className="grid grid-cols-12 gap-4">
+        {/* News Section */}
+        <div className=" dark:bg-gray-800 flex-1 col-span-12 md:col-span-12 bg-bgOffWhite lg:col-span-3 border">
+          <div className="flex flex-row items-center justify-between p-2 px-3  bg-blue-900">
+            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+              {t("latest")} {t("news")}
+            </p>
+            {/* <AiOutlineForward className="text-white" /> */}
+            <AiOutlineRight
+              className="text-white cursor-pointer "
+              onClick={() => navigate("/news")}
+            />
           </div>
-        ) : isError ? (
-          <>{error?.message}</>
-        ) : (
-          <div className="mt-6 space-y-6 max-h-[300px] overflow-auto">
+
+          {isLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dark:text-gray-300">
+                  {t("loading")}
+                </p>
+              </div>
+            </div>
+          ) : isError ? (
+            <>{error?.message}</>
+          ) : (
+            <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
+              <marquee
+                ref={marqueeRef}
+                behavior="scroll"
+                direction="up"
+                scrollamount="6"
+                onMouseOver={() =>
+                  marqueeRef.current && marqueeRef.current.stop()
+                }
+                onMouseOut={() =>
+                  marqueeRef.current && marqueeRef.current.start()
+                }
+                className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
+                // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+              >
+                {data?.rData?.newsList?.map((news, index) => (
+                  <div
+                    key={index}
+                    className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                    onClick={() => window.open(news?.navigate_url, "_blank")}
+                  >
+                    <h3 className="text-xl font-semibold text-[#0b2e1d] dark:text-white">
+                      {news?.details !== "NA" ? news?.details : "No Title"}
+                    </h3>
+                    <p className="text-sm text-[#0b2e1d] dark:text-gray-400">
+                      {news?.date_uploaded}
+                    </p>
+                    <p className="dark:text-gray-300 text-[#0b2e1d] mt-2">
+                      {news?.subject}
+                    </p>
+                  </div>
+                ))}
+              </marquee>
+            </div>
+          )}
+        </div>
+        {/* History Section */}
+        <div className="col-span-12 md:col-span-12 lg:col-span-6 bg-bgOffWhite">
+          <div className="flex flex-1 flex-col align-items-center  max-h-[450px] overflow-auto text-justify p-4">
+            <h6 className=" text-[#0b2e1d]   font-bold leading-tight text-2xl ">
+              {t("historyTitle")}
+              {/* <span className="text-yellow-400">―</span> */}
+            </h6>
+            <br />
+            <p className=" tracking-widest text-[#0b2e1d] dark:text-gray-400 ">
+              {/* <span className="text-yellow-400">―</span> */}
+              {t("historyParagraph1")} &nbsp;
+              <span
+                className="text-blue-400 hover:underline cursor-pointer"
+                onClick={() => navigate("/history")}
+              >
+                {t("readMore")}...
+              </span>
+            </p>
+
+            {/* Static News Items */}
+          </div>{" "}
+        </div>
+        {/* Latest News Section */}
+        <div className=" dark:bg-gray-800 flex-1 col-span-12 md:col-span-12 bg-bgOffWhite lg:col-span-3 border">
+          <div className="flex flex-row items-center justify-between p-2 px-3 bg-blue-900">
+            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+              {t("opAcheivement")}
+            </p>
+             <AiOutlineRight
+              className="text-white cursor-pointer "
+              onClick={() => navigate("/operation-achievement")}
+            />
+          </div>
+
+          {/* {isLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dar:text-gray-300">
+                  {t("loading")}
+                </p>
+              </div>
+            </div>
+          ) : isError ? (
+            <>{error?.message}</>
+          ) : ( */}
+          <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
             <marquee
-              ref={marqueeRef}
+              ref={marqueeRefAcheivement}
               behavior="scroll"
               direction="up"
               scrollamount="6"
               onMouseOver={() =>
-                marqueeRef.current && marqueeRef.current.stop()
+                marqueeRefAcheivement.current &&
+                marqueeRefAcheivement.current.stop()
               }
               onMouseOut={() =>
-                marqueeRef.current && marqueeRef.current.start()
+                marqueeRefAcheivement.current &&
+                marqueeRefAcheivement.current.start()
               }
-              className="leading-none"
+              className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
               // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
             >
-              {" "}
-              {data?.rData?.newsList?.map((news, index) => {
-                return (
-                  // <div className="space-y-4 px-4 pt-1 pb-2">
-                    <div
-                      key={index}
-                      className="h-full border-b  border-gray-700 pb-4 cursor-pointer text-start hover:underline "
-                      onClick={() => {
-                        window.open(news?.navigate_url, "_blank");
-                      }}
-                    >
-                      <h3 className="text-xl font-semibold text-white">
-                        {news?.details !== "NA" ? news?.details : "No Title"}
-                      </h3>
-                      <p className="text-sm text-gray-400">
-                        {news?.date_uploaded}
-                      </p>
-                      <p className="text-gray-300 mt-2">{news?.subject}</p>
-                    </div>
-                  // </div>
-                );
-              })}
+              {opsAcheivement.map((news, index) => (
+                <div
+                  key={index}
+                  className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                  onClick={() => window.open(news?.navigate_url, "_blank")}
+                >
+                  <h3 className="text-xl font-semibold text-[#0b2e1d] dark:text-white">
+                    {news?.details !== "NA" ? news?.details : "No Title"}
+                  </h3>
+                  <p className="text-sm text-[#0b2e1d] dark:text-gray-400">
+                    {news?.date_uploaded}
+                  </p>
+                  <p className="dark:text-gray-300 text-[#0b2e1d] mt-2">
+                    {news?.subject}
+                  </p>
+                </div>
+              ))}
             </marquee>
-
-            {/* {staticNews.slice(0, 3).map((news, index) => (
-            <div key={index} className="border-b border-gray-700 pb-4">
-              <h3 className="text-xl font-semibold text-white">{news.title}</h3>
-              <p className="text-sm text-gray-400">{news.date}</p>
-              <p className="text-gray-300 mt-2">{news.summary}</p>
-            </div>
-          ))} */}
           </div>
-        )}
+          {/* )} */}
+        </div>
       </div>
     </section>
   );
 };
 
 export default NewsContent;
+
+const opsAcheivement = [
+  {
+    details: "Operation All Clear",
+    date_uploaded: "2023-10-01",
+    subject: "Successful completion of Operation All Clear",
+    navigate_url: "https://example.com/operation-all-clear",
+  },
+  {
+    details: "Operation Blue Sky",
+    date_uploaded: "2023-09-15",
+    subject: "Launch of Operation Blue Sky",
+    navigate_url: "https://example.com/operation-blue-sky",
+  },
+  {
+    details: "Operation Green Shield",
+    date_uploaded: "2023-08-20",
+    subject: "Initiation of Operation Green Shield",
+    navigate_url: "https://example.com/operation-green-shield",
+  },
+  {
+    details: "Operation Red Dawn",
+    date_uploaded: "2023-07-10",
+    subject: "Successful completion of Operation Red Dawn",
+    navigate_url: "https://example.com/operation-red-dawn",
+  },
+  {
+    details: "Operation Silver Shield",
+    date_uploaded: "2023-06-05 ",
+    subject: "Launch of Operation Silver Shield",
+    navigate_url: "https://example.com/operation-silver-shield",
+  },
+  {
+    details: "Operation Golden Eagle",
+    date_uploaded: "2023-05-25    ",
+    subject: "Successful completion of Operation Golden Eagle",
+    navigate_url: "https://example.com/operation-golden-eagle",
+  },
+  {
+    details: "Operation Silver Arrow",
+    date_uploaded: "2023-04-15",
+    subject: "Launch of Operation Silver Arrow",
+    navigate_url: "https://example.com/operation-silver-arrow",
+  },
+];

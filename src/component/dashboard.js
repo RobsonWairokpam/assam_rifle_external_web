@@ -13,6 +13,8 @@ import { useSelector } from "react-redux";
 import DiscoverySection from "./discoverySection";
 import DaiMurtiContent from "./daiMurtiContent";
 import ConnectingARSection from "./connectingARContent";
+import SlidingCards from "./slidingCardsContentA";
+import SlidingCardsB from "./slidingCordsContentB";
 // import DaiMurti from "./daiMurti";
 
 const images = Array.from({ length: 10 }).map(
@@ -31,18 +33,20 @@ const Dashboard = () => {
 
   return (
     <div className="w-full relative overflow-hidden select-none bg-transparent ">
-      <MainContain t={t} />
-      <MottoContent t={t} />
+      <MainContain images={images} t={t} />
+      {/* <MottoContent t={t} /> */}
       <NewsContent />
-      <Carousel images={images} t={t} />
+      <SlidingCards/>
+      {/* <Carousel images={images} t={t} /> */}
       <ARNewsContent />
-      <ConnectingARSection />
+      <SlidingCardsB/>
+      {/* <ConnectingARSection />
       <UseInfoContent />
       <HistoryContent />
       <HeroContent />
       <DaiMurtiContent />
       <DiscoverySection />
-      <ElwinSection />
+      <ElwinSection /> */}
     </div>
   );
 };

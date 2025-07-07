@@ -49,7 +49,7 @@ const DirectorGenerals = () => {
 
   return (
     // <div className="flex flex-col min-h-screen bg-gradient-to-r from-[#97907b] via-[#bac0c4] to-[#d8c497]">
-    <div className="flex flex-col min-h-screen bg-gray-900">
+    <div className="flex flex-col min-h-screen">
       <main className="flex-1">
         <div className="max-w-6xl w-full mx-auto  py-8">
           <div className="w-full mb-8 rounded-xl overflow-hidden shadow-lg">
@@ -60,8 +60,8 @@ const DirectorGenerals = () => {
               className="w-full h-[480px] object-cover object-center bg-center"
             />
           </div>
-          <div className="bg-gray-700 p-4">
-            <h1 className="text-4xl font-bold text-center text-yellow-400 mb-8 relative after:content-[''] after:absolute after:bottom-[-0.8rem] after:left-1/2 after:-translate-x-1/2 after:w-24 after:h-1 after:bg-[#3b5998]">
+          <div className="bg-gray-200 p-4">
+            <h1 className="text-4xl font-bold text-center text-[#0b2e1d] mb-8 relative after:content-[''] after:absolute after:bottom-[-0.8rem] after:left-1/2 after:-translate-x-1/2 after:w-24 after:h-1 after:bg-[#294278]">
               {t("Director Generals")}
             </h1>
 
@@ -69,8 +69,8 @@ const DirectorGenerals = () => {
               {loading ? (
                 <div className="w-full text-center my-10">
                   <div className="flex flex-col justify-center items-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-                    <p className="text-gray-200">{t("loading")}</p>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+                    <p className="text-gray-900">{t("loading")}</p>
                   </div>
                 </div>
               ) : error ? (

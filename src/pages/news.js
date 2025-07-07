@@ -20,7 +20,7 @@ const News = () => {
       ></div>
 
       {/* Page Content */}
-      <div className="container mt-5 md:mt-10 mx-auto  py-8 bg-gray-900">
+      <div className="container mt-5 md:mt-10 mx-auto  py-8 ">
         <div className="flex justify-center">
           <h1 className="text-4xl font-bold mb-8 text-yellow-400">
             {t("whatsNew")}

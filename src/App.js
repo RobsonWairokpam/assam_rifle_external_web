@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./component/header";
 import Footer from "./component/footer";
 import Dashboard from "./component/dashboard";
-import { Provider } from "react-redux";
+import { Provider, useSelector } from "react-redux";
 import { store } from "./redux/store";
 import "../src/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -384,7 +384,7 @@ function AppRoutes() {
           // />
         }
       />
-        <Route
+      <Route
         path="/cyber-security"
         element={
           // <ProtectedRoute
@@ -683,12 +683,27 @@ function AppRoutes() {
     </Routes>
   );
 }
+
+const ThemeHandler = () => {
+  const darkMode = useSelector((state) => state.theme.darkMode);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
+  return null;
+};
 const App = () => {
   const queryClient = new QueryClient();
   return (
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
         <BrowserRouter>
+          <ThemeHandler />
           <VisitorTracker />
           <AppRoutes />
         </BrowserRouter>

@@ -17,7 +17,7 @@ const LoadingScreen = () => (
   //     />
   //   </div>
 
-  <div className="fixed inset-0 flex items-center justify-center bg-gray-900 z-50 perspective-[1000px] bg-[url('/images/darkBg.jpg')] bg-no-repeat bg-center bg-[length:100%_100%] ">
+  <div className="fixed inset-0 flex items-center justify-center bg-[#07641C] z-50 perspective-[1000px] bg-[url('/images/bg01.jpg')] bg-no-repeat bg-center bg-[length:100%_100%] ">
     <img
       src="/docs/compressedimages/184.webp"
       alt="Loading..."
