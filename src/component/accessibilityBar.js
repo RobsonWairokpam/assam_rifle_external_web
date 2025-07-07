@@ -16,8 +16,17 @@ const AccessibilityBar = () => {
   const handleLanguageChange = useCallback(
     (e) => {
       const newLanguage = e.target.value;
-      dispatch(setLanguage(newLanguage));
-      i18n.changeLanguage(newLanguage);
+
+      const confirmed = window.confirm(
+        `Do you want to switch to ${
+          newLanguage === "en" ? "English" : "Hindi"
+        }?`
+      );
+
+      if (confirmed) {
+        dispatch(setLanguage(newLanguage));
+        i18n.changeLanguage(newLanguage);
+      }
     },
     [dispatch, i18n]
   );
@@ -31,9 +40,7 @@ const AccessibilityBar = () => {
       {/* Outer Container */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-800   space-y-2 md:space-y-0">
         {/* Left - Welcome */}
-        <div className=" whitespace-nowrap px-4">
-          {t("WelcometoArWeb")}
-        </div>
+        <div className=" whitespace-nowrap px-4">{t("WelcometoArWeb")}</div>
 
         {/* Right - Controls */}
         <div className="flex  px-4 bg-gray-700 flex-wrap md:flex-nowrap items-center gap-2 text-xs md:text-sm   w-full md:w-auto">
@@ -97,7 +104,7 @@ const AccessibilityBar = () => {
             href="/site-map"
             className="hover:underline hover:text-gray-400 text-gray-100"
           >
-           {t("siteMap")}
+            {t("siteMap")}
           </a>
           {/* <span className="hidden md:inline">|</span> */}
           {/* <a href="/feedback" className="hover:underline">
