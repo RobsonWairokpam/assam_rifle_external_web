@@ -168,16 +168,21 @@ const Header = () => {
             : "opacity-0 -translate-y-4 h-0 overflow-hidden"
         }`}
       >
-        <div className="bg-[url('/images/rlogo032.png')]  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-between items-center px-2 md:px-3 py-2">
+        <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-between items-center px-2 md:px-3 ">
           {/* Logos */}
-          <div className="flex justify-between items-center w-full md:w-auto mb-2 md:mb-0">
-            {/* <Logo
-              src="/docs/compressedimages/184.png"
-              alt="Right Logo"
-              windowWidth={windowWidth}
-            /> */}
+          <div className="text-white hidden md:hidden lg:block"></div>
+          <div className="flex  flex-col justify-between mb-20   lg:absolute  items-center h-[30px] w-full md:w-auto  ">
+            <img
+              src="images/icons/arlogo.png"
+              alt="Left Logo"
+              className="h-[70px] md:h-[110px] lg:h-[125px]"
+              // windowWidth={windowWidth}
+            />
+            <p className="text-white hidden md:hidden lg:block">Assam Rifles</p>
+          </div>
+          <div className="hidden  md:flex lg:flex md:justify-end  lg:justify-end items-center w-full md:w-auto mb-2 md:mb-0">
             <Logo
-              src="images/leftLogioHeader.png"
+              src="images/icons/sigsSmall.gif"
               alt="Left Logo"
               windowWidth={windowWidth}
             />
@@ -198,6 +203,7 @@ const Header = () => {
             >
               <FaHome className="w-6 h-6" />
             </button>
+            {/* Desktop Nav - Left */}
             <div className="hidden sm:flex space-x-2   justify-end">
               {renderNavItems(navItemLeft)}
             </div>
@@ -216,6 +222,7 @@ const Header = () => {
             <div className="hidden sm:flex space-x-2   justify-start">
               {renderNavItems(navItemRight)}
             </div>
+            {/* Search */}
             <div className="search-container flex items-center space-x-2 ml-0 md:ml-2">
               <div className="flex items-center justify-center">
                 <input
@@ -233,8 +240,6 @@ const Header = () => {
                 <FaSearch className="text-white hover:text-emerald-500 " />
               </button>
             </div>
-
-            {/* Search icon */}
 
             {/* Mobile menu button */}
             <div className="flex items-center sm:hidden">
