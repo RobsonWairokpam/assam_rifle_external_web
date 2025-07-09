@@ -1,8 +1,8 @@
-import React, { memo, useCallback, useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import "../css/header.css";
 import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
-import { setLanguage } from "../redux/slicer/languageSlice";
+import {  useSelector } from "react-redux";
+// import { setLanguage } from "../redux/slicer/languageSlice";
 import { FaHome, FaSearch } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import AccessibilityBar from "./accessibilityBar";
@@ -10,7 +10,7 @@ import AccessibilityBar from "./accessibilityBar";
 const Header = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
@@ -55,19 +55,19 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, [expanded, isSearchExpanded]);
 
-  const handleLanguageChange = useCallback(
-    (e) => {
-      const newLanguage = e.target.value;
-      dispatch(setLanguage(newLanguage));
-      i18n.changeLanguage(newLanguage);
-    },
-    [dispatch, i18n]
-  );
+  // const handleLanguageChange = useCallback(
+  //   (e) => {
+  //     const newLanguage = e.target.value;
+  //     dispatch(setLanguage(newLanguage));
+  //     i18n.changeLanguage(newLanguage);
+  //   },
+  //   [dispatch, i18n]
+  // );
 
-  const handleSearchClick = useCallback(
-    () => setIsSearchExpanded((prev) => !prev),
-    []
-  );
+  // const handleSearchClick = useCallback(
+  //   () => setIsSearchExpanded((prev) => !prev),
+  //   []
+  // );
 
   const Logo = memo(({ src, alt, className, windowWidth }) => {
     const getHeight = () => {
@@ -178,7 +178,7 @@ const Header = () => {
               className="h-[70px] md:h-[110px] lg:h-[125px]"
               // windowWidth={windowWidth}
             />
-            <p className="text-white hidden md:hidden lg:block">Assam Rifles</p>
+            <p className="text-[#35d5b3] text-lg uppercase font-bold hidden md:hidden lg:block">{t("assam")}&nbsp;<span className="text-[#d648ec]">{t("rifles")}</span></p>
           </div>
           <div className="hidden  md:flex lg:flex md:justify-end  lg:justify-end items-center w-full md:w-auto mb-2 md:mb-0">
             <Logo
