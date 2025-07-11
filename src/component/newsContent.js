@@ -4,12 +4,24 @@ import { useQueryNews } from "../useHook/query/useQueryNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AiOutlineForward, AiOutlineRight } from "react-icons/ai";
+import { useSelector } from "react-redux";
+import {
+  getTextSizeFor2xl,
+  getTextSizeForbase,
+  getTextSizeForsm,
+  getTextSizeForxl,
+} from "../utils/textSize";
 
 const NewsContent = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
   const marqueeRef = useRef(null);
   const marqueeRefAcheivement = useRef(null);
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
+  const textxl = getTextSizeForxl(textSize);
+  const text2xl = getTextSizeFor2xl(textSize);
+  const textsm = getTextSizeForsm(textSize);
 
   const navigate = useNavigate();
 
@@ -62,13 +74,19 @@ const NewsContent = () => {
                     className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
                     onClick={() => window.open(news?.navigate_url, "_blank")}
                   >
-                    <h3 className="text-xl font-semibold text-[#0b2e1d] dark:text-white">
+                    <h3
+                      className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                    >
                       {news?.details !== "NA" ? news?.details : "No Title"}
                     </h3>
-                    <p className="text-sm text-[#0b2e1d] dark:text-gray-400">
+                    <p
+                      className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                    >
                       {news?.date_uploaded}
                     </p>
-                    <p className="dark:text-gray-300 text-[#0b2e1d] mt-2">
+                    <p
+                      className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                    >
                       {news?.subject}
                     </p>
                   </div>
@@ -80,16 +98,20 @@ const NewsContent = () => {
         {/* History Section */}
         <div className="col-span-12 md:col-span-12 lg:col-span-6 bg-bgOffWhite">
           <div className="flex flex-1 flex-col align-items-center  max-h-[450px] overflow-auto text-justify p-4">
-            <h6 className=" text-[#0b2e1d]   font-bold leading-tight text-2xl ">
+            <h6
+              className={`text-[#0b2e1d]   font-bold leading-tight  ${text2xl} `}
+            >
               {t("historyTitle")}
               {/* <span className="text-yellow-400">―</span> */}
             </h6>
             <br />
-            <p className=" tracking-widest text-[#0b2e1d] dark:text-gray-400 ">
+            <p
+              className={` tracking-widest text-[#0b2e1d] dark:text-gray-400 ${textBase} `}
+            >
               {/* <span className="text-yellow-400">―</span> */}
               {t("historyParagraph1")} &nbsp;
               <span
-                className="text-blue-400 hover:underline cursor-pointer"
+                className={`text-blue-400 hover:underline cursor-pointer ${textBase}`}
                 onClick={() => navigate("/history")}
               >
                 {t("readMore")}...
@@ -105,7 +127,7 @@ const NewsContent = () => {
             <p className="text-gray-200 font-semibold text-xl  tracking-widest">
               {t("opAcheivement")}
             </p>
-             <AiOutlineRight
+            <AiOutlineRight
               className="text-white cursor-pointer "
               onClick={() => navigate("/operation-achievement")}
             />
@@ -146,13 +168,17 @@ const NewsContent = () => {
                   className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
                   onClick={() => window.open(news?.navigate_url, "_blank")}
                 >
-                  <h3 className="text-xl font-semibold text-[#0b2e1d] dark:text-white">
+                  <h3
+                    className={` ${textxl} font-semibold text-[#0b2e1d] dark:text-white`}
+                  >
                     {news?.details !== "NA" ? news?.details : "No Title"}
                   </h3>
-                  <p className="text-sm text-[#0b2e1d] dark:text-gray-400">
+                  <p className={` ${textsm} text-[#0b2e1d] dark:text-gray-400`}>
                     {news?.date_uploaded}
                   </p>
-                  <p className="dark:text-gray-300 text-[#0b2e1d] mt-2">
+                  <p
+                    className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                  >
                     {news?.subject}
                   </p>
                 </div>

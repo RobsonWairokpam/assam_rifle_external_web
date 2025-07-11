@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { FaHome, FaSearch } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import AccessibilityBar from "./accessibilityBar";
+import { getTextSizeForbase } from "../utils/textSize";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -15,6 +16,8 @@ const Header = () => {
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [isOpen, setIsOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
@@ -98,7 +101,7 @@ const Header = () => {
 
   const renderLink = (item) => {
     const baseClass =
-      "block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start";
+      ` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`;
     const label = t(item.label || item.title);
     return item.external ? (
       <a
@@ -131,7 +134,7 @@ const Header = () => {
           <a
             key={id}
             href="/"
-            className="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-indigo-600"
+            className={`px-3 py-2 rounded-md text-sm font-medium text-white hover:text-indigo-600 ${textBase}`}
           >
             {t(title)}
           </a>
@@ -140,7 +143,7 @@ const Header = () => {
 
       return (
         <div className="relative dropdown group hover-dropdown" key={id}>
-          <button className="bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 text-white rounded-md hover:text-emerald-500">
+          <button className={`bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 ${textBase} text-white rounded-md hover:text-emerald-500`}>
             {t(title)}
             <svg
               className="ml-1 h-4 w-4 fill-current"

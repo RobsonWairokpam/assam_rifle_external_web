@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import { getTextSizeForbase } from "../utils/textSize";
 
 const CARD_WIDTH = 260;
 const GAP = 16;
@@ -10,6 +12,8 @@ function SlidingCardsB() {
   const { t } = useTranslation();
   const scrollRef = useRef(null);
   const intervalRef = useRef(null);
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
   const cardWidth = 260 + 16; // card width + gap
 
   const startAutoScroll = useCallback(() => {
@@ -63,14 +67,14 @@ function SlidingCardsB() {
                 href={item.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-sky-900 hover:underline"
+                className={`${textBase} font-medium text-sky-900 hover:underline`}
               >
                 {t(item.title)}
               </a>
             ) : (
               <a
                 href={item.path}
-                className="text-sm font-medium text-sky-900 hover:underline"
+                className={`${textBase} font-medium text-sky-900 hover:underline`}
               >
                 {t(item.title)}
               </a>

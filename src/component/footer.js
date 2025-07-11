@@ -4,9 +4,13 @@ import { Link } from "react-router-dom";
 import { useQueryVisitTrack } from "../useHook/query/useQueryVisitTrack";
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
+import { useSelector } from "react-redux";
+import { getTextSizeForbase } from "../utils/textSize";
 
 const Footer = () => {
   const { t } = useTranslation();
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
   const { data } = useQueryVisitTrack();
   const totalVisitor = data?.rData?.rData[0]?.VISIT_COUNT ?? "NA";
   const lastEntryDate = data?.rData?.rData[0]?.ENTRY_DATE_TIME
@@ -95,7 +99,7 @@ const Footer = () => {
                 href={item.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="overflow-auto text-center text-sky-900 hover:underline "
+                className={`${textBase} overflow-auto text-center text-sky-900 hover:underline `}
               >
                 {t(item.label)}
               </a>

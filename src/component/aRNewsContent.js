@@ -3,12 +3,24 @@ import { useQueryARNews } from "../useHook/query/useQueryARNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AiOutlineRight } from "react-icons/ai";
+import { useSelector } from "react-redux";
+import {
+  getTextSizeForbase,
+  getTextSizeForlg,
+  getTextSizeForsm,
+  getTextSizeForxl,
+} from "../utils/textSize";
 
 const ARNewsContent = () => {
   const { data, isLoading, isError, error } = useQueryARNews();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const marqueeRef = useRef(null);
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
+  const textxl = getTextSizeForxl(textSize);
+  const textlg = getTextSizeForlg(textSize);
+  const textsm = getTextSizeForsm(textSize);
   return (
     <section className="text-white py-10 px-4 md:px-4 border-t border-white/20">
       <div className=" mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
@@ -25,16 +37,16 @@ const ARNewsContent = () => {
               alt={t(`joinAssamRifles`)}
               className="w-full h-[420px] object-cover object-center"
             />
-            
+
             <div
               className="p-2 cursor-pointer"
               onClick={() => navigate("/join-assam-rifles")}
             >
-              <h3 className="text-xl font-semibold text-white mb-1">
+              <h3 className={`${textxl} font-semibold text-white mb-1` }>
                 {t(`joinAssamRifles`)}
               </h3>
               {/* <p className="text-gray-300 text-sm">{item.summary}</p> */}
-              <p className="text-yellow-300 text-sm mt-1 hover:underline">
+              <p className={`text-yellow-300 ${textsm} mt-1 hover:underline`}>
                 {t("readMore")}
               </p>
             </div>
@@ -44,7 +56,7 @@ const ARNewsContent = () => {
         {/* Right Section: Latest News */}
         <div className="md:col-span-4 border bg-bgOffWhite ">
           <div className="flex flex-row items-center justify-between p-2 px-3  bg-blue-900">
-            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+            <p className={`text-gray-200 font-semibold  tracking-widest ${textxl}`}>
               {t("latest")} Notifications
             </p>
             {/* <AiOutlineForward className="text-white" /> */}
@@ -80,13 +92,13 @@ const ARNewsContent = () => {
                     className="border-b border-gray-700 pb-4 cursor-pointer hover:underline text-start"
                     onClick={() => window.open(news?.navigate_url, "_blank")}
                   >
-                    <h3 className="text-lg font-semibold  text-[#0b2e1d] dark:text-gray-300">
+                    <h3 className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}>
                       {news?.subject !== "NA" ? news.subject : "No Title"}
                     </h3>
-                    <p className="text-sm text-[#0b2e1d] dark:text-gray-300">
+                    <p className={`${textsm} text-[#0b2e1d] dark:text-gray-300`}>
                       {news?.date_uploaded}
                     </p>
-                    <p className=" text-[#0b2e1d] dark:text-gray-300 mt-2">
+                    <p className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2`}>
                       {news?.details}
                     </p>
                   </div>
