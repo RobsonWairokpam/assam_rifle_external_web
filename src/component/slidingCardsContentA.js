@@ -103,7 +103,7 @@ const originalItems = [
   },
   { title: "FAQs", icon: "/images/icons/faq.png", path: "/faqs-ayushman" },
   {
-    title: "Awards",
+    title: "Honor & Awards",
     icon: "/images/icons/award-icon-2.jpg",
     path: "/honours-and-awards",
   },

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQueryVisitTrack } from "../useHook/query/useQueryVisitTrack";
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ const Footer = () => {
           <div className="text-xl"> {t("Quick links")}</div>
           <div className="flex gap-4 text-white text-xl">
             <a
-              href="https://www.facebook.com/share/g/16dFGVj5hA/"
+              href="https://www.facebook.com/share/1B9ZZHmfSq"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white text-blue-600 rounded-full p-2 shadow hover:scale-110 transition"
@@ -61,15 +62,16 @@ const Footer = () => {
               <FaFacebookF />
             </a>
             <a
-              href="https://x.com/official_dgar?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor"
+              href="https://twitter.com/official_dgar"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-sky-500 rounded-full p-2 shadow hover:scale-110 transition"
+              className="bg-black text-white rounded-full p-2 shadow hover:scale-110 transition"
             >
-              <FaTwitter />
+              {/* <FaTwitter /> */}
+              <RiTwitterXFill />
             </a>
             <a
-              href="https://www.instagram.com/official_dgar?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              href="https://www.instagram.com/official_dgar/"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white text-pink-500 rounded-full p-2 shadow hover:scale-110 transition"
@@ -149,7 +151,7 @@ const Footer = () => {
           </span>
         </div>{" "}
         <div className=" col-span-12 flex flex-col md:col-span-3 items-center md:items-end  justify-center gap-1">
-          <div>{t("ar_managed_by")}</div>
+          <div>{t("ar_maintain_by")}</div>
           <div> CSOC, DGAR</div>
         </div>
       </div>

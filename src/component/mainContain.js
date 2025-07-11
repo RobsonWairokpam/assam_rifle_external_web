@@ -27,11 +27,11 @@ const MainContain = ({ images, t }) => {
   }, [isHovered, currentIndex, nextSlide]);
 
   return (
-    <div className="py-2">
+    <div className="py-0">
       {/* Hero Section */}
       <div className="relative flex w-full min-h-[480px]">
         <div
-          className="bg-[url('/images/strssindiaBg02.webp')] absolute top-0 left-0 w-full h-full bg-no-repeat bg-center z-0"
+          className="bg-[url('/images/strssindiaBg03.webp')] absolute top-0 left-0 w-full h-full bg-no-repeat bg-center z-0"
           style={{ backgroundSize: "100% 100%" }}
         >
           <div className="relative w-full h-full bg-black/25 overflow-hidden">
@@ -44,25 +44,25 @@ const MainContain = ({ images, t }) => {
           </div>
         </div>
 
-        <div className="relative flex flex-col lg:flex-row justify-between w-full px-4 md:px-6 lg:px-10 z-10 gap-6">
+        <div className="relative flex flex-col lg:flex-row justify-between w-full px-4 md:px-4 lg:px-4 z-10 gap-3">
           {/* DG Section */}
-          <div className="w-full lg:w-[25%] p-3 flex items-center justify-center mb-4 lg:mb-0">
+          <div className="w-full lg:w-[22%] p-3 flex items-center justify-center mb-4 lg:mb-0">
             <div className="text-center  p-2 bg-gray-300">
               {/* <div className="border-4 border-[#2D0707] p-1 bg-[#165D06] inline-block"> */}
-                <div className="border border-black p-2 inline-block">
-                  <img
-                    src="/images/LTGVikashLakhera.jpg"
-                    alt="Director General"
-                    className="max-h-[250px] object-contain"
-                  />
-                </div>
+              <div className="border border-black p-2 inline-block">
+                <img
+                  src="/images/LTGVikashLakhera.jpg"
+                  alt="Director General"
+                  className="max-h-[380px] object-contain"
+                />
+              </div>
               {/* </div> */}
               <div className=" text-black py-2  w-full ">
-                <p className="mb-0 font-bold text-sm">
+                <p className="mb-0 font-bold text-lg">Lt Gen Vikas Lakhera</p>
+                <p className="mb-0 font-bold text-lg">AVSM, SM</p>{" "}
+                <p className="mb-0 font-bold text-lg">
                   Director General of Assam Rifles
                 </p>
-                <p className="mb-0 font-bold text-sm">Lt Gen Vikash Lakhera</p>
-                <p className="mb-0 font-bold text-sm">AVSM, SM</p>
                 <div className="flex items-center justify-center mt-2">
                   <Link
                     to="/dg-section"
@@ -78,11 +78,11 @@ const MainContain = ({ images, t }) => {
 
           {/* Carousel */}
           <div
-            className="relative w-full  lg:w-[50%] overflow-hidden select-none flex justify-center items-center md:pr-10"
+            className="relative w-full  lg:w-[55%] overflow-hidden select-none flex justify-center items-center "
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="relative w-full h-[320px] md:h-[480px]">
+            <div className="relative w-full h-[400px] md:h-[600px]">
               {images.map((src, index) => (
                 <div
                   key={index}
@@ -114,7 +114,7 @@ const MainContain = ({ images, t }) => {
             {/* Next Button */}
             <button
               onClick={nextSlide}
-              className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center md:mr-10 text-white z-20"
+              className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
               aria-label="Next Slide"
             >
               <IoIosArrowForward className="text-white absolute" />
@@ -122,7 +122,7 @@ const MainContain = ({ images, t }) => {
           </div>
 
           {/* PM & HM Section */}
-          <div className="w-full lg:w-[25%] h-full  lg:pt-0 flex flex-col justify-center gap-4 items-center">
+          <div className="w-full lg:w-[23%] h-full  lg:pt-0 flex flex-col justify-center gap-0 items-center">
             {[
               {
                 name: "Sh. Narendra Modi",
@@ -139,15 +139,15 @@ const MainContain = ({ images, t }) => {
             ].map((leader, index) => (
               <div
                 key={index}
-                className="flex relative justify-end items-center h-full lg:h-[40%] bg-transparent w-full overflow-hidden"
+                className="flex relative justify-end items-center h-[40%] md:h-[30%] lg:h-[50%] bg-transparent w-full overflow-hidden"
               >
-                <div className="flex-1 w-full px-4 lg:mt-9 md:mb-1  py-3 text-left border-2 border-black">
-                  <p className="text-sm font-bold text-secondaryYellow mb-1">
+                <div className="flex-1 w-full px-1 mt-14 md:mb-1 lg:mt-16   py-3 text-left border-2 border-black">
+                  <p className="text-lg font-bold text-secondaryYellow ">
                     {leader.name}
                   </p>
-                  <p className="text-xs text-accentEmerald">{leader.title}</p>
+                  <p className="text-lg font-semibold text-white">{leader.title}</p>
                 </div>
-                <div className="w-28 sm:w-32 mb-12 md:mb-20 lg:mb-12 z-50 absolute right-0 bottom-0">
+                <div className="w-40 sm:w-40 mb-9 md:mb-8 lg:mb-20 z-50 absolute right-0 bottom-0">
                   <img
                     src={leader.img}
                     alt={leader.alt}

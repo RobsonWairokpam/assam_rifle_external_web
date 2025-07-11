@@ -40,35 +40,45 @@ const AccessibilityBar = () => {
       {/* Outer Container */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-800   space-y-2 md:space-y-0">
         {/* Left - Welcome */}
-        <div className=" whitespace-nowrap px-4">{t("WelcometoArWeb")}</div>
+        {/* <div className=" whitespace-nowrap px-4">{t("WelcometoArWeb")}</div> */}
+        <div className=" whitespace-nowrap px-4 w-[85%]">
+          <marquee
+            behavior="scroll"
+            direction="left"
+            scrollAmount="6"
+            className="flex items-center font-bold text-lg text-yellow-400 text-sm px-4"
+          >
+            {t("WelcometoArWeb")}
+          </marquee>
+        </div>
 
         {/* Right - Controls */}
-        <div className="flex  px-4 bg-gray-700 flex-wrap md:flex-nowrap items-center gap-2 text-xs md:text-sm   w-full md:w-auto">
-          {/* <button
+        <div className="flex min:w-[30%] px-4 bg-gray-700 flex-wrap md:flex-nowrap items-center gap-2 text-xs md:text-sm   md:w-auto">
+          <p
             onClick={resetFont}
             aria-label="Normal font"
-            className="hover:underline text-red-200"
+            className="hover:underline text-red-200 cursor-pointer"
           >
             A
-          </button>
+          </p>
           <span className="hidden md:inline">|</span>
 
-          <button
+          <p
             onClick={decreaseFont}
-            aria-label="Decrease font"
-            className="hover:underline text-red-200"
+            aria-label="Decrease font "
+            className="hover:underline text-red-20 cursor-pointer"
           >
             A–
-          </button>
-          <button
+          </p>
+          <p
             onClick={increaseFont}
             aria-label="Increase font"
-            className="hover:underline text-red-200"
+            className="hover:underline text-red-200 cursor-pointer"
           >
             A+
-          </button>
+          </p>
 
-          <span className="hidden md:inline">|</span> */}
+          <span className="hidden md:inline">|</span>
 
           <select
             className="bg-transparent text-gray-100 px-1 py-1 rounded focus:outline-none"

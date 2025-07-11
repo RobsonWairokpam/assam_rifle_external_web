@@ -15,11 +15,17 @@ const ARNewsContent = () => {
         {/* Left Section: Featured Article */}
         <div className="md:col-span-8 bg-bgOffWhite ">
           <div className="bg-blue-900  overflow-hidden shadow-md hover:shadow-xl transition">
-            <img
+            {/* <img
               src="/images/join-assam-rifles.jpg"
               alt={t(`joinAssamRifles`)}
               className="w-full h-[420px] object-cover object-center"
+            />{" "} */}
+            <img
+              src="/images/icons/rect.jpg"
+              alt={t(`joinAssamRifles`)}
+              className="w-full h-[420px] object-cover object-center"
             />
+            
             <div
               className="p-2 cursor-pointer"
               onClick={() => navigate("/join-assam-rifles")}
@@ -80,7 +86,9 @@ const ARNewsContent = () => {
                     <p className="text-sm text-[#0b2e1d] dark:text-gray-300">
                       {news?.date_uploaded}
                     </p>
-                    <p className=" text-[#0b2e1d] dark:text-gray-300 mt-2">{news?.details}</p>
+                    <p className=" text-[#0b2e1d] dark:text-gray-300 mt-2">
+                      {news?.details}
+                    </p>
                   </div>
                 ))}
               </marquee>

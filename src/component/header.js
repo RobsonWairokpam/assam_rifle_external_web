@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from "react";
 import "../css/header.css";
 import { useTranslation } from "react-i18next";
-import {  useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 // import { setLanguage } from "../redux/slicer/languageSlice";
 import { FaHome, FaSearch } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
@@ -98,7 +98,7 @@ const Header = () => {
 
   const renderLink = (item) => {
     const baseClass =
-      "block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 ";
+      "block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start";
     const label = t(item.label || item.title);
     return item.external ? (
       <a
@@ -160,7 +160,8 @@ const Header = () => {
 
   return (
     <header className="header">
-      {showNavbar && <AccessibilityBar />}
+      {/* {showNavbar && <AccessibilityBar />} */}
+      <AccessibilityBar />
       <nav
         className={`relative z-10 p-0 mb-0 transition-all duration-300 ease-in-out transform ${
           showNavbar
@@ -168,10 +169,32 @@ const Header = () => {
             : "opacity-0 -translate-y-4 h-0 overflow-hidden"
         }`}
       >
-        <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-between items-center px-2 md:px-3 ">
+        <div className=" hidden md:hidden  absolute lg:grid grid-cols-12  w-[100%]  z-0">
+          <div className=" bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%] h-[8em]  col-span-12 md:col-span-6"></div>
+          <div className="bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%]  h-[8em]   col-span-12 md:col-span-6"></div>
+        </div>
+
+        <div className="bg-[url('/images/icons/midNav.jpg')] opacity-100 relative  bg-repeat-space bg-center bg-[length:100%_100%] lg:bg-[length:85%_100%] md:bg-[length:100%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
+          {/* <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:px-8 "> */}
           {/* Logos */}
-          <div className="text-white hidden md:hidden lg:block"></div>
-          <div className="flex  flex-col justify-between mb-20   lg:absolute  items-center h-[30px] w-full md:w-auto  ">
+          <div className="text-white hidden md:hidden lg:block ">
+            {" "}
+            <Logo
+              src="images/icons/arlogo.png"
+              alt="Left Logo"
+              windowWidth={windowWidth}
+            />
+          </div>{" "}
+          <div className="text-white  lg:block">
+            {" "}
+            <img
+              src="docs/compressedimages/184.png"
+              alt="Left Logo"
+              className="h-[70px] md:h-[110px] lg:h-[125px]"
+              // windowWidth={windowWidth}
+            />
+          </div>
+          {/* <div className="flex  flex-col justify-between mb-20   lg:absolute  items-center h-[30px] w-full md:w-auto  ">
             <img
               src="images/icons/arlogo.png"
               alt="Left Logo"
@@ -179,12 +202,18 @@ const Header = () => {
               // windowWidth={windowWidth}
             />
             <p className="text-[#35d5b3] text-lg uppercase font-bold hidden md:hidden lg:block">{t("assam")}&nbsp;<span className="text-[#d648ec]">{t("rifles")}</span></p>
-          </div>
-          <div className="hidden  md:flex lg:flex md:justify-end  lg:justify-end items-center w-full md:w-auto mb-2 md:mb-0">
-            <Logo
+          </div> */}
+          <div className="hidden  md:hidden lg:flex md:justify-end  lg:justify-end items-center w-full md:w-auto mb-2 md:mb-0">
+            {/* <Logo
               src="images/icons/sigsSmall.gif"
               alt="Left Logo"
               windowWidth={windowWidth}
+            /> */}
+            <img
+              src="images/icons/sigsSmall.gif"
+              alt="Left Logo"
+              className="h-[3em] md:h-[4em] lg:h-[5em]"
+              // windowWidth={windowWidth}
             />
           </div>
         </div>
@@ -192,11 +221,21 @@ const Header = () => {
 
       <nav
         className={` shadow-md sticky top-0 z-50  w-[100%] ${
-          showNavbar ? "" : "bg-black/50"
+          showNavbar ? " bg-blue-800" : "bg-blue-800/70"
         }`}
       >
-        <div className=" mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between md:justify-center flex-row h-16 items-center ">
+        <div className=" mx-auto px-4 sm:px-2 lg:px-4 lg:relative">
+          {/* <div className=" mx-auto  lg:relative"> */}
+          <div className="absolute h-full hidden md:hidden lg:flex justify-center items-center ">
+            {" "}
+            <p className="text-yellow-400 text-lg z-50 uppercase font-bold hidden md:hidden lg:block">
+              {/* <p className="text-[#35d5b3] text-lg z-50 uppercase font-bold hidden md:hidden lg:block"> */}
+              {t("assam")}&nbsp;
+              {/* <span className="text-[#d648ec]">{t("rifles")}</span> */}
+              <span className="text-yellow-400">{t("rifles")}</span>
+            </p>
+          </div>
+          <div className="flex justify-between  md:justify-center flex-row h-11 items-center ">
             <button
               onClick={() => navigate("/")}
               className="text-white hover:text-emerald-400 transition p-2 bg-transparent"
@@ -207,7 +246,7 @@ const Header = () => {
             <div className="hidden sm:flex space-x-2   justify-end">
               {renderNavItems(navItemLeft)}
             </div>
-            <div className="  flex-shrink-0 flex justify-center items-center  max-w-[15%]">
+            {/* <div className="  flex-shrink-0 flex justify-center items-center  max-w-[15%]">
               <img
                 src="/docs/compressedimages/184.png"
                 alt="Logo"
@@ -217,7 +256,7 @@ const Header = () => {
                 }`}
                 onClick={() => navigate("/")}
               />
-            </div>
+            </div> */}
             {/* Desktop Nav - Right */}
             <div className="hidden sm:flex space-x-2   justify-start">
               {renderNavItems(navItemRight)}
