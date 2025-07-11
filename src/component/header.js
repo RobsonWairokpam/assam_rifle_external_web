@@ -100,8 +100,7 @@ const Header = () => {
   };
 
   const renderLink = (item) => {
-    const baseClass =
-      ` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`;
+    const baseClass = ` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`;
     const label = t(item.label || item.title);
     return item.external ? (
       <a
@@ -143,7 +142,9 @@ const Header = () => {
 
       return (
         <div className="relative dropdown group hover-dropdown" key={id}>
-          <button className={`bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 ${textBase} text-white rounded-md hover:text-emerald-500`}>
+          <button
+            className={`bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 ${textBase} text-white rounded-md hover:text-emerald-500`}
+          >
             {t(title)}
             <svg
               className="ml-1 h-4 w-4 fill-current"
@@ -172,18 +173,18 @@ const Header = () => {
             : "opacity-0 -translate-y-4 h-0 overflow-hidden"
         }`}
       >
-        <div className=" hidden md:hidden  absolute lg:grid grid-cols-12  w-[100%]  z-0">
+        {/* <div className=" hidden md:hidden  absolute lg:grid grid-cols-12  w-[100%]  z-0">
           <div className=" bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%] h-[8em]  col-span-12 md:col-span-6"></div>
           <div className="bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%]  h-[8em]   col-span-12 md:col-span-6"></div>
-        </div>
+        </div> */}
 
-        <div className="bg-[url('/images/icons/midNav.jpg')] opacity-100 relative  bg-repeat-space bg-center bg-[length:100%_100%] lg:bg-[length:85%_100%] md:bg-[length:100%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
+        <div className="bg-[url('/images/icons/nbar_01.webp')] opacity-100 relative  bg-repeat-space bg-center bg-[length:118%_100%] lg:bg-[length:100%_100%] md:bg-[length:118%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
           {/* <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:px-8 "> */}
           {/* Logos */}
           <div className="text-white hidden md:hidden lg:block ">
             {" "}
             <Logo
-              src="images/icons/arlogo.png"
+              src="images/icons/arlogo.webp"
               alt="Left Logo"
               windowWidth={windowWidth}
             />
@@ -191,9 +192,9 @@ const Header = () => {
           <div className="text-white  lg:block">
             {" "}
             <img
-              src="docs/compressedimages/184.png"
+              src="/images/icons/logo_01.webp"
               alt="Left Logo"
-              className="h-[70px] md:h-[110px] lg:h-[125px]"
+              className="h-[60px] md:h-[100px] lg:h-[125px]"
               // windowWidth={windowWidth}
             />
           </div>

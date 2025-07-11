@@ -91,11 +91,11 @@ export default SlidingCards;
 const originalItems = [
   { title: "aresa", icon: "/images/icons/ARESA.png", path: "/aresa" },
   { title: "arwwa", icon: "/images/icons/ARWWA.png", path: "/arwwa" },
-  { title: "argis", icon: "/images/icons/184.webp", path: "/argis" },
+  { title: "argis", icon: "/images/icons/logo_01.webp", path: "/argis" },
   { title: "warb", icon: "/images/icons/WARB.jpeg", path: "/warb" },
   {
     title: "AR-SPARSH",
-    icon: "/images/icons/184.webp",
+    icon: "/images/icons/logo_01.webp",
     path: "https://play.google.com/store/apps/details?id=com.arsparsh.ars&hl=en_IN",
     external: true,
   },

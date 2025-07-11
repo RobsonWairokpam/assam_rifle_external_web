@@ -19,7 +19,7 @@ const LoadingScreen = () => (
 
   <div className="fixed inset-0 flex items-center justify-center bg-[#07641C] z-50 perspective-[1000px] bg-[url('/images/bg01.jpg')] bg-no-repeat bg-center bg-[length:100%_100%] ">
     <img
-      src="/docs/compressedimages/184.webp"
+      src="/images/icons/logo_01.webp"
       alt="Loading..."
       className="sm:w-50 sm:h-48 md:w-68 md:h-64 animate-rotateYFlipIn"
       style={{ transformStyle: "preserve-3d" }}

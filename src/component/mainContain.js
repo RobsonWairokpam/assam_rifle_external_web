@@ -51,7 +51,7 @@ const MainContain = ({ images, t }) => {
               {/* <div className="border-4 border-[#2D0707] p-1 bg-[#165D06] inline-block"> */}
               <div className="border border-black p-2 inline-block">
                 <img
-                  src="/images/LTGVikashLakhera.jpg"
+                  src="/images/icons/dgar_new.webp"
                   alt="Director General"
                   className="max-h-[380px] object-contain"
                 />
