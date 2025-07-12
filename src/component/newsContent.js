@@ -166,7 +166,8 @@ const NewsContent = () => {
                 <div
                   key={index}
                   className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
-                  onClick={() => window.open(news?.navigate_url, "_blank")}
+                  // onClick={() => window.open(news?.navigate_url, "_blank")}
+                   onClick={() =>navigate(news?.navigate_url)}
                 >
                   <h3
                     className={` ${textxl} font-semibold text-[#0b2e1d] dark:text-white`}
@@ -199,42 +200,42 @@ const opsAcheivement = [
     details: "Operation All Clear",
     date_uploaded: "2023-10-01",
     subject: "Successful completion of Operation All Clear",
-    navigate_url: "https://example.com/operation-all-clear",
+    navigate_url: "/",
   },
   {
     details: "Operation Blue Sky",
     date_uploaded: "2023-09-15",
     subject: "Launch of Operation Blue Sky",
-    navigate_url: "https://example.com/operation-blue-sky",
+    navigate_url: "/",
   },
   {
     details: "Operation Green Shield",
     date_uploaded: "2023-08-20",
     subject: "Initiation of Operation Green Shield",
-    navigate_url: "https://example.com/operation-green-shield",
+    navigate_url: "/",
   },
   {
     details: "Operation Red Dawn",
     date_uploaded: "2023-07-10",
     subject: "Successful completion of Operation Red Dawn",
-    navigate_url: "https://example.com/operation-red-dawn",
+    navigate_url: "/",
   },
   {
     details: "Operation Silver Shield",
     date_uploaded: "2023-06-05 ",
     subject: "Launch of Operation Silver Shield",
-    navigate_url: "https://example.com/operation-silver-shield",
+    navigate_url: "/",
   },
   {
     details: "Operation Golden Eagle",
     date_uploaded: "2023-05-25    ",
     subject: "Successful completion of Operation Golden Eagle",
-    navigate_url: "https://example.com/operation-golden-eagle",
+    navigate_url: "/",
   },
   {
     details: "Operation Silver Arrow",
     date_uploaded: "2023-04-15",
     subject: "Launch of Operation Silver Arrow",
-    navigate_url: "https://example.com/operation-silver-arrow",
+    navigate_url: "/",
   },
 ];

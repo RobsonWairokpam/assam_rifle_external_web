@@ -178,7 +178,7 @@ const Header = () => {
           <div className="bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%]  h-[8em]   col-span-12 md:col-span-6"></div>
         </div> */}
 
-        <div className="bg-[url('/images/icons/nbar_01.webp')] opacity-100 relative  bg-repeat-space bg-center bg-[length:118%_100%] lg:bg-[length:100%_100%] md:bg-[length:118%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
+        <div className="bg-[url('/images/icons/nbar_01.webp')] opacity-100 relative  bg-repeat-space bg-center bg-[length:500%_100%] lg:bg-[length:100%_100%] md:bg-[length:118%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
           {/* <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:px-8 "> */}
           {/* Logos */}
           <div className="text-white hidden md:hidden lg:block ">
