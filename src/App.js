@@ -52,6 +52,7 @@ import SpecialUnits from "./pages/specialUnits";
 import MartyrGallery from "./pages/martyrGallery";
 import OperationAchievement from "./pages/operationAchievement";
 import CyberSecurity from "./pages/nationalCyberSecurity";
+import ARRecruitmentsPDFViewer from "./pages/arRecruitmentPdfViewer";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -238,6 +239,20 @@ function AppRoutes() {
             <Header />
             <ARNews />
             <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/ar-recruitment-pdf-viewer/:id"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            {/* <Header /> */}
+            <ARRecruitmentsPDFViewer />
+            {/* <Footer /> */}
           </div>
           //   }
           // />

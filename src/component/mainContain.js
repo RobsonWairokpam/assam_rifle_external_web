@@ -47,11 +47,11 @@ const MainContain = ({ images, t }) => {
         <div className="relative flex flex-col lg:flex-row justify-between w-full px-4 md:px-4 lg:px-4 z-10 gap-3">
           {/* DG Section */}
           <div className="w-full lg:w-[22%] p-3 flex items-center justify-center mb-4 lg:mb-0">
-            <div className="text-center  p-2 bg-gray-300">
+            <div className="text-center  p-2 bg-gray-300/40">
               {/* <div className="border-4 border-[#2D0707] p-1 bg-[#165D06] inline-block"> */}
               <div className="border border-black p-2 inline-block">
                 <img
-                  src="/images/icons/dgar_new.webp"
+                  src="/images/icons/DG_photo_new.webp"
                   alt="Director General"
                   className="max-h-[380px] object-contain"
                 />

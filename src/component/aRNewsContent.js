@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import { useQueryARNews } from "../useHook/query/useQueryARNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AiOutlineRight } from "react-icons/ai";
@@ -10,9 +9,10 @@ import {
   getTextSizeForsm,
   getTextSizeForxl,
 } from "../utils/textSize";
+import { useQueryArRecruitments } from "../useHook/query/useQueryArRecruitment";
 
 const ARNewsContent = () => {
-  const { data, isLoading, isError, error } = useQueryARNews();
+  const { data, isLoading, isError, error } = useQueryArRecruitments();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const marqueeRef = useRef(null);
@@ -21,6 +21,7 @@ const ARNewsContent = () => {
   const textxl = getTextSizeForxl(textSize);
   const textlg = getTextSizeForlg(textSize);
   const textsm = getTextSizeForsm(textSize);
+  // console.log("ARNewsContent data:", data?.rData?.rData);
   return (
     <section className="text-white py-10 px-4 md:px-4 border-t border-white/20">
       <div className=" mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
@@ -73,7 +74,7 @@ const ARNewsContent = () => {
             />
           </div>
 
-          {/* {isLoading ? (
+          {isLoading ? (
             <div className="w-full text-center my-10">
               <div className="flex flex-col justify-center items-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
@@ -82,7 +83,7 @@ const ARNewsContent = () => {
             </div>
           ) : isError ? (
             <>{error?.message}</>
-          ) : ( */}
+          ) : (
             <div className="h-[400px] px-4 overflow-hidden relative">
               <marquee
                 ref={marqueeRef}
@@ -91,13 +92,14 @@ const ARNewsContent = () => {
                 scrollamount="4"
                 onMouseOver={() => marqueeRef.current?.stop()}
                 onMouseOut={() => marqueeRef.current?.start()}
-                className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px]"
+                className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px] min-[300px]:"
               >
-                {staticNews?.map((news, index) => (
+                {data?.rData?.rData?.map((news, index) => (
                   <div
                     key={index}
-                    className="border-b border-gray-700 pb-4 cursor-pointer hover:underline text-start"
-                    onClick={() => window.open(news?.path, "_blank")}
+                    className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
+                    // onClick={() => navigate(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`)}
+                    onClick={() => window.open(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`, "_blank")}
                   >
                     {/* <h3
                       className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}
@@ -112,13 +114,13 @@ const ARNewsContent = () => {
                     <p
                       className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2`}
                     >
-                      {t(news?.summary)}
+                      {t(news?.SUBJECT)}
                     </p>
                   </div>
                 ))}
               </marquee>
             </div>
-          {/* )} */}
+           )}
         </div>
       </div>
     </section>
