@@ -7,6 +7,7 @@ import { FaHome, FaSearch } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import AccessibilityBar from "./accessibilityBar";
 import { getTextSizeForbase } from "../utils/textSize";
+import { IoIosArrowForward, IoIosArrowUp } from "react-icons/io";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -26,9 +27,12 @@ const Header = () => {
   // Track which Quick Links submenu is open
   const [openDropdowns, setOpenDropdowns] = useState({});
 
+  const [openDropdownsMobile, setOpenDropdownsMobile] = useState({});
+  // Removed unused isSubmenuOpen state
+
   useEffect(() => {
     i18n.changeLanguage(savedLanguage ? savedLanguage : currentLanguage);
-  }, []);
+  }, [savedLanguage, currentLanguage, i18n]);
 
   useEffect(() => {
     console.log("Scroll position is at the top", window.scrollY);
@@ -93,11 +97,24 @@ const Header = () => {
     );
   });
   const toggleDropdown = (id) => {
-    setOpenDropdowns((prev) => ({
+    setOpenDropdowns((prev) => {
+      const isOpening = !prev[id];
+      if (isOpening) {
+        return { [id]: true };
+      } else {
+        return { ...prev, [id]: false };
+      }
+    });
+  };
+  const toggleDropdownMobile = (id) => {
+    setOpenDropdownsMobile((prev) => ({
       ...prev,
       [id]: !prev[id],
     }));
   };
+
+  // Close all dropdowns
+  const closeAllDropdowns = () => setOpenDropdowns({});
 
   const renderLink = (item) => {
     const baseClass = ` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`;
@@ -118,50 +135,6 @@ const Header = () => {
     );
   };
 
-  const renderDropdownItems = (items) =>
-    items.map((item, i) => {
-      return <div key={i}>{renderLink(item)}</div>;
-    });
-
-  const renderNavItems = (navItems) =>
-    navItems.map(({ id, title, items }) => {
-      // const isDropdownOpen = openDropdownId === id;
-      // const isQuickLinks = id === "quick-links"; // safer than matching title
-
-      if (!items || items.length === 0) {
-        return (
-          <a
-            key={id}
-            href="/"
-            className={`px-3 py-2 rounded-md text-sm font-medium text-white hover:text-indigo-600 ${textBase}`}
-          >
-            {t(title)}
-          </a>
-        );
-      }
-
-      return (
-        <div className="relative dropdown group hover-dropdown" key={id}>
-          <button
-            className={`bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 ${textBase} text-white rounded-md hover:text-emerald-500`}
-          >
-            {t(title)}
-            <svg
-              className="ml-1 h-4 w-4 fill-current"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-            >
-              <path d="M5.25 7.5L10 12.25L14.75 7.5H5.25Z" />
-            </svg>
-          </button>
-
-          <div className="dropdown-menu absolute left-0 mt-0 bg-white  rounded-md shadow-lg w-56 z-50">
-            {renderDropdownItems(items)}
-          </div>
-        </div>
-      );
-    });
-
   return (
     <header className="header">
       {/* {showNavbar && <AccessibilityBar />} */}
@@ -173,14 +146,7 @@ const Header = () => {
             : "opacity-0 -translate-y-4 h-0 overflow-hidden"
         }`}
       >
-        {/* <div className=" hidden md:hidden  absolute lg:grid grid-cols-12  w-[100%]  z-0">
-          <div className=" bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%] h-[8em]  col-span-12 md:col-span-6"></div>
-          <div className="bg-[url('/images/icons/subMidNav.png')] bg-repeat-space  bg-[length:100%_100%]  h-[8em]   col-span-12 md:col-span-6"></div>
-        </div> */}
-
         <div className="bg-[url('/images/icons/nbar_01.webp')] opacity-100 relative  bg-repeat-space bg-center bg-[length:500%_100%] lg:bg-[length:100%_100%] md:bg-[length:118%_100%]  w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:pl-8  md:pr-4">
-          {/* <div className="bg-[url('/images/rlogo032.png')] relative  bg-no-repeat bg-center bg-[length:85%_115%] w-full h-full flex flex-col md:flex-row justify-center lg:justify-between items-center px-2 md:px-8 "> */}
-          {/* Logos */}
           <div className="text-white hidden md:hidden lg:block ">
             {" "}
             <Logo
@@ -198,21 +164,7 @@ const Header = () => {
               // windowWidth={windowWidth}
             />
           </div>
-          {/* <div className="flex  flex-col justify-between mb-20   lg:absolute  items-center h-[30px] w-full md:w-auto  ">
-            <img
-              src="images/icons/arlogo.png"
-              alt="Left Logo"
-              className="h-[70px] md:h-[110px] lg:h-[125px]"
-              // windowWidth={windowWidth}
-            />
-            <p className="text-[#35d5b3] text-lg uppercase font-bold hidden md:hidden lg:block">{t("assam")}&nbsp;<span className="text-[#d648ec]">{t("rifles")}</span></p>
-          </div> */}
           <div className="hidden  md:hidden lg:flex md:justify-end  lg:justify-end items-center w-full md:w-auto mb-2 md:mb-0">
-            {/* <Logo
-              src="images/icons/sigsSmall.gif"
-              alt="Left Logo"
-              windowWidth={windowWidth}
-            /> */}
             <img
               src="images/icons/sigsSmall.gif"
               alt="Left Logo"
@@ -247,24 +199,120 @@ const Header = () => {
               <FaHome className="w-6 h-6" />
             </button>
             {/* Desktop Nav - Left */}
-            <div className="hidden sm:flex space-x-2   justify-end">
-              {renderNavItems(navItemLeft)}
+            <div
+              className="hidden sm:flex space-x-2 justify-end"
+              onMouseLeave={closeAllDropdowns}
+            >
+              {/* {renderNavItems(navItemLeft)} */}
+              {navItemLeft.map(({ id, title, items, path }) => {
+                if (!items || items.length === 0) {
+                  return (
+                    <a
+                      key={id}
+                      href={path}
+                      className={`px-3 py-2 rounded-md font-medium text-white hover:text-emerald-500 ${textBase}`}
+                    >
+                      {t(title)}
+                    </a>
+                  );
+                }
+                return (
+                  <div
+                    className="relative dropdown group hover-dropdown"
+                    key={id}
+                    onMouseEnter={() => {
+                      closeAllDropdowns();
+                    }}
+                    onMouseLeave={closeAllDropdowns}
+                  >
+                    <button
+                      className={`bg-transparent hover:border-none border-none inline-flex items-center px-3 py-2 ${textBase} text-white rounded-md hover:text-emerald-500`}
+                    >
+                      {t(title)}
+                      <svg
+                        className="ml-1 h-4 w-4 fill-current"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                      >
+                        <path d="M5.25 7.5L10 12.25L14.75 7.5H5.25Z" />
+                      </svg>
+                    </button>
+
+                    <div className="dropdown-menu absolute left-0 mt-0 shadow-lg w-56 z-50">
+                      {/* {renderDropdownItems(items)} */}
+                      {items.map((item, i) => {
+                        const hasSubItems = item.items?.length;
+                        const subKey = `${id}-${i}`;
+                        const isSubOpen = openDropdowns[subKey];
+                        return (
+                          <div
+                            key={subKey}
+                            className="relative "
+                            onMouseEnter={() => {
+                              closeAllDropdowns();
+                              toggleDropdown(subKey);
+                            }}
+                            onMouseLeave={closeAllDropdowns}
+                          >
+                            {hasSubItems ? (
+                              <div className="relative pl-2">
+                                <a
+                                  className={` ${textBase} px-3 py-2  bg-gray-900 font-medium text-gray-200 hover:text-pink-500 text-start cursor-pointer w-full flex justify-between items-center`}
+                                >
+                                  {t(item.label || item.title)}
+                                  <span className="">
+                                    {isSubOpen ? (
+                                      <IoIosArrowUp className="text-white " />
+                                    ) : (
+                                      <IoIosArrowForward className="text-white " />
+                                    )}
+                                  </span>
+                                </a>
+                                {isSubOpen && (
+                                  <div className="absolute left-full top-0 mt-0 rounded-md shadow-lg z-50 min-w-[10rem]">
+                                    <div className="py-1">
+                                      {item.items.map((sub, j) => (
+                                        <div
+                                          key={j}
+                                          className=" hover:bg-gray-100"
+                                        >
+                                          {renderLink(sub)}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <div className="ml-2">
+                                {item.external ? (
+                                  <a
+                                    href={item.path || "/"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`}
+                                  >
+                                    {t(item.label || item.title)}
+                                  </a>
+                                ) : (
+                                  <a
+                                    href={item.path || "/"}
+                                    className={` ${textBase} block px-3 py-2 text-sm bg-gray-900  font-medium text-gray-200 hover:text-pink-500 text-start`}
+                                  >
+                                    {t(item.label || item.title)}
+                                  </a>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            {/* <div className="  flex-shrink-0 flex justify-center items-center  max-w-[15%]">
-              <img
-                src="/docs/compressedimages/184.png"
-                alt="Logo"
-                //
-                className={` cursor-pointer  transition-all object-fill duration-300 ${
-                  showNavbar ? "" : "md:h-[80px]"
-                }`}
-                onClick={() => navigate("/")}
-              />
-            </div> */}
-            {/* Desktop Nav - Right */}
-            <div className="hidden sm:flex space-x-2   justify-start">
-              {renderNavItems(navItemRight)}
-            </div>
+
             {/* Search */}
             <div className="search-container flex items-center space-x-2 ml-0 md:ml-2">
               <div className="flex items-center justify-center">
@@ -328,16 +376,16 @@ const Header = () => {
         {isOpen && (
           <div className="sm:hidden" id="mobile-menu">
             <div className="px-2 pt-2 pb-3 space-y-1">
-              {[...navItemLeft, ...navItemRight].map((section) => {
+              {[...navItemLeft].map((section) => {
                 const sectionHasItems = section.items?.length;
-                const isSectionOpen = openDropdowns[section.id];
+                const isSectionOpen = openDropdownsMobile[section.id];
 
                 return (
                   <div key={section.id}>
                     {sectionHasItems ? (
                       <>
                         <button
-                          onClick={() => toggleDropdown(section.id)}
+                          onClick={() => toggleDropdownMobile(section.id)}
                           className="w-full bg-gray-500 flex justify-between items-center px-3 py-2 text-left text-gray-300 font-semibold hover:text-white"
                         >
                           {t(section.title)}
@@ -348,19 +396,21 @@ const Header = () => {
                             {section.items.map((item, i) => {
                               const hasSubItems = item.items?.length;
                               const subKey = `${section.id}-${i}`;
-                              const isSubOpen = openDropdowns[subKey];
+                              const isSubOpen = openDropdownsMobile[subKey];
 
                               return (
-                                <div key={subKey} className="">
+                                <div key={subKey} className="px-2 bg-gray-900">
                                   {hasSubItems ? (
                                     <>
-                                      <button
-                                        onClick={() => toggleDropdown(subKey)}
+                                      <a
+                                        onClick={() =>
+                                          toggleDropdownMobile(subKey)
+                                        }
                                         className="w-full  flex justify-between items-center px-3 py-1 text-left text-gray-300 hover:text-gray-300"
                                       >
-                                        {t(item.title)}
+                                        {t(item.title || item.label)}
                                         <span>{isSubOpen ? "−" : "+"}</span>
-                                      </button>
+                                      </a>
                                       {isSubOpen && (
                                         <div className="ml-4">
                                           {item.items.map((sub, j) => (
@@ -385,7 +435,7 @@ const Header = () => {
                     ) : (
                       <a
                         href="/"
-                        className="block px-3 py-2 text-gray-700 hover:text-indigo-600 text-base font-medium"
+                        className="block px-3 py-2  bg-gray-500  text-gray-300 font-semibold hover:text-white  text-base text-start"
                       >
                         {t(section.title)}
                       </a>
@@ -402,12 +452,8 @@ const Header = () => {
 };
 
 export default Header;
+
 const navItemLeft = [
-  //   {
-  //     title: "Home",
-  //     id: "home",
-  //     items: [],
-  //   },
   {
     title: "About Us",
     id: "about",
@@ -426,21 +472,44 @@ const navItemLeft = [
     ],
   },
   {
-    title: "Training",
-    id: "training-information",
-    items: [
-      { path: "/artc", label: "atrc" },
-      { path: "/faqs", label: "FAQ" },
-    ],
-  },
-];
-const navItemRight = [
-  {
     title: "publication",
     id: "policy",
     items: [
       { path: "/cyber-security", label: "Cyber Security policies" },
       { path: "/ar-policies-and-acts", label: "Policies" },
+    ],
+  },
+  // { path: "/honours-and-awards", title: "Honor & Awards", id: "ms_br", items: [] },
+  {
+    path: "/honours-and-awards",
+    title: "Honor & Awards",
+    id: "Honor & Awards",
+    // items: [
+    //   { path: "/artc", label: "atrc" },
+    //   { path: "/faqs", label: "FAQ" },
+    // ],
+  },
+  {
+    title: "Veteran Cell",
+    id: "veteran-cell",
+    path: "",
+    items: [
+      {
+        label: "ayushmanCAPF",
+        items: [
+          {
+            path: "/docs/ayushman caf/CGHS-EMPANELED-HCOs-FOR-CONVERGENCE-SCHEME.pdf",
+            label: "List of Emplaned Hospitals",
+            external: true,
+          },
+          {
+            path: "/docs/ayushman caf/User-Manual-for-Reimbursement-Module.pdf",
+            label: "Re-inbursement user manual",
+            external: true,
+          },
+          { path: "/faqs-ayushman", label: "FAQS" },
+        ],
+      },
     ],
   },
 

@@ -146,7 +146,7 @@ const Footer = () => {
         <div className=" col-span-12 md:col-span-3 flex flex-col  items-center md:items-start justify-center gap-1">
           <div>{t("web_oned_provided")}</div>
           <div>
-            {t("lastUpdated")} {lastEntryDate}
+            {t("lastUpdated")} : 21/07/2025
           </div>
         </div>
         <div className="col-span-12 md:col-span-6 text-center mt-2 md:mt-0 text-gray-400 text-xs md:text-sm">

@@ -40,15 +40,20 @@ const ARNewsContent = () => {
 
             <div
               className="p-2 cursor-pointer"
-              onClick={() => navigate("/join-assam-rifles")}
+              // onClick={() => navigate("/join-assam-rifles")}
             >
-              <h3 className={`${textxl} font-semibold text-white mb-1` }>
+              <a
+                href="https://www.assamrifles.gov.in/onlineapp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${textxl} font-semibold text-yellow-300 mb-1 hover:text-yellow-400 `}
+              >
                 {t(`joinAssamRifles`)}
-              </h3>
+              </a>
               {/* <p className="text-gray-300 text-sm">{item.summary}</p> */}
-              <p className={`text-yellow-300 ${textsm} mt-1 hover:underline`}>
+              {/* <p className={`text-yellow-300 ${textsm} mt-1 hover:underline`}>
                 {t("readMore")}
-              </p>
+              </p> */}
             </div>
           </div>
         </div>
@@ -56,17 +61,19 @@ const ARNewsContent = () => {
         {/* Right Section: Latest News */}
         <div className="md:col-span-4 border bg-bgOffWhite ">
           <div className="flex flex-row items-center justify-between p-2 px-3  bg-blue-900">
-            <p className={`text-gray-200 font-semibold  tracking-widest ${textxl}`}>
-              {t("latest")} Notifications
+            <p
+              className={`text-gray-200 font-semibold  tracking-widest ${textxl}`}
+            >
+              {t("latest")} {t("Notifications")} / {t("recruitment")}
             </p>
             {/* <AiOutlineForward className="text-white" /> */}
             <AiOutlineRight
               className="text-white cursor-pointer "
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/join-assam-rifles")}
             />
           </div>
 
-          {isLoading ? (
+          {/* {isLoading ? (
             <div className="w-full text-center my-10">
               <div className="flex flex-col justify-center items-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
@@ -75,7 +82,7 @@ const ARNewsContent = () => {
             </div>
           ) : isError ? (
             <>{error?.message}</>
-          ) : (
+          ) : ( */}
             <div className="h-[400px] px-4 overflow-hidden relative">
               <marquee
                 ref={marqueeRef}
@@ -86,26 +93,32 @@ const ARNewsContent = () => {
                 onMouseOut={() => marqueeRef.current?.start()}
                 className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px]"
               >
-                {data?.rData?.newsList?.map((news, index) => (
+                {staticNews?.map((news, index) => (
                   <div
                     key={index}
                     className="border-b border-gray-700 pb-4 cursor-pointer hover:underline text-start"
-                    onClick={() => window.open(news?.navigate_url, "_blank")}
+                    onClick={() => window.open(news?.path, "_blank")}
                   >
-                    <h3 className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}>
+                    {/* <h3
+                      className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}
+                    >
                       {news?.subject !== "NA" ? news.subject : "No Title"}
                     </h3>
-                    <p className={`${textsm} text-[#0b2e1d] dark:text-gray-300`}>
+                    <p
+                      className={`${textsm} text-[#0b2e1d] dark:text-gray-300`}
+                    >
                       {news?.date_uploaded}
-                    </p>
-                    <p className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2`}>
-                      {news?.details}
+                    </p> */}
+                    <p
+                      className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2`}
+                    >
+                      {t(news?.summary)}
                     </p>
                   </div>
                 ))}
               </marquee>
             </div>
-          )}
+          {/* )} */}
         </div>
       </div>
     </section>
@@ -114,23 +127,30 @@ const ARNewsContent = () => {
 
 export default ARNewsContent;
 
-// const staticNews = [
-//   {
-//     title: "CBI Cracks Major Cyber Fraud Case",
-//     date: "May 28, 2025",
-//     summary:
-//       "CBI successfully dismantled a large-scale cyber fraud ring operating across multiple states.",
-//   },
-//   {
-//     title: "New Training Program for Officers",
-//     date: "May 15, 2025",
-//     summary:
-//       "CBI launches an advanced training module focused on digital forensics and cybercrime prevention.",
-//   },
-//   {
-//     title: "Inter-State Operation Nets Key Suspect",
-//     date: "April 30, 2025",
-//     summary:
-//       "Joint operation led to the arrest of a fugitive involved in high-profile economic offences.",
-//   },
-// ];
+const staticNews = [
+  {
+    path: "",
+    summary: "welcomeToRecruitmentRally",
+  },
+  {
+    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/1215%20dt%2004%20Nov%202024.pdf",
+    summary: "downloadCallLetterPST",
+  },
+  {
+    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Notification%20431%20dt%2006%20Sep%202024.pdf",
+    summary: "meritoriousSportsPersonsRally",
+  },
+  {
+    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20325%20dt%2018%20Jun%202024.pdf",
+    summary: "joiningInstructionsSelectedCandidates",
+  },
+  {
+    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/308%20dt%2007%20Jun%202024.pdf",
+    summary: "finalResultCompassionateGround",
+  },
+  {
+    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20274%20dt%2020%20May%202024.pdf",
+
+    summary: "joiningInstructionsConstableRifleman",
+  },
+];

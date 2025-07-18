@@ -651,9 +651,13 @@
   "opAcheivement": "Operational Achievements",
   "website_visitor": "Website Visitor",
   "ar_managed_by": "Assam Rifles Website Managed by",
-  "ar_maintain_by":"Assam Rifles Website Maintained by",
+  "ar_maintain_by": "Assam Rifles Website Maintained by",
   "web_oned_provided": "Website Content Owned and Provided by Assam Rifles",
   "WelcometoArWeb": "Welcome to Assam Rifles (Force That Binds the North East) Website",
   "assam": "ASSAM",
-  "rifles": "RIFLES"
+  "rifles": "RIFLES",
+  "Re-inbursement user manual": " Reimbursement User Manual",
+  "Veteran Cell": "Veteran Cell",
+  "Notifications": "Notifications",
+  "recruitment": "Recruitment"
 }

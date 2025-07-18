@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { getTextSizeForbase } from "../utils/textSize";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 const CARD_WIDTH = 260;
 const GAP = 16;
@@ -35,6 +37,13 @@ function SlidingCardsB() {
       }
     }, 3000);
   }, []);
+  const scrollNext = () => {
+    scrollRef.current?.scrollBy({ left: SCROLL_AMOUNT, behavior: "smooth" });
+  };
+
+  const scrollPrev = () => {
+    scrollRef.current?.scrollBy({ left: -SCROLL_AMOUNT, behavior: "smooth" });
+  };
 
   const stopAutoScroll = useCallback(() => {
     if (intervalRef.current) {
@@ -49,7 +58,23 @@ function SlidingCardsB() {
   }, [startAutoScroll, stopAutoScroll]);
 
   return (
-    <div className="overflow-hidden  pr-4 pl-2">
+    <div className=" relative overflow-hidden  pr-4 pl-2">
+      <button
+        onClick={scrollPrev}
+        className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center text-white z-20"
+        // className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-transparent hover:bg-white shadow-md  p-2"
+        aria-label="Scroll Left"
+      >
+        <IoIosArrowBack className="text-white absolute " />
+      </button>
+      <button
+        onClick={scrollNext}
+        // className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-transparent hover:bg-white shadow-md p-2"
+        className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
+        aria-label="Scroll Right"
+      >
+        <IoIosArrowForward className="text-white absolute " />
+      </button>
       <div
         ref={scrollRef}
         onMouseEnter={stopAutoScroll}
@@ -59,7 +84,8 @@ function SlidingCardsB() {
         {originalItems.map((item, index) => (
           <div
             key={index}
-            className="w-[260px] flex-shrink-0 bg-bgOffWhite shadow-md border flex items-center px-3 py-2 gap-4 rounded"
+            className="w-[260px] flex-shrink-0 bg-bgOffWhite shadow-md  flex items-center px-3 py-2 gap-4 rounded hover:bg-blue-900  group  cursor-pointer"
+            onClick={() => window.open(item?.path, "_blank")}
           >
             <img src={item.icon} alt={item.title} className="w-14 h-14" />
             {item.external ? (
@@ -67,14 +93,14 @@ function SlidingCardsB() {
                 href={item.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${textBase} font-medium text-sky-900 hover:underline`}
+                className={`${textBase} font-medium text-sky-900  group-hover:text-gray-100 `}
               >
                 {t(item.title)}
               </a>
             ) : (
               <a
-                href={item.path}
-                className={`${textBase} font-medium text-sky-900 hover:underline`}
+                // href={item.path}
+                className={`${textBase} font-medium text-sky-900  group-hover:text-gray-100 `}
               >
                 {t(item.title)}
               </a>
