@@ -12,11 +12,24 @@ import {
   getTextSizeForxl,
 } from "../utils/textSize";
 import { useQueryARNews } from "../useHook/query/useQueryARNews";
+import { useQueryPublication } from "../useHook/query/useQueryPublication";
 
 const NewsContent = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
-  const {data:arData, isLoading:arIsLoading, isError:arIsError,error:arError}= useQueryARNews();
+  const {
+    data: arData,
+    isLoading: arIsLoading,
+    isError: arIsError,
+    error: arError,
+  } = useQueryARNews();
+
+  const {
+    data: publicationdata,
+    isLoading: publicationIsLoading,
+    error: publicationError,
+    isError: publicationIsError,
+  } = useQueryPublication();
   const marqueeRef = useRef(null);
   const marqueeRefAcheivement = useRef(null);
   const textSize = useSelector((state) => state.text.size);
@@ -131,7 +144,8 @@ const NewsContent = () => {
             </p>
             <AiOutlineRight
               className="text-white cursor-pointer "
-              onClick={() => navigate("/operation-achievement")}
+              // onClick={() => navigate("/operation-achievement")}
+              onClick={() => navigate("/latest-publications")}
             />
           </div>
 
@@ -147,7 +161,7 @@ const NewsContent = () => {
           ) : isError ? (
             <>{error?.message}</>
           ) : ( */}
-        {arIsLoading ? (
+          {/* {arIsLoading ? (
             <div className="w-full text-center my-10">
               <div className="flex flex-col justify-center items-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
@@ -166,10 +180,12 @@ const NewsContent = () => {
                 direction="up"
                 scrollamount="6"
                 onMouseOver={() =>
-                  marqueeRefAcheivement.current && marqueeRefAcheivement.current.stop()
+                  marqueeRefAcheivement.current &&
+                  marqueeRefAcheivement.current.stop()
                 }
                 onMouseOut={() =>
-                  marqueeRefAcheivement.current && marqueeRefAcheivement.current.start()
+                  marqueeRefAcheivement.current &&
+                  marqueeRefAcheivement.current.start()
                 }
                 className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
                 // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
@@ -194,6 +210,70 @@ const NewsContent = () => {
                       className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
                     >
                       {news?.subject}
+                    </p>
+                  </div>
+                ))}
+              </marquee>
+            </div>
+          )} */}
+
+          {publicationIsLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dark:text-gray-300">
+                  {t("loading")}
+                </p>
+              </div>
+            </div>
+          ) : publicationIsError ? (
+            <>{publicationError?.message}</>
+          ) : (
+            <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
+              <marquee
+                ref={marqueeRefAcheivement}
+                behavior="scroll"
+                direction="up"
+                scrollamount="6"
+                onMouseOver={() =>
+                  marqueeRefAcheivement.current &&
+                  marqueeRefAcheivement.current.stop()
+                }
+                onMouseOut={() =>
+                  marqueeRefAcheivement.current &&
+                  marqueeRefAcheivement.current.start()
+                }
+                className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
+                // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+              >
+                {publicationdata.slice(0, 7).map((publication, index) => (
+                  <div
+                    key={index}
+                    className={`border-b border-gray-800 py-2 cursor-pointer text-start ${
+                      publication?.navigate_url
+                        ? "hover:underline"
+                        : "text-gray-400 cursor-default"
+                    }`}
+                    onClick={() => {
+                      if (publication?.navigate_url) {
+                        window.open(publication.navigate_url, "_blank");
+                      }
+                    }}
+                  >
+                    <h3
+                      className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                    >
+                      {publication?.subject || t("noTitleAvailable")}
+                    </h3>
+                    <p
+                      className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                    >
+                      {publication?.date_uploaded || t("noDataAvailable")}
+                    </p>
+                    <p
+                      className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                    >
+                      {publication?.details || t("noDetailsAvailable")}
                     </p>
                   </div>
                 ))}

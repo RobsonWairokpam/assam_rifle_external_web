@@ -91,33 +91,45 @@ const DirectorGenerals = () => {
   );
 };
 
-const LeaderGrid = ({ leaders }) => (
-  <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-8 mb-8">
-    {leaders.map((leader, index) => (
-      <div
-        key={index}
-        className="relative overflow-hidden  bg-white shadow-xl group transition-transform duration-300  hover:shadow-2xl"
-      >
-        <div className="w-full h-[260px] overflow-hidden relative">
-          <div className="w-full h-full">
-            <GeneralImage
-              src={leader.image}
-              alt={leader.name}
-              name={leader.name}
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-200 via-transparent to-black opacity-70" />
-          <div className="absolute bottom-0 w-full p-4 text-gray-100 z-10">
-            <h6 className="text-base font-bold m-0">{leader.name}</h6>
-            <p className="text-sm mt-1 mb-1">{leader.title}</p>
-            <span className="inline-block mt-2  text-gray-300 text-xs px-2 py-1 rounded-full font-semibold">
-              {leader.tenure}
-            </span>
+const LeaderGrid = ({ leaders }) => {
+  const parseStartDate = (tenure) => {
+    if (!tenure || typeof tenure !== "string") return new Date(0);
+    const [startStr] = tenure.split(" - ");
+    const start = new Date(startStr.trim());
+    return isNaN(start.getTime()) ? new Date(0) : start;
+  };
+
+  const sortedLeaders = [...leaders].sort(
+    (a, b) => parseStartDate(b.tenure) - parseStartDate(a.tenure) // or reverse for newest first
+  );
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-8 mb-8">
+      {sortedLeaders.map((leader, index) => (
+        <div
+          key={index}
+          className="relative overflow-hidden  bg-white shadow-xl group transition-transform duration-300  hover:shadow-2xl"
+        >
+          <div className="w-full h-[300px] overflow-hidden relative">
+            <div className="w-full h-full">
+              <GeneralImage
+                src={leader.image}
+                alt={leader.name}
+                name={leader.name}
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-200 via-transparent to-black opacity-70" />
+            <div className="absolute bottom-0 w-full p-4 text-gray-100 z-10">
+              <h6 className="text-base font-bold m-0">{leader.name}</h6>
+              <p className="text-sm mt-1 mb-1">{leader.title}</p>
+              <span className="inline-block mt-2  text-gray-300 text-xs px-2 py-1 rounded-full font-semibold">
+                {leader.tenure}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-    ))}
-  </div>
-);
+      ))}
+    </div>
+  );
+};
 
 export default DirectorGenerals;

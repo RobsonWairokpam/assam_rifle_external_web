@@ -55,7 +55,7 @@ function Latestdata() {
     if (!images.length) {
       return (
         <div className="w-full h-[150px] flex justify-center items-center ">
-          <p className="text-gray-200 m-0">{t("noImageAvailable")}</p>
+          <p className="text-[#0b2e1d] m-0">{t("noImageAvailable")}</p>
         </div>
       );
     }
@@ -106,30 +106,30 @@ function Latestdata() {
         )}
 
         <div className="hidden absolute inset-0 justify-center items-center bg-gray-100">
-          <p className="text-gray-500 m-0">{t("imageLoadError")}</p>
+          <p className="text-[#0b2e1d] m-0">{t("imageLoadError")}</p>
         </div>
       </div>
     );
   };
 
   const renderLoading = () => (
-    <div className="w-full text-center my-10">
+    <div className="w-full text-center my-10 bg-gray-200 min-h-[120px] flex justify-center items-center">
       <div className="flex flex-col justify-center items-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-        <p className="text-gray-200">{t("loading")}</p>
+        <p className="text-[#0b2e1d]">{t("loading")}</p>
       </div>
     </div>
   );
 
   return (
-    <div className="container mx-auto mt-4 min-h-screen px-4 md:my-6">
-      <div
+    <div className="container mx-auto mt-4  min-h-screen px-4 md:my-6">
+      {/* <div
         className="bg-[url(/images/pressRelease.jpg)] mb-6 h-[300px] w-full bg-black bg-cover bg-center bg-no-repeat"
         // style={{ backgroundImage: "url(../../../images/pressRelease.jpg)" }}
-      ></div>
+      ></div> */}
 
       <h1 className="text-3xl font-bold text-center text-yellow-400 mb-6 relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-[3px] after:bg-[#3b5998]">
-        {t("pressReleases")}
+        {t("opAcheivement")} &nbsp; ({t("pressReleases")})
       </h1>
 
       {isLoading ? (
@@ -144,17 +144,17 @@ function Latestdata() {
         data?.map((publication, index) => (
           <div
             key={publication?.content_id || index}
-            className="py-6 bg-gray-700"
+            className="py-6 bg-gray-200"
           >
             <div className="grid md:grid-cols-3 gap-4 mt:2 md:mt-4 ">
               <div className="md:col-span-2 px-5 text-start">
-                <h2 className="text-xl font-medium text-emerald-400">
+                <h2 className="text-xl font-medium text-[#0b2e1d]">
                   {publication?.subject || t("noTitleAvailable")}
                 </h2>
-                <p className="mb-2 text-gray-200 text-start">
+                <p className="mb-2 text-[#0b2e1d] text-start">
                   {publication?.details || t("noDetailsAvailable")}
                 </p>
-                <p className="text-sm text-gray-200">
+                <p className="text-sm text-[#0b2e1d]">
                   {publication?.date_uploaded || t("noDataAvailable")}
                 </p>
 
