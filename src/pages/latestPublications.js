@@ -141,39 +141,45 @@ function Latestdata() {
           </div>
         </div>
       ) : data && data?.length > 0 ? (
-        data?.map((publication, index) => (
-          <div
-            key={publication?.content_id || index}
-            className="py-6 bg-gray-200"
-          >
-            <div className="grid md:grid-cols-3 gap-4 mt:2 md:mt-4 ">
-              <div className="md:col-span-2 px-5 text-start">
-                <h2 className="text-xl font-medium text-[#0b2e1d]">
-                  {publication?.subject || t("noTitleAvailable")}
-                </h2>
-                <p className="mb-2 text-[#0b2e1d] text-start">
-                  {publication?.details || t("noDetailsAvailable")}
-                </p>
-                <p className="text-sm text-[#0b2e1d]">
-                  {publication?.date_uploaded || t("noDataAvailable")}
-                </p>
+        [...data]
+          ?.sort((a, b) => {
+            const dateA = new Date(a?.date_uploaded || 0);
+            const dateB = new Date(b?.date_uploaded || 0);
+            return dateB - dateA; // latest first
+          })
+          ?.map((publication, index) => (
+            <div
+              key={publication?.content_id || index}
+              className="py-6 bg-gray-200"
+            >
+              <div className="grid md:grid-cols-3 gap-4 mt:2 md:mt-4 ">
+                <div className="md:col-span-2 px-5 text-start">
+                  <h2 className="text-xl font-medium text-[#0b2e1d]">
+                    {publication?.subject || t("noTitleAvailable")}
+                  </h2>
+                  <p className="mb-2 text-[#0b2e1d] text-start">
+                    {publication?.details || t("noDetailsAvailable")}
+                  </p>
+                  <p className="text-sm text-[#0b2e1d]">
+                    {publication?.date_uploaded || t("noDataAvailable")}
+                  </p>
 
-                {publication?.navigate_url && (
-                  <a
-                    href={publication?.navigate_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-2 px-3 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-500 hover:text-white text-sm"
-                  >
-                    {t("readMore")}
-                  </a>
-                )}
+                  {publication?.navigate_url && (
+                    <a
+                      href={publication?.navigate_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-2 px-3 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-500 hover:text-white text-sm"
+                    >
+                      {t("readMore")}
+                    </a>
+                  )}
+                </div>
+                <div>{renderImage(publication)}</div>
               </div>
-              <div>{renderImage(publication)}</div>
+              <hr className="my-6 border-gray-300" />
             </div>
-            <hr className="my-6 border-gray-300" />
-          </div>
-        ))
+          ))
       ) : (
         <div className="text-center my-10">
           <div className="bg-blue-100 text-blue-700 px-4 py-2 rounded">
