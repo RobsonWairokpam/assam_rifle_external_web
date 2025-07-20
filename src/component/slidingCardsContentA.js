@@ -54,11 +54,11 @@ function SlidingCards() {
   }, [startAutoScroll, stopAutoScroll]);
 
   return (
-    <div className=" relative overflow-hidden  pr-4 pl-2">
+    <div className=" relative group overflow-hidden  pr-4 pl-2">
       {/* Scroll Buttons */}
       <button
         onClick={scrollPrev}
-        className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center text-white z-20"
+        className=" absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 hidden  group-hover:flex  items-center justify-center text-white z-20"
         // className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-transparent hover:bg-white shadow-md  p-2"
         aria-label="Scroll Left"
       >
@@ -67,7 +67,7 @@ function SlidingCards() {
       <button
         onClick={scrollNext}
         // className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-transparent hover:bg-white shadow-md p-2"
-        className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
+        className=" absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 hidden  group-hover:flex  items-center justify-center  text-white z-20"
         aria-label="Scroll Right"
       >
         <IoIosArrowForward className="text-white absolute " />
@@ -119,7 +119,7 @@ const originalItems = [
   { title: "argis", icon: "/images/icons/logo_01.webp", path: "/argis" },
   { title: "warb", icon: "/images/icons/WARB.jpeg", path: "/warb" },
   {
-    title: "AR-SPARSH",
+    title: "AR_SPARSH",
     icon: "/images/icons/logo_01.webp",
     path: "https://play.google.com/store/apps/details?id=com.arsparsh.ars&hl=en_IN",
     external: true,

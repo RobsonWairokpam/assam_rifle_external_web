@@ -5,6 +5,11 @@ const News = () => {
   const { t } = useTranslation();
 
   const { data, isLoading, isError, error } = useQueryNews();
+  console.log({
+    DATATTAANEW___________________________________: data?.rData?.newsList.map(
+      (e) => e.attachments
+    ),
+  });
 
   const formatDate = (date) => {
     const options = { year: "numeric", month: "short", day: "numeric" };
@@ -88,6 +93,51 @@ const News = () => {
                       <p>{t("noDescriptionAvailable")}</p>
                     )}
                   </div>
+                  {item?.attachments.length > 0 ? (
+                    <div className="text-sm text-gray-700 mt-auto">
+                      {item.attachments.map((e, index) => {
+                        const base64 = e?.file_data || "";
+                        const fileName =
+                          e?.file_name || t("noFileNameAvailable");
+
+                        // Determine MIME type
+                        let mimeType = "";
+                        if (base64.startsWith("JVBER")) {
+                          mimeType = "application/pdf";
+                        } else if (base64.startsWith("/9j")) {
+                          mimeType = "image/jpeg";
+                        } else if (base64.startsWith("iVBOR")) {
+                          mimeType = "image/png";
+                        } else {
+                          return (
+                            <p key={index}>{fileName} (Unsupported format)</p>
+                          );
+                        }
+
+                        // Decode base64 to binary
+                        const byteCharacters = atob(base64);
+                        const byteNumbers = Array.from(byteCharacters).map(
+                          (char) => char.charCodeAt(0)
+                        );
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], { type: mimeType });
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        return (
+                          <p key={index}>
+                            <a
+                              href={blobUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:underline"
+                            >
+                              {fileName}
+                            </a>
+                          </p>
+                        );
+                      })}
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ))}

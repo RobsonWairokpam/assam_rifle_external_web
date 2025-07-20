@@ -11,18 +11,11 @@ import {
   getTextSizeForsm,
   getTextSizeForxl,
 } from "../utils/textSize";
-import { useQueryARNews } from "../useHook/query/useQueryARNews";
 import { useQueryPublication } from "../useHook/query/useQueryPublication";
 
 const NewsContent = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
-  const {
-    data: arData,
-    isLoading: arIsLoading,
-    isError: arIsError,
-    error: arError,
-  } = useQueryARNews();
 
   const {
     data: publicationdata,
@@ -81,31 +74,61 @@ const NewsContent = () => {
                   marqueeRef.current && marqueeRef.current.start()
                 }
                 className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
-                // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
               >
-                {data?.rData?.newsList?.map((news, index) => (
-                  <div
-                    key={index}
-                    className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
-                    onClick={() => window.open(news?.navigate_url, "_blank")}
-                  >
-                    <h3
-                      className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                {data?.rData?.newsList?.map((news, index) => {
+                  const handleClick = () => {
+                    if (news?.navigate_url) {
+                      window.open(news.navigate_url, "_blank");
+                    } else if (news?.attachments?.length > 0) {
+                      // Look for first PDF attachment
+                      const pdfAttachment = news.attachments.find((att) =>
+                        att?.file_data?.startsWith("JVBER")
+                      );
+
+                      if (pdfAttachment) {
+                        const base64 = pdfAttachment.file_data;
+                        const byteCharacters = atob(base64);
+                        const byteNumbers = Array.from(byteCharacters).map(
+                          (char) => char.charCodeAt(0)
+                        );
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], {
+                          type: "application/pdf",
+                        });
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        window.open(blobUrl, "_blank");
+
+                        // Optional: revoke blob URL later (after delay or on unmount)
+                        // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                      }
+                    }
+                  };
+
+                  return (
+                    <div
+                      key={index}
+                      className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                      onClick={handleClick}
                     >
-                      {news?.details !== "NA" ? news?.details : "No Title"}
-                    </h3>
-                    <p
-                      className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                    >
-                      {news?.date_uploaded}
-                    </p>
-                    <p
-                      className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
-                    >
-                      {news?.subject}
-                    </p>
-                  </div>
-                ))}
+                      <h3
+                        className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                      >
+                        {news?.details !== "NA" ? news?.details : "No Title"}
+                      </h3>
+                      <p
+                        className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                      >
+                        {news?.date_uploaded}
+                      </p>
+                      <p
+                        className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                      >
+                        {news?.subject}
+                      </p>
+                    </div>
+                  );
+                })}
               </marquee>
             </div>
           )}

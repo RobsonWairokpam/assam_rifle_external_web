@@ -461,7 +461,7 @@ const navItemLeft = [
       { path: "/director-generals", label: "Director Generals" },
       { path: "/commanders", label: "Leaders" },
       { path: "/role-ar", label: "Role of Assam Rifles" },
-      { path: "/martyr-gallery", label: "Martyr's Gallery" },
+      { path: "/docs/HEROES.pdf", label: "Martyr's Gallery", external: true },
     ],
   },
   {
@@ -516,6 +516,6 @@ const navItemLeft = [
   {
     title: "rti",
     id: "quick-links",
-    items: [{ path: "/rti-information", label: "RTI" }],
+    items: [{ path: "/rti-information", label: "rti" }],
   },
 ];

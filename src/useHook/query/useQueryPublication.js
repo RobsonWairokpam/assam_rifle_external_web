@@ -15,6 +15,7 @@ export const useQueryPublication = () => {
       // console.log({ "res...": response.data });
       if (response.data.rStatus === 0 && response.data.rData?.press) {
         // Process image data with new attachment structure
+        console.log({afhskhafhksahfaskhakhfkashkfashkfhksahkfhsakhsakfhfsak:response.data});
         const processedData = response.data.rData.press.map((item) => {
           let imageData = null;
 
