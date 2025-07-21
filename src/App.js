@@ -53,6 +53,7 @@ import MartyrGallery from "./pages/martyrGallery";
 import OperationAchievement from "./pages/operationAchievement";
 import CyberSecurity from "./pages/nationalCyberSecurity";
 import ARRecruitmentsPDFViewer from "./pages/arRecruitmentPdfViewer";
+import JankariPDFViewer from "./pages/jankariPdfViewer";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -408,6 +409,20 @@ function AppRoutes() {
             <Header />
             <CyberSecurity />
             <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/jankariPdfViewer"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            {/* <Header /> */}
+            <JankariPDFViewer />
+            {/* <Footer /> */}
           </div>
           //   }
           // />

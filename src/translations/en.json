@@ -553,7 +553,7 @@
   "About Us": "About Us",
   "Structure & Administration": "Structure & Administration",
   "Training & Information": "Training & Information",
-  "Honor & Awards": "Honor & Awards",
+  "Honor & Awards": "Honours & Awards",
   "Services": "Services",
   "Organisational Structure": "Organisational Structure",
   "Director Generals": "Director Generals",
@@ -648,7 +648,7 @@
   "publication": "Publications",
   "organization": "Organization",
   "atrc": "ATRC",
-  "opAcheivement": "Operational Achievements",
+  "opAcheivement": "Achievements",
   "website_visitor": "Website Visitor",
   "ar_managed_by": "Assam Rifles Website Managed by",
   "ar_maintain_by": "Assam Rifles Website Maintained by",
@@ -661,5 +661,7 @@
   "Notifications": "Notifications",
   "recruitment": "Recruitment",
   "G20": "G20",
-  "AR_SPARSH":"AR-SPARSH"
+  "AR_SPARSH": "AR-SPARSH",
+  "Jankari": "Jankari",
+  "siroi": "Siroi"
 }

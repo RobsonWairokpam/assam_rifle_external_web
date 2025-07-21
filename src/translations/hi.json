@@ -610,7 +610,7 @@
   "publication": "प्रकाशन",
   "organization": "संगठन",
   "atrc":"असम राइफल्स प्रशिक्षण केंद्र",
-  "opAcheivement": "संचालनात्मक उपलब्धियाँ",
+  "opAcheivement": "उपलब्धियाँ",
   "website_visitor": "वेबसाइट विज़िटर",
   "ar_managed_by": "असम राइफल्स वेबसाइट प्रबंधित द्वारा",
   "ar_maintain_by": "असम राइफल्स वेबसाइट का रखरखाव",
@@ -623,5 +623,8 @@
   "Notifications": "सूचनाएँ",
   "recruitment": "भर्ती",
   "G20": "जी-२०",
-  "AR_SPARSH": "एआर_स्पर्श"
+  "AR_SPARSH": "एआर_स्पर्श",
+  "Jankari":"जानकारी",
+  "siroi":"सिरोई"
+  
 }

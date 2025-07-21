@@ -17,8 +17,10 @@ import SlidingCards from "./slidingCardsContentA";
 import SlidingCardsB from "./slidingCordsContentB";
 // import DaiMurti from "./daiMurti";
 
-const images = Array.from({ length: 10 }).map(
-  (_, i) => `/docs/img-compressed/carrosal${i + 1}-assam.jpg`
+const images = Array.from({ length: 28 }).map(
+  // (_, i) => `/docs/img-compressed/carrosal${i + 1}-assam.jpg`
+  (_, i) => `/docs/SLIDER/Slide${i + 1}.jpg`
+
 );
 const Dashboard = () => {
   const { t, i18n } = useTranslation();

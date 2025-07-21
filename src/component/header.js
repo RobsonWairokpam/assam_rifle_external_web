@@ -475,8 +475,10 @@ const navItemLeft = [
     title: "publication",
     id: "policy",
     items: [
-      { path: "/cyber-security", label: "Cyber Security policies" },
-      { path: "/ar-policies-and-acts", label: "Policies" },
+      // { path: "/cyber-security", label: "Cyber Security policies" },
+      // { path: "/ar-policies-and-acts", label: "Policies" },
+      { path: "/jankariPdfViewer", label: "Jankari", external: true },
+      { path: "/docs/Siroi 2024.pdf", label: "siroi", external: true },
     ],
   },
   // { path: "/honours-and-awards", title: "Honor & Awards", id: "ms_br", items: [] },
@@ -509,6 +511,10 @@ const navItemLeft = [
           },
           { path: "/faqs-ayushman", label: "FAQS" },
         ],
+      },
+      {
+        label: "aresa",
+        path: "/aresa",
       },
     ],
   },
