@@ -85,7 +85,7 @@ function SlidingCardsB() {
         {originalItems.map((item, index) => (
           <div
             key={index}
-            className="w-[260px] flex-shrink-0 bg-bgOffWhite shadow-md  flex items-center px-3 py-2 gap-4 rounded hover:bg-blue-900  group  cursor-pointer"
+            className="w-[260px] flex-shrink-0 bg-bgOffWhite shadow-md  flex items-center px-3 py-2 gap-4 rounded hover:bg-sky-200  group  cursor-pointer"
             onClick={() => window.open(item?.path, "_blank")}
           >
             <img src={item.icon} alt={item.title} className="w-14 h-14" />
@@ -94,14 +94,14 @@ function SlidingCardsB() {
                 href={item.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${textBase} font-medium text-sky-900  group-hover:text-gray-100 `}
+                className={`${textBase} font-medium text-sky-900  hover:text-sky-800 `}
               >
                 {t(item.title)}
               </a>
             ) : (
               <a
                 // href={item.path}
-                className={`${textBase} font-medium text-sky-900  group-hover:text-gray-100 `}
+                className={`${textBase} font-medium text-sky-900  hover:text-sky-800 `}
               >
                 {t(item.title)}
               </a>
@@ -136,7 +136,7 @@ const originalItems = [
   {
     title: "harGharTiranga",
     icon: "/images/har-ghar-tiranga-1.jpg",
-    path: "/docs/Har Ghar Tiranga/hgt.pdf",
+    path: "/har-gar-tiranga",
     external: true,
   },
   {

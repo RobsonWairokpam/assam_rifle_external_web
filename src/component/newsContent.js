@@ -269,7 +269,7 @@ const NewsContent = () => {
                 className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
                 // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
               >
-                {publicationdata.slice(0, 7).map((publication, index) => (
+                {publicationdata?.slice(0, 10).map((publication, index) => (
                   <div
                     key={index}
                     className={`border-b border-gray-800 py-2 cursor-pointer text-start ${
@@ -277,27 +277,27 @@ const NewsContent = () => {
                         ? "hover:underline"
                         : "text-gray-400 cursor-default"
                     }`}
-                    onClick={() => {
-                      if (publication?.navigate_url) {
-                        window.open(publication.navigate_url, "_blank");
-                      }
-                    }}
+                    // onClick={() => {
+                    //   if (publication?.navigate_url) {
+                    //     window.open(publication.navigate_url, "_blank");
+                    //   }
+                    // }}
                   >
                     <h3
                       className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
                     >
-                      {publication?.subject || t("noTitleAvailable")}
+                      {publication?.SUBJECT || t("noTitleAvailable")}
                     </h3>
                     <p
                       className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
                     >
-                      {publication?.date_uploaded || t("noDataAvailable")}
+                      {publication?.DATE_UPLOADED || t("noDataAvailable")}
                     </p>
-                    <p
+                    {/* <p
                       className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
                     >
-                      {publication?.details || t("noDetailsAvailable")}
-                    </p>
+                      {publication?.DETAILS || t("noDetailsAvailable")}
+                    </p> */}
                   </div>
                 ))}
               </marquee>

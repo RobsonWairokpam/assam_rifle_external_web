@@ -21,7 +21,6 @@ const ARNewsContent = () => {
   const textxl = getTextSizeForxl(textSize);
   const textlg = getTextSizeForlg(textSize);
   const textsm = getTextSizeForsm(textSize);
-  // console.log("ARNewsContent data:", data?.rData?.rData);
   return (
     <section className="text-white py-10 px-4 md:px-4 border-t border-white/20">
       <div className=" mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 w-full">

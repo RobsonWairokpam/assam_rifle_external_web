@@ -125,19 +125,21 @@ const Footer = () => {
             {t("contact")}
           </Link>
           <span className="text-gray-500">|</span>
-          <Link
-            to="https://www.townscript.com/e/assam-rifles-hm-2024"
+          <a
+            href="https://www.townscript.com/e/assam-rifles-hm-2024"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-white text-sm hover:text-red-600 font-bold px-1"
           >
             {t("websitePolicy")}
-          </Link>
-          <span className="text-gray-500">|</span>
+          </a>
+          {/* <span className="text-gray-500">|</span>
           <Link
             to="/site-map"
             className="text-white text-sm hover:text-red-600 font-bold px-1"
           >
             {t("siteMap")}
-          </Link>
+          </Link> */}
         </div>
       </div>
 
@@ -145,9 +147,7 @@ const Footer = () => {
       <div className="grid grid-cols-12 w-full px-4 bg-gray-800 border-t border-white/20 py-3 text-center text-sm shadow-[0px_-2px_8px_rgba(0,0,0,0.2)]">
         <div className=" col-span-12 md:col-span-3 flex flex-col  items-center md:items-start justify-center gap-1">
           <div>{t("web_oned_provided")}</div>
-          <div>
-            {t("lastUpdated")} : 21/07/2025
-          </div>
+          <div>{t("lastUpdated")} : 21/07/2025</div>
         </div>
         <div className="col-span-12 md:col-span-6 text-center mt-2 md:mt-0 text-gray-400 text-xs md:text-sm">
           <span id="visitCounter">

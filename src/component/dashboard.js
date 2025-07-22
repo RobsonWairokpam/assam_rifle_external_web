@@ -28,7 +28,6 @@ const Dashboard = () => {
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
-  console.log("Check New 02 ");
   useEffect(() => {
     i18n.changeLanguage(savedLanguage ? savedLanguage : currentLanguage);
   }, []);

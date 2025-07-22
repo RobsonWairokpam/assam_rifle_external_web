@@ -479,6 +479,7 @@ const navItemLeft = [
       // { path: "/ar-policies-and-acts", label: "Policies" },
       { path: "/jankariPdfViewer", label: "Jankari", external: true },
       { path: "/docs/Siroi 2024.pdf", label: "siroi", external: true },
+      { path: "/ar_regulation", label: "ARRegulation", external: true },
     ],
   },
   // { path: "/honours-and-awards", title: "Honor & Awards", id: "ms_br", items: [] },

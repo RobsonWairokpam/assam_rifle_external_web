@@ -18,6 +18,7 @@ function Latestdata() {
   //   setLoading(false);
   // }, []);
 
+
   const getImageAttachments = (publication) => {
     if (!publication) return [];
     if (publication.attachments && Array.isArray(publication.attachments)) {
@@ -140,7 +141,7 @@ function Latestdata() {
             {t("error")}: {error?.message}
           </div>
         </div>
-      ) : data && data?.length > 0 ? (
+      ) : data && data.length > 0 ? (
         [...data]
           ?.sort((a, b) => {
             const dateA = new Date(a?.date_uploaded || 0);
@@ -152,19 +153,30 @@ function Latestdata() {
               key={publication?.content_id || index}
               className="py-6 bg-gray-200"
             >
-              <div className="grid md:grid-cols-3 gap-4 mt:2 md:mt-4 ">
-                <div className="md:col-span-2 px-5 text-start">
+              <div className="grid md:grid-cols-3 gap-4 mt:2  ">
+                <div className="md:col-span-3 px-5 text-start">
                   <h2 className="text-xl font-medium text-[#0b2e1d]">
-                    {publication?.subject || t("noTitleAvailable")}
+                    {publication?.SUBJECT || t("noTitleAvailable")}
                   </h2>
-                  <p className="mb-2 text-[#0b2e1d] text-start">
-                    {publication?.details || t("noDetailsAvailable")}
+                  <p className=" text-[#0b2e1d] text-start">
+                    {publication?.DETAILS
+                      ? publication.DETAILS.length > 200
+                        ? publication.DETAILS.slice(0, 200) + "..."
+                        : publication.DETAILS
+                      : t("noDetailsAvailable")}
+                    <div
+                     
+                      className="text-blue-600 cursor-pointer hover:underline"
+                      onClick={() => window.open(`/press-release-deatials/${publication?.CONTENT_ID}`, "_blank")}
+                    >
+                      {t("readMore")}
+                    </div>
                   </p>
                   <p className="text-sm text-[#0b2e1d]">
-                    {publication?.date_uploaded || t("noDataAvailable")}
+                    {publication?.DATE_UPLOADED || t("noDataAvailable")}
                   </p>
 
-                  {publication?.navigate_url && (
+                  {/* {publication?.navigate_url && (
                     <a
                       href={publication?.navigate_url}
                       target="_blank"
@@ -173,11 +185,11 @@ function Latestdata() {
                     >
                       {t("readMore")}
                     </a>
-                  )}
+                  )} */}
                 </div>
-                <div>{renderImage(publication)}</div>
+                {/* <div>{renderImage(publication)}</div> */}
               </div>
-              <hr className="my-6 border-gray-300" />
+              <hr className="my-2 border-gray-300" />
             </div>
           ))
       ) : (
