@@ -93,12 +93,17 @@ const ARNewsContent = () => {
                 onMouseOut={() => marqueeRef.current?.start()}
                 className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px] min-[300px]:"
               >
-                {data?.rData?.rData?.map((news, index) => (
+                {data?.map((news, index) => (
                   <div
                     key={index}
                     className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
                     // onClick={() => navigate(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`)}
-                    onClick={() => window.open(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`, "_blank")}
+                    onClick={() =>
+                      window.open(
+                        `/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`,
+                        "_blank"
+                      )
+                    }
                   >
                     {/* <h3
                       className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}
@@ -111,7 +116,7 @@ const ARNewsContent = () => {
                       {news?.date_uploaded}
                     </p> */}
                     <p
-                      className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2`}
+                      className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2 hover:underline`}
                     >
                       {t(news?.SUBJECT)}
                     </p>
@@ -119,7 +124,7 @@ const ARNewsContent = () => {
                 ))}
               </marquee>
             </div>
-           )}
+          )}
         </div>
       </div>
     </section>
@@ -127,31 +132,3 @@ const ARNewsContent = () => {
 };
 
 export default ARNewsContent;
-
-const staticNews = [
-  {
-    path: "",
-    summary: "welcomeToRecruitmentRally",
-  },
-  {
-    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/1215%20dt%2004%20Nov%202024.pdf",
-    summary: "downloadCallLetterPST",
-  },
-  {
-    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Notification%20431%20dt%2006%20Sep%202024.pdf",
-    summary: "meritoriousSportsPersonsRally",
-  },
-  {
-    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20325%20dt%2018%20Jun%202024.pdf",
-    summary: "joiningInstructionsSelectedCandidates",
-  },
-  {
-    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/308%20dt%2007%20Jun%202024.pdf",
-    summary: "finalResultCompassionateGround",
-  },
-  {
-    path: "https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20274%20dt%2020%20May%202024.pdf",
-
-    summary: "joiningInstructionsConstableRifleman",
-  },
-];

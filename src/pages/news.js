@@ -5,11 +5,7 @@ const News = () => {
   const { t } = useTranslation();
 
   const { data, isLoading, isError, error } = useQueryNews();
-  console.log({
-    DATATTAANEW___________________________________: data?.rData?.newsList.map(
-      (e) => e.attachments
-    ),
-  });
+  
 
   const formatDate = (date) => {
     const options = { year: "numeric", month: "short", day: "numeric" };
@@ -57,90 +53,98 @@ const News = () => {
             </svg>
             <p className="mt-4 text-gray-200">{t("isLoading")}</p>
           </div>
-        ) : data?.rData?.newsList && data?.rData?.newsList.length > 0 ? (
+        ) : data && data?.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {data?.rData?.newsList?.map((item) => (
-              <div
-                className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col justify-between"
-                key={item?.content_id || Math.random().toString()}
-              >
-                <div className="p-4 flex flex-col h-full">
-                  <div className="mb-2 text-right text-sm text-gray-700">
-                    {formatDate(item?.date_uploaded)}
-                  </div>
-                  <h5 className="text-lg font-semibold text-gray-800 mb-2">
-                    {item?.navigate_url ? (
-                      <a
-                        href={item?.navigate_url}
-                        className="text-indigo-600 hover:underline"
-                        target="_self"
-                        rel="noopener noreferrer"
-                      >
-                        {item?.subject || t("noTitleAvailable")}
-                      </a>
-                    ) : (
-                      <span>{item?.subject || t("noTitleAvailable")}</span>
-                    )}
-                  </h5>
-                  <div className="text-sm text-gray-700 mt-auto">
-                    {item?.details ? (
-                      <p>
-                        {item?.details.length > 100
-                          ? `${item?.details.substring(0, 100)}...`
-                          : item?.details}
-                      </p>
-                    ) : (
-                      <p>{t("noDescriptionAvailable")}</p>
-                    )}
-                  </div>
-                  {item?.attachments.length > 0 ? (
-                    <div className="text-sm text-gray-700 mt-auto">
-                      {item.attachments.map((e, index) => {
-                        const base64 = e?.file_data || "";
-                        const fileName =
-                          e?.file_name || t("noFileNameAvailable");
-
-                        // Determine MIME type
-                        let mimeType = "";
-                        if (base64.startsWith("JVBER")) {
-                          mimeType = "application/pdf";
-                        } else if (base64.startsWith("/9j")) {
-                          mimeType = "image/jpeg";
-                        } else if (base64.startsWith("iVBOR")) {
-                          mimeType = "image/png";
-                        } else {
-                          return (
-                            <p key={index}>{fileName} (Unsupported format)</p>
-                          );
-                        }
-
-                        // Decode base64 to binary
-                        const byteCharacters = atob(base64);
-                        const byteNumbers = Array.from(byteCharacters).map(
-                          (char) => char.charCodeAt(0)
-                        );
-                        const byteArray = new Uint8Array(byteNumbers);
-                        const blob = new Blob([byteArray], { type: mimeType });
-                        const blobUrl = URL.createObjectURL(blob);
-
-                        return (
-                          <p key={index}>
-                            <a
-                              href={blobUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-blue-600 hover:underline"
-                            >
-                              {fileName}
-                            </a>
-                          </p>
-                        );
-                      })}
+            {[...data]
+              ?.sort((a, b) => {
+                const dateA = new Date(a?.date_uploaded ?? 0).getTime();
+                const dateB = new Date(b?.date_uploaded ?? 0).getTime();
+                return dateB - dateA; // latest first
+              })
+              ?.map((item) => (
+                <div
+                  className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col justify-between"
+                  key={item?.content_id || Math.random().toString()}
+                >
+                  <div className="p-4 flex flex-col h-full">
+                    <div className="mb-2 text-right text-sm text-gray-700">
+                      {formatDate(item?.date_uploaded)}
                     </div>
-                  ) : null}
+                    <h5 className="text-lg font-semibold text-gray-800 mb-2">
+                      {item?.navigate_url ? (
+                        <a
+                          href={item?.navigate_url}
+                          className="text-indigo-600 hover:underline"
+                          target="_self"
+                          rel="noopener noreferrer"
+                        >
+                          {item?.subject || t("noTitleAvailable")}
+                        </a>
+                      ) : (
+                        <span>{item?.subject || t("noTitleAvailable")}</span>
+                      )}
+                    </h5>
+                    <div className="text-sm text-gray-700 mt-auto">
+                      {item?.details ? (
+                        <p>
+                          {item?.details.length > 100
+                            ? `${item?.details.substring(0, 100)}...`
+                            : item?.details}
+                        </p>
+                      ) : (
+                        <p>{t("noDescriptionAvailable")}</p>
+                      )}
+                    </div>
+                    {item?.attachments.length > 0 ? (
+                      <div className="text-sm text-gray-700 mt-auto">
+                        {item.attachments.map((e, index) => {
+                          const base64 = e?.file_data || "";
+                          const fileName =
+                            e?.file_name || t("noFileNameAvailable");
+
+                          // Determine MIME type
+                          let mimeType = "";
+                          if (base64.startsWith("JVBER")) {
+                            mimeType = "application/pdf";
+                          } else if (base64.startsWith("/9j")) {
+                            mimeType = "image/jpeg";
+                          } else if (base64.startsWith("iVBOR")) {
+                            mimeType = "image/png";
+                          } else {
+                            return (
+                              <p key={index}>{fileName} (Unsupported format)</p>
+                            );
+                          }
+
+                          // Decode base64 to binary
+                          const byteCharacters = atob(base64);
+                          const byteNumbers = Array.from(byteCharacters).map(
+                            (char) => char.charCodeAt(0)
+                          );
+                          const byteArray = new Uint8Array(byteNumbers);
+                          const blob = new Blob([byteArray], {
+                            type: mimeType,
+                          });
+                          const blobUrl = URL.createObjectURL(blob);
+
+                          return (
+                            <p key={index}>
+                              <a
+                                href={blobUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 hover:underline"
+                              >
+                                {fileName}
+                              </a>
+                            </p>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         ) : (
           <div className="text-center my-8">

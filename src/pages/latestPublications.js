@@ -8,6 +8,8 @@ function Latestdata() {
   const { t } = useTranslation();
 
   const { data, isLoading, error } = useQueryPublication();
+
+
   //   const { data = [], error = null } = useSelector(state => state.data || {});
 
   const [selectedImageIndex, setSelectedImageIndex] = useState({});
@@ -17,7 +19,6 @@ function Latestdata() {
   //   // dispatch(fetchdata());
   //   setLoading(false);
   // }, []);
-
 
   const getImageAttachments = (publication) => {
     if (!publication) return [];
@@ -144,8 +145,8 @@ function Latestdata() {
       ) : data && data.length > 0 ? (
         [...data]
           ?.sort((a, b) => {
-            const dateA = new Date(a?.date_uploaded || 0);
-            const dateB = new Date(b?.date_uploaded || 0);
+            const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
+            const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
             return dateB - dateA; // latest first
           })
           ?.map((publication, index) => (
@@ -165,9 +166,13 @@ function Latestdata() {
                         : publication.DETAILS
                       : t("noDetailsAvailable")}
                     <div
-                     
                       className="text-blue-600 cursor-pointer hover:underline"
-                      onClick={() => window.open(`/press-release-deatials/${publication?.CONTENT_ID}`, "_blank")}
+                      onClick={() =>
+                        window.open(
+                          `/press-release-deatials/${publication?.CONTENT_ID}`,
+                          "_blank"
+                        )
+                      }
                     >
                       {t("readMore")}
                     </div>

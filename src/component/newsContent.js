@@ -16,7 +16,7 @@ import { useQueryPublication } from "../useHook/query/useQueryPublication";
 const NewsContent = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
-
+  console.log("faaa", data);
   const {
     data: publicationdata,
     isLoading: publicationIsLoading,
@@ -75,60 +75,67 @@ const NewsContent = () => {
                 }
                 className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
               >
-                {data?.rData?.newsList?.map((news, index) => {
-                  const handleClick = () => {
-                    if (news?.navigate_url) {
-                      window.open(news.navigate_url, "_blank");
-                    } else if (news?.attachments?.length > 0) {
-                      // Look for first PDF attachment
-                      const pdfAttachment = news.attachments.find((att) =>
-                        att?.file_data?.startsWith("JVBER")
-                      );
-
-                      if (pdfAttachment) {
-                        const base64 = pdfAttachment.file_data;
-                        const byteCharacters = atob(base64);
-                        const byteNumbers = Array.from(byteCharacters).map(
-                          (char) => char.charCodeAt(0)
+                {[...data]
+                  ?.sort((a, b) => {
+                    const dateA = new Date(a?.date_uploaded ?? 0).getTime();
+                    const dateB = new Date(b?.date_uploaded ?? 0).getTime();
+                    return dateB - dateA; // latest first
+                  })
+                  ?.slice(0, 10)
+                  ?.map((news, index) => {
+                    const handleClick = () => {
+                      if (news?.navigate_url) {
+                        window.open(news.navigate_url, "_blank");
+                      } else if (news?.attachments?.length > 0) {
+                        // Look for first PDF attachment
+                        const pdfAttachment = news.attachments.find((att) =>
+                          att?.file_data?.startsWith("JVBER")
                         );
-                        const byteArray = new Uint8Array(byteNumbers);
-                        const blob = new Blob([byteArray], {
-                          type: "application/pdf",
-                        });
-                        const blobUrl = URL.createObjectURL(blob);
 
-                        window.open(blobUrl, "_blank");
+                        if (pdfAttachment) {
+                          const base64 = pdfAttachment.file_data;
+                          const byteCharacters = atob(base64);
+                          const byteNumbers = Array.from(byteCharacters).map(
+                            (char) => char.charCodeAt(0)
+                          );
+                          const byteArray = new Uint8Array(byteNumbers);
+                          const blob = new Blob([byteArray], {
+                            type: "application/pdf",
+                          });
+                          const blobUrl = URL.createObjectURL(blob);
 
-                        // Optional: revoke blob URL later (after delay or on unmount)
-                        // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                          window.open(blobUrl, "_blank");
+
+                          // Optional: revoke blob URL later (after delay or on unmount)
+                          // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                        }
                       }
-                    }
-                  };
+                    };
 
-                  return (
-                    <div
-                      key={index}
-                      className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
-                      onClick={handleClick}
-                    >
-                      <h3
-                        className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                    return (
+                      <div
+                        key={index}
+                        className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                        onClick={handleClick}
                       >
-                        {news?.details !== "NA" ? news?.details : "No Title"}
-                      </h3>
-                      <p
-                        className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                      >
-                        {news?.date_uploaded}
-                      </p>
-                      <p
-                        className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
-                      >
-                        {news?.subject}
-                      </p>
-                    </div>
-                  );
-                })}
+                        <h3
+                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                        >
+                          {news?.details !== "NA" ? news?.details : "No Title"}
+                        </h3>
+                        <p
+                          className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                        >
+                          {news?.date_uploaded}
+                        </p>
+                        <p
+                          className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                        >
+                          {news?.subject}
+                        </p>
+                      </div>
+                    );
+                  })}
               </marquee>
             </div>
           )}
@@ -269,37 +276,47 @@ const NewsContent = () => {
                 className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
                 // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
               >
-                {publicationdata?.slice(0, 10).map((publication, index) => (
-                  <div
-                    key={index}
-                    className={`border-b border-gray-800 py-2 cursor-pointer text-start ${
-                      publication?.navigate_url
-                        ? "hover:underline"
-                        : "text-gray-400 cursor-default"
-                    }`}
-                    // onClick={() => {
-                    //   if (publication?.navigate_url) {
-                    //     window.open(publication.navigate_url, "_blank");
-                    //   }
-                    // }}
-                  >
-                    <h3
-                      className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                {[...publicationdata]
+                  ?.sort((a, b) => {
+                    const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
+                    const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
+                    return dateB - dateA; // latest first
+                  })
+                  ?.slice(0, 10)
+                  .map((publication, index) => (
+                    <div
+                      key={index}
+                      className={`border-b border-gray-800 py-2 cursor-pointer text-start hover:underline
+                    `}
+                      onClick={() =>
+                        window.open(
+                          `/press-release-deatials/${publication?.CONTENT_ID}`,
+                          "_blank"
+                        )
+                      }
+                      // onClick={() => {
+                      //   if (publication?.navigate_url) {
+                      //     window.open(publication.navigate_url, "_blank");
+                      //   }
+                      // }}
                     >
-                      {publication?.SUBJECT || t("noTitleAvailable")}
-                    </h3>
-                    <p
-                      className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                    >
-                      {publication?.DATE_UPLOADED || t("noDataAvailable")}
-                    </p>
-                    {/* <p
+                      <h3
+                        className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                      >
+                        {publication?.SUBJECT || t("noTitleAvailable")}
+                      </h3>
+                      <p
+                        className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                      >
+                        {publication?.DATE_UPLOADED || t("noDataAvailable")}
+                      </p>
+                      {/* <p
                       className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
                     >
                       {publication?.DETAILS || t("noDetailsAvailable")}
                     </p> */}
-                  </div>
-                ))}
+                    </div>
+                  ))}
               </marquee>
             </div>
           )}
@@ -311,4 +328,3 @@ const NewsContent = () => {
 };
 
 export default NewsContent;
-
