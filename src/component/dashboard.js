@@ -19,7 +19,7 @@ import SlidingCardsB from "./slidingCordsContentB";
 
 const images = Array.from({ length: 28 }).map(
   // (_, i) => `/docs/img-compressed/carrosal${i + 1}-assam.jpg`
-  (_, i) => `/docs/SLIDER/Slide${i + 1}.jpg`
+  (_, i) => `/docs/SLIDER/Slide${i + 1}.webp`
 
 );
 const Dashboard = () => {

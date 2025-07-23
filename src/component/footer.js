@@ -126,7 +126,7 @@ const Footer = () => {
           </Link>
           <span className="text-gray-500">|</span>
           <a
-            href="https://www.townscript.com/e/assam-rifles-hm-2024"
+            href="/website-policy"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white text-sm hover:text-red-600 font-bold px-1"

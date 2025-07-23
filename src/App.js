@@ -57,6 +57,7 @@ import JankariPDFViewer from "./pages/jankariPdfViewer";
 import ArRegulationPdfViewer from "./pages/ARRegulationViewer";
 import PressReleaseDetails from "./pages/pressReleaseDetails";
 import HarGharTiranga from "./pages/hargartiranga";
+import WebsitePolicy from "./pages/websitePolicy";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -318,7 +319,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/role-ar"
         element={
@@ -332,7 +333,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/act-rule"
         element={
@@ -346,7 +347,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/officer-key-post"
         element={
@@ -360,7 +361,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/special-units"
         element={
@@ -374,7 +375,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/martyr-gallery"
         element={
@@ -388,7 +389,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/operation-achievement"
         element={
@@ -430,7 +431,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/ar_regulation"
         element={
@@ -445,8 +446,7 @@ function AppRoutes() {
           // />
         }
       />
-
-         <Route
+      <Route
         path="/press-release-deatials/:id"
         element={
           // <ProtectedRoute
@@ -473,7 +473,8 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}<Route
+      />
+      <Route
         path="/har-gar-tiranga"
         element={
           // <ProtectedRoute
@@ -486,7 +487,21 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
+       <Route
+        path="/website-policy"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            <Header />
+            <WebsitePolicy />
+            <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
       <Route
         path="/ig-east"
         element={
@@ -500,7 +515,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/ig-north"
         element={
@@ -514,7 +529,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/ig-south"
         element={
