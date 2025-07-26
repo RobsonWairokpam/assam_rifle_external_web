@@ -156,7 +156,7 @@ const Footer = () => {
         </div>{" "}
         <div className=" col-span-12 flex flex-col md:col-span-3 items-center md:items-end  justify-center gap-1">
           <div>{t("ar_maintain_by")}</div>
-          <div> CSOC, DGAR</div>
+          <div> CSOC, HQ DGAR</div>
         </div>
       </div>
     </footer>
@@ -171,7 +171,7 @@ const items = [
     external: true,
   },
   {
-    path: "https://indiannavy.nic.in/",
+    path: "https://indiannavy.gov.in",
     label: "Indian Navy",
     external: true,
   },
@@ -201,7 +201,7 @@ const items = [
     external: true,
   },
   {
-    path: "https://www.nsg.gov.in/",
+    path: "https://nsg.gov.in",
     label: "National Security Guard (NSG)",
     external: true,
   },
@@ -212,7 +212,7 @@ const items = [
   },
   {
     path: "https://igotkarmayogi.gov.in/#/",
-    label: "Karmyogi Bharat",
+    label: "karmyogiBharat",
     external: true,
   },
   { path: "https://mygov.in/", label: "MyGov", external: true },

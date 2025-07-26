@@ -26,6 +26,7 @@ const JoinAssamRifles = () => {
           {t("latest")} {t("Notifications")} / {t("recruitment")}
         </div>
 
+
         {/* Card Section */}
         {arIsLoading ? (
           <div className="w-full text-center my-10">
@@ -44,7 +45,7 @@ const JoinAssamRifles = () => {
               className="leading-none h-full "
               // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
             >
-              {arData?.rData?.rData?.map((news, index) => (
+              {arData?.map((news, index) => (
                 <div
                   key={index}
                   className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
