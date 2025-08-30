@@ -36,6 +36,8 @@ const DirectorGenerals = () => {
     isError: error,
   } = useQueryDirectorGenerals();
 
+  console.log("Gnenenenenenenen", generals);
+
   const fallbackLeaders = [
     {
       name: "Mr HG Bartly",
@@ -109,20 +111,20 @@ const LeaderGrid = ({ leaders }) => {
           key={index}
           className="relative overflow-hidden  bg-white shadow-xl group transition-transform duration-300  hover:shadow-2xl"
         >
-          <div className="w-full h-[300px] overflow-hidden relative">
+          <div className="w-full h-[260px] overflow-hidden relative">
             <div className="w-full h-full">
               <GeneralImage
-                src={leader.image}
-                alt={leader.name}
-                name={leader.name}
+                src={leader.THUMBNAIL_PATH}
+                alt={leader.CAPTION}
+                name={leader.CAPTION}
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-b from-gray-200 via-transparent to-black opacity-70" />
             <div className="absolute bottom-0 w-full p-4 text-gray-100 z-10">
-              <h6 className="text-base font-bold m-0">{leader.name}</h6>
-              <p className="text-sm mt-1 mb-1">{leader.title}</p>
+              <h6 className="text-base font-bold m-0">{leader.CAPTION}</h6>
+              <p className="text-sm mt-1 mb-1">{leader.DESCRIPTION}</p>
               <span className="inline-block mt-2  text-gray-300 text-xs px-2 py-1 rounded-full font-semibold">
-                {leader.tenure}
+                {leader.TENURE}
               </span>
             </div>
           </div>

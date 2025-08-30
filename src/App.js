@@ -58,6 +58,7 @@ import ArRegulationPdfViewer from "./pages/ARRegulationViewer";
 import PressReleaseDetails from "./pages/pressReleaseDetails";
 import HarGharTiranga from "./pages/hargartiranga";
 import WebsitePolicy from "./pages/websitePolicy";
+import NewsPDFViewer from "./pages/newsPdfViewer";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -219,6 +220,14 @@ function AppRoutes() {
           </div>
           //   }
           // />
+        }
+      />
+      <Route
+        path="/news-pdf-viewer/:id"
+        element={
+          <div className="app">
+            <NewsPDFViewer />
+          </div>
         }
       />
       <Route
@@ -488,7 +497,7 @@ function AppRoutes() {
           // />
         }
       />
-       <Route
+      <Route
         path="/website-policy"
         element={
           // <ProtectedRoute

@@ -1,7 +1,6 @@
 // Tailwind version of Commanders page
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQueryDirectorGenerals } from "../useHook/query/useQueryDirectorGeneral";
 import { useQueryLeader } from "../useHook/query/useQueryLeader";
 
 const Commanders = () => {
@@ -15,6 +14,7 @@ const Commanders = () => {
   const [mobileView, setMobileView] = useState(
     typeof window !== "undefined" && window.innerWidth < 768
   );
+  console.log("commadeerr", leadersData);
 
   useEffect(() => {
     const handleResize = () => {
@@ -25,22 +25,33 @@ const Commanders = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Group leadersData by categoryId
+  let grouped = {};
+  if (leadersData && Array.isArray(leadersData)) {
+    leadersData.forEach((item) => {
+      if (!grouped[item.categoryId]) {
+        grouped[item.categoryId] = {
+          category: item.category,
+          commanders: [],
+        };
+      }
+      grouped[item.categoryId].commanders.push(item);
+    });
+  }
+  const groupedArr = Object.values(grouped);
+
   return (
     <div className=" min-h-screen pb-8">
-      <div className="w-full max-w-6xl mx-auto py-6 px-4">
+      <div className="w-full max-w-7xl mx-auto py-6 px-4">
         {/* Header Image Section */}
         <div
           className="bg-[url('/images/features-photos.jpg')] h-[30vh] w-full max-w-6xl mx-auto rounded overflow-hidden shadow-md bg-black bg-center bg-cover mb-6"
-          // style={{ backgroundImage: "url(/images/features-photos.jpg)" }}
           aria-label={t("commandersOfAssamRifles")}
         ></div>
 
-        {/* Title Card */}
-        {/* <div className="bg-gray-900 rounded-lg shadow-md p-6 text-center mb-6 transition-transform hover:-translate-y-1 hover:shadow-lg"> */}
-          <h1 className="text-3xl font-bold text-center text-yellow-400 mb-6 relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-[3px] after:bg-[#3b5998]">
-            {t("commandersOfAssamRifles")}
-          </h1>
-        {/* </div> */}
+        <h1 className="text-3xl font-bold text-center text-yellow-400 mb-6 relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-[3px] after:bg-[#3b5998]">
+          {t("commandersOfAssamRifles")}
+        </h1>
 
         {/* Loading State */}
         {loading && (
@@ -59,8 +70,8 @@ const Commanders = () => {
         )}
 
         {/* Commanders Section */}
-        {!loading && leadersData && leadersData?.length > 0
-          ? leadersData?.map((section, index) => (
+        {!loading && groupedArr && groupedArr.length > 0
+          ? groupedArr.map((section, index) => (
               <div
                 key={index}
                 className="bg-gray-700 rounded-lg shadow-md p-6 mb-6 transition-transform hover:-translate-y-1 hover:shadow-lg"
@@ -68,9 +79,9 @@ const Commanders = () => {
                 <h3 className="text-xl font-semibold border-b border-gray-700 pb-2 mb-4 text-emerald-400">
                   {t(section?.category)}
                 </h3>
-                {section?.commanders && section?.commanders?.length > 0 ? (
+                {section?.commanders && section?.commanders.length > 0 ? (
                   <div>
-                    {section.commanders?.map((commander, idx) => (
+                    {section.commanders.map((commander, idx) => (
                       <div
                         key={idx}
                         className="mb-6 pb-6 border-b last:border-none"

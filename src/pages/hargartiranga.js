@@ -1,7 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryHarGharTiranga } from "../useHook/query/useQueryHarGharTiranga";
-import { base_url } from "../utils/constant";
 
 const HarGharTiranga = () => {
   const { t } = useTranslation();
@@ -10,8 +9,8 @@ const HarGharTiranga = () => {
 
   return (
     <div className="py-10 min-h-screen ">
-      <div className="max-w-7xl mx-auto px-6">
-        <h1 className="text-3xl font-extrabold text-yellow-400 mb-8 text-center tracking-tight drop-shadow-sm">
+      <div className="max-w-7xl min-h-[600px] bg-bgOffWhite mx-auto p-6">
+        <h1 className="text-3xl font-extrabold text-gray-900 m-3 text-center tracking-tight drop-shadow-sm">
           {t("harGharTiranga")}
         </h1>
         {/* <video width="100%" height="auto" controls>
@@ -33,7 +32,7 @@ const HarGharTiranga = () => {
             {error?.message || t("Something went wrong")}
           </div>
         ) : data ? (
-          <div className="bg-bgOffWhite rounded-xl shadow-lg p-6 grid grid-cols-12 gap-4">
+          <div className="bg-bgOffWhite  p-6 grid grid-cols-12 gap-4">
             {data?.map((e, index) => (
               <div
                 key={index}
@@ -44,7 +43,20 @@ const HarGharTiranga = () => {
                   {/* Common height */}
                   <video className="w-full h-48 object-cover" controls>
                     <source
-                      src={`${base_url}${e.ATTACHMENT}`}
+                      // src={`${base_url}${e.ATTACHMENT}`}
+                       src={
+                          e.ATTACHMENT.startsWith("data")
+                            ? e.ATTACHMENT
+                            : e.ATTACHMENT.startsWith("application")
+                            ? `data:${e.ATTACHMENT}`
+                            : e.ATTACHMENT.startsWith(
+                                "/"
+                              )?
+                            `${e.ATTACHMENT}`: e.ATTACHMENT.startsWith(
+                                "http"
+                              )?`${e.ATTACHMENT}`:`data:application/video;base64,${e.ATTACHMENT}`
+                             
+                        }
                       type="video/mp4"
                     />
                     Your browser does not support the video tag.

@@ -73,7 +73,7 @@ const NewsContent = () => {
                 onMouseOut={() =>
                   marqueeRef.current && marqueeRef.current.start()
                 }
-                className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
+                className="leading-none h-[300px] overflow-auto scrollbar-hide"
               >
                 {[...data]
                   ?.sort((a, b) => {
@@ -83,32 +83,42 @@ const NewsContent = () => {
                   })
                   ?.slice(0, 10)
                   ?.map((news, index) => {
+                    // const handleClick = () => {
+                    //   if (news?.NAVIGATE_URL) {
+                    //     window.open(news.navigate_url, "_blank");
+                    //   } else if (news?.attachments?.length > 0) {
+                    //     // Look for first PDF attachment
+                    //     const pdfAttachment = news.attachments.find((att) =>
+                    //       att?.file_data?.startsWith("JVBER")
+                    //     );
+
+                    //     if (pdfAttachment) {
+                    //       const base64 = pdfAttachment.file_data;
+                    //       const byteCharacters = atob(base64);
+                    //       const byteNumbers = Array.from(byteCharacters).map(
+                    //         (char) => char.charCodeAt(0)
+                    //       );
+                    //       const byteArray = new Uint8Array(byteNumbers);
+                    //       const blob = new Blob([byteArray], {
+                    //         type: "application/pdf",
+                    //       });
+                    //       const blobUrl = URL.createObjectURL(blob);
+
+                    //       window.open(blobUrl, "_blank");
+
+                    //       // Optional: revoke blob URL later (after delay or on unmount)
+                    //       // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                    //     }
+                    //   }
+                    // };
                     const handleClick = () => {
-                      if (news?.navigate_url) {
+                      if (news?.NAVIGATE_URL) {
                         window.open(news.navigate_url, "_blank");
-                      } else if (news?.attachments?.length > 0) {
-                        // Look for first PDF attachment
-                        const pdfAttachment = news.attachments.find((att) =>
-                          att?.file_data?.startsWith("JVBER")
+                      } else {
+                        window.open(
+                          `/news-pdf-viewer/${news?.CONTENT_ID}`,
+                          "_blank"
                         );
-
-                        if (pdfAttachment) {
-                          const base64 = pdfAttachment.file_data;
-                          const byteCharacters = atob(base64);
-                          const byteNumbers = Array.from(byteCharacters).map(
-                            (char) => char.charCodeAt(0)
-                          );
-                          const byteArray = new Uint8Array(byteNumbers);
-                          const blob = new Blob([byteArray], {
-                            type: "application/pdf",
-                          });
-                          const blobUrl = URL.createObjectURL(blob);
-
-                          window.open(blobUrl, "_blank");
-
-                          // Optional: revoke blob URL later (after delay or on unmount)
-                          // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-                        }
                       }
                     };
 
@@ -121,17 +131,17 @@ const NewsContent = () => {
                         <h3
                           className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
                         >
-                          {news?.details !== "NA" ? news?.details : "No Title"}
+                          {news?.SUBJECT !== "NA" ? news?.SUBJECT : "No Title"}
                         </h3>
                         <p
                           className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
                         >
-                          {news?.date_uploaded}
+                          {news?.DATE_UPLOADED}
                         </p>
                         <p
                           className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
                         >
-                          {news?.subject}
+                          {news?.DETAILS}
                         </p>
                       </div>
                     );
@@ -174,78 +184,9 @@ const NewsContent = () => {
             </p>
             <AiOutlineRight
               className="text-white cursor-pointer "
-              // onClick={() => navigate("/operation-achievement")}
               onClick={() => navigate("/latest-publications")}
             />
           </div>
-
-          {/* {isLoading ? (
-            <div className="w-full text-center my-10">
-              <div className="flex flex-col justify-center items-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-                <p className=" text-[#0b2e1d] dar:text-gray-300">
-                  {t("loading")}
-                </p>
-              </div>
-            </div>
-          ) : isError ? (
-            <>{error?.message}</>
-          ) : ( */}
-          {/* {arIsLoading ? (
-            <div className="w-full text-center my-10">
-              <div className="flex flex-col justify-center items-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-                <p className=" text-[#0b2e1d] dark:text-gray-300">
-                  {t("loading")}
-                </p>
-              </div>
-            </div>
-          ) : arIsError ? (
-            <>{arError?.message}</>
-          ) : (
-            <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
-              <marquee
-                ref={marqueeRefAcheivement}
-                behavior="scroll"
-                direction="up"
-                scrollamount="6"
-                onMouseOver={() =>
-                  marqueeRefAcheivement.current &&
-                  marqueeRefAcheivement.current.stop()
-                }
-                onMouseOut={() =>
-                  marqueeRefAcheivement.current &&
-                  marqueeRefAcheivement.current.start()
-                }
-                className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
-                // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
-              >
-                {arData?.rData?.newsList?.map((news, index) => (
-                  <div
-                    key={index}
-                    className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
-                    onClick={() => window.open(news?.navigate_url, "_blank")}
-                  >
-                    <h3
-                      className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
-                    >
-                      {news?.details !== "NA" ? news?.details : "No Title"}
-                    </h3>
-                    <p
-                      className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                    >
-                      {news?.date_uploaded}
-                    </p>
-                    <p
-                      className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
-                    >
-                      {news?.subject}
-                    </p>
-                  </div>
-                ))}
-              </marquee>
-            </div>
-          )} */}
 
           {publicationIsLoading ? (
             <div className="w-full text-center my-10">

@@ -10,7 +10,7 @@ export const useQueryNews = () => {
         eventID: "1002",
         addInfo: { news_type: "whatsnew" },
       });
-      return res.data.rData.newsList;
+      return res.data.rData.rData;
     },
   });
   return { data, isLoading, isError ,error };

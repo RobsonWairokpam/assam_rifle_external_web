@@ -83,7 +83,7 @@ const ARNewsContent = () => {
           ) : isError ? (
             <>{error?.message}</>
           ) : (
-            <div className="h-[400px] px-4 overflow-hidden relative">
+            <div className="h-[340px] px-4 overflow-hidden relative">
               <marquee
                 ref={marqueeRef}
                 behavior="scroll"
@@ -91,7 +91,7 @@ const ARNewsContent = () => {
                 scrollamount="4"
                 onMouseOver={() => marqueeRef.current?.stop()}
                 onMouseOut={() => marqueeRef.current?.start()}
-                className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[400px] min-[300px]:"
+                className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 max-h-[340px] min-[300px]:"
               >
                 {data?.map((news, index) => (
                   <div

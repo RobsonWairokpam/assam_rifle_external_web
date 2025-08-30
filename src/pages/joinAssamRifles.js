@@ -3,32 +3,35 @@ import { useTranslation } from "react-i18next";
 import { useQueryArRecruitments } from "../useHook/query/useQueryArRecruitment";
 
 const JoinAssamRifles = () => {
-  const {
-    data: arData,
-    isLoading: arIsLoading,
-    isError: arIsError,
-    error: arError,
-  } = useQueryArRecruitments();
-
   const { t } = useTranslation();
 
+  const { data, isLoading, isError, error } = useQueryArRecruitments();
+
+  const formatDate = (date) => {
+    const options = { year: "numeric", month: "short", day: "numeric" };
+    return new Date(date).toLocaleDateString("en-IN", options);
+  };
+
+  console.log({ DATATA: data });
+
   return (
-    <div className="bg-transparent min-h-screen py-10 px-2 md:px-2 lg-px-10">
-      <div className="max-w-screen-xl mx-auto px-4 md:mt-4 h-[100%] bg-gray-200 dark:bg-gray-800 rounded-lg shadow-lg p-6">
-        {/* Header Image Section */}
-        <div
-          className=" text-4xl font-bold text-[#0b2e1d] dark:text-white mb-4 text-center"
-          // style={{
-          //   backgroundImage: "url('/images/features-photos.jpg')",
-          // }}
-        >
-          {" "}
-          {t("latest")} {t("Notifications")} / {t("recruitment")}
+    <div className="w-[95%] md:w-[75%] mx-auto px-6 py-6 min-h-screen ">
+      {/* Header Image */}
+      {/* <div
+        className="bg-[url('/images/pressRelease.jpg')] w-full h-[380px] bg-cover bg-center bg-no-repeat"
+        // style={{ backgroundImage: "url('/images/features-photos.jpg')" }}
+      ></div> */}
+
+      {/* Page Content */}
+      <div className="container mt-5 md:mt-10 mx-auto bg-bgOffWhite py-8 ">
+        <div className="flex justify-center">
+          <h1 className="text-4xl font-bold mb-8 text-gray-800">
+            {t("Operational Achievement")}
+          </h1>
         </div>
 
-
-        {/* Card Section */}
-        {arIsLoading ? (
+        {/* isLoading Spinner */}
+        {isLoading ? (
           <div className="w-full text-center my-10">
             <div className="flex flex-col justify-center items-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
@@ -37,43 +40,63 @@ const JoinAssamRifles = () => {
               </p>
             </div>
           </div>
-        ) : arIsError ? (
-          <>{arError?.message}</>
-        ) : (
-          <div className="mt-6 px-3 space-y-6 h-full ">
-            <div
-              className="leading-none h-full "
-              // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
-            >
-              {arData?.map((news, index) => (
+        ) : isError ? (
+          <>{error?.message}</>
+        ) : data && data?.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+            {[...data]
+              ?.sort((a, b) => {
+                const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
+                const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
+                return dateB - dateA; // latest first
+              })
+              ?.map((item) => (
                 <div
-                  key={index}
-                  className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
-                  // onClick={() => navigate(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`)}
-                  onClick={() =>
-                    window.open(
-                      `/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`,
-                      "_blank"
-                    )
-                  }
+                  className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col justify-between"
+                  key={item?.CONTENT_ID || Math.random().toString()}
                 >
-                  {/* <h3
-                      className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}
-                    >
-                      {news?.subject !== "NA" ? news.subject : "No Title"}
-                    </h3>
-                    <p
-                      className={`${textsm} text-[#0b2e1d] dark:text-gray-300`}
-                    >
-                      {news?.date_uploaded}
-                    </p> */}
-                  <li
-                    className={`text-base  text-[#0b2e1d] dark:text-gray-300 mt-2`}
-                  >
-                    {t(news?.SUBJECT)}
-                  </li>
+                  <div className="p-4 flex flex-col h-full">
+                    {/* <div className="mb-2 text-right text-sm text-gray-700">
+                      {formatDate(item?.DATE_UPLOADED)}
+                    </div> */}
+                    <h5 className="text-lg font-semibold text-gray-800 mb-2">
+                      {item?.SUBJECT ? (
+                        <p
+                          onClick={() =>
+                            window.open(
+                              `/ar-recruitment-pdf-viewer/${item?.CONTENT_ID}`,
+                              "_blank"
+                            )
+                          }
+                          className="text-indigo-600 hover:underline cursor-pointer"
+                          target="_self"
+                          rel="noopener noreferrer"
+                        >
+                          {item?.SUBJECT || t("noTitleAvailable")}
+                        </p>
+                      ) : (
+                        <span>{item?.SUBJECT || t("noTitleAvailable")}</span>
+                      )}
+                    </h5>
+                    {/* <div className="text-sm text-gray-700 mt-auto">
+                      {item?.DETAILS ? (
+                        <p>
+                          {item?.DETAILS?.length > 100
+                            ? `${item?.DETAILS.substring(0, 100)}...`
+                            : item?.DETAILS}
+                        </p>
+                      ) : (
+                        <p>{t("noDescriptionAvailable")}</p>
+                      )}
+                    </div> */}
+                  </div>
                 </div>
               ))}
+          </div>
+        ) : (
+          <div className="text-center my-8">
+            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
+              {t("noUpdatesAvailable")}
             </div>
           </div>
         )}
