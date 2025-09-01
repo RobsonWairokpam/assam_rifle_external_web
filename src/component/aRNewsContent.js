@@ -81,7 +81,11 @@ const ARNewsContent = () => {
               </div>
             </div>
           ) : isError ? (
-            <>{error?.message}</>
+          <div className="w-full text-center text-gray-700 my-10">
+              <div className="flex flex-col justify-center items-center">
+                {error?.message}
+              </div>
+            </div>
           ) : (
             <div className="h-[340px] px-4 overflow-hidden relative">
               <marquee

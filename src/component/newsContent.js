@@ -59,94 +59,102 @@ const NewsContent = () => {
               </div>
             </div>
           ) : isError ? (
-            <>{error?.message}</>
+           <div className="w-full text-center text-gray-700 my-10">
+              <div className="flex flex-col justify-center items-center">
+                {error?.message}
+              </div>
+            </div>
           ) : (
             <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
-              <marquee
-                ref={marqueeRef}
-                behavior="scroll"
-                direction="up"
-                scrollamount="6"
-                onMouseOver={() =>
-                  marqueeRef.current && marqueeRef.current.stop()
-                }
-                onMouseOut={() =>
-                  marqueeRef.current && marqueeRef.current.start()
-                }
-                className="leading-none h-[300px] overflow-auto scrollbar-hide"
-              >
-                {[...data]
-                  ?.sort((a, b) => {
-                    const dateA = new Date(a?.date_uploaded ?? 0).getTime();
-                    const dateB = new Date(b?.date_uploaded ?? 0).getTime();
-                    return dateB - dateA; // latest first
-                  })
-                  ?.slice(0, 10)
-                  ?.map((news, index) => {
-                    // const handleClick = () => {
-                    //   if (news?.NAVIGATE_URL) {
-                    //     window.open(news.navigate_url, "_blank");
-                    //   } else if (news?.attachments?.length > 0) {
-                    //     // Look for first PDF attachment
-                    //     const pdfAttachment = news.attachments.find((att) =>
-                    //       att?.file_data?.startsWith("JVBER")
-                    //     );
+              {data && (
+                <marquee
+                  ref={marqueeRef}
+                  behavior="scroll"
+                  direction="up"
+                  scrollamount="6"
+                  onMouseOver={() =>
+                    marqueeRef.current && marqueeRef.current.stop()
+                  }
+                  onMouseOut={() =>
+                    marqueeRef.current && marqueeRef.current.start()
+                  }
+                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
+                >
+                  {[...data]
+                    ?.sort((a, b) => {
+                      const dateA = new Date(a?.date_uploaded ?? 0).getTime();
+                      const dateB = new Date(b?.date_uploaded ?? 0).getTime();
+                      return dateB - dateA; // latest first
+                    })
+                    ?.slice(0, 10)
+                    ?.map((news, index) => {
+                      // const handleClick = () => {
+                      //   if (news?.NAVIGATE_URL) {
+                      //     window.open(news.navigate_url, "_blank");
+                      //   } else if (news?.attachments?.length > 0) {
+                      //     // Look for first PDF attachment
+                      //     const pdfAttachment = news.attachments.find((att) =>
+                      //       att?.file_data?.startsWith("JVBER")
+                      //     );
 
-                    //     if (pdfAttachment) {
-                    //       const base64 = pdfAttachment.file_data;
-                    //       const byteCharacters = atob(base64);
-                    //       const byteNumbers = Array.from(byteCharacters).map(
-                    //         (char) => char.charCodeAt(0)
-                    //       );
-                    //       const byteArray = new Uint8Array(byteNumbers);
-                    //       const blob = new Blob([byteArray], {
-                    //         type: "application/pdf",
-                    //       });
-                    //       const blobUrl = URL.createObjectURL(blob);
+                      //     if (pdfAttachment) {
+                      //       const base64 = pdfAttachment.file_data;
+                      //       const byteCharacters = atob(base64);
+                      //       const byteNumbers = Array.from(byteCharacters).map(
+                      //         (char) => char.charCodeAt(0)
+                      //       );
+                      //       const byteArray = new Uint8Array(byteNumbers);
+                      //       const blob = new Blob([byteArray], {
+                      //         type: "application/pdf",
+                      //       });
+                      //       const blobUrl = URL.createObjectURL(blob);
 
-                    //       window.open(blobUrl, "_blank");
+                      //       window.open(blobUrl, "_blank");
 
-                    //       // Optional: revoke blob URL later (after delay or on unmount)
-                    //       // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-                    //     }
-                    //   }
-                    // };
-                    const handleClick = () => {
-                      if (news?.NAVIGATE_URL) {
-                        window.open(news.navigate_url, "_blank");
-                      } else {
-                        window.open(
-                          `/news-pdf-viewer/${news?.CONTENT_ID}`,
-                          "_blank"
-                        );
-                      }
-                    };
+                      //       // Optional: revoke blob URL later (after delay or on unmount)
+                      //       // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                      //     }
+                      //   }
+                      // };
+                      const handleClick = () => {
+                        if (news?.NAVIGATE_URL) {
+                          window.open(news.navigate_url, "_blank");
+                        } else {
+                          window.open(
+                            `/news-pdf-viewer/${news?.CONTENT_ID}`,
+                            "_blank"
+                          );
+                        }
+                      };
 
-                    return (
-                      <div
-                        key={index}
-                        className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
-                        onClick={handleClick}
-                      >
-                        <h3
-                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                      return (
+                        <div
+                          key={index}
+                          className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                          onClick={handleClick}
                         >
-                          {news?.SUBJECT !== "NA" ? news?.SUBJECT : "No Title"}
-                        </h3>
-                        <p
-                          className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                        >
-                          {news?.DATE_UPLOADED}
-                        </p>
-                        <p
-                          className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
-                        >
-                          {news?.DETAILS}
-                        </p>
-                      </div>
-                    );
-                  })}
-              </marquee>
+                          <h3
+                            className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                          >
+                            {news?.SUBJECT !== "NA"
+                              ? news?.SUBJECT
+                              : "No Title"}
+                          </h3>
+                          <p
+                            className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                          >
+                            {news?.DATE_UPLOADED}
+                          </p>
+                          <p
+                            className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                          >
+                            {news?.DETAILS}
+                          </p>
+                        </div>
+                      );
+                    })}
+                </marquee>
+              )}
             </div>
           )}
         </div>
@@ -198,67 +206,73 @@ const NewsContent = () => {
               </div>
             </div>
           ) : publicationIsError ? (
-            <>{publicationError?.message}</>
+          <div className="w-full text-center text-gray-700 my-10">
+              <div className="flex flex-col justify-center items-center">
+                {publicationError?.message}
+              </div>
+            </div>
           ) : (
             <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
-              <marquee
-                ref={marqueeRefAcheivement}
-                behavior="scroll"
-                direction="up"
-                scrollamount="6"
-                onMouseOver={() =>
-                  marqueeRefAcheivement.current &&
-                  marqueeRefAcheivement.current.stop()
-                }
-                onMouseOut={() =>
-                  marqueeRefAcheivement.current &&
-                  marqueeRefAcheivement.current.start()
-                }
-                className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
-                // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
-              >
-                {[...publicationdata]
-                  ?.sort((a, b) => {
-                    const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
-                    const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
-                    return dateB - dateA; // latest first
-                  })
-                  ?.slice(0, 10)
-                  .map((publication, index) => (
-                    <div
-                      key={index}
-                      className={`border-b border-gray-800 py-2 cursor-pointer text-start hover:underline
+              {publicationdata && (
+                <marquee
+                  ref={marqueeRefAcheivement}
+                  behavior="scroll"
+                  direction="up"
+                  scrollamount="6"
+                  onMouseOver={() =>
+                    marqueeRefAcheivement.current &&
+                    marqueeRefAcheivement.current.stop()
+                  }
+                  onMouseOut={() =>
+                    marqueeRefAcheivement.current &&
+                    marqueeRefAcheivement.current.start()
+                  }
+                  className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
+                  // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+                >
+                  {[...publicationdata]
+                    ?.sort((a, b) => {
+                      const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
+                      const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
+                      return dateB - dateA; // latest first
+                    })
+                    ?.slice(0, 10)
+                    .map((publication, index) => (
+                      <div
+                        key={index}
+                        className={`border-b border-gray-800 py-2 cursor-pointer text-start hover:underline
                     `}
-                      onClick={() =>
-                        window.open(
-                          `/press-release-deatials/${publication?.CONTENT_ID}`,
-                          "_blank"
-                        )
-                      }
-                      // onClick={() => {
-                      //   if (publication?.navigate_url) {
-                      //     window.open(publication.navigate_url, "_blank");
-                      //   }
-                      // }}
-                    >
-                      <h3
-                        className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                        onClick={() =>
+                          window.open(
+                            `/press-release-deatials/${publication?.CONTENT_ID}`,
+                            "_blank"
+                          )
+                        }
+                        // onClick={() => {
+                        //   if (publication?.navigate_url) {
+                        //     window.open(publication.navigate_url, "_blank");
+                        //   }
+                        // }}
                       >
-                        {publication?.SUBJECT || t("noTitleAvailable")}
-                      </h3>
-                      <p
-                        className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
-                      >
-                        {publication?.DATE_UPLOADED || t("noDataAvailable")}
-                      </p>
-                      {/* <p
+                        <h3
+                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                        >
+                          {publication?.SUBJECT || t("noTitleAvailable")}
+                        </h3>
+                        <p
+                          className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                        >
+                          {publication?.DATE_UPLOADED || t("noDataAvailable")}
+                        </p>
+                        {/* <p
                       className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
                     >
                       {publication?.DETAILS || t("noDetailsAvailable")}
                     </p> */}
-                    </div>
-                  ))}
-              </marquee>
+                      </div>
+                    ))}
+                </marquee>
+              )}
             </div>
           )}
           {/* )} */}
