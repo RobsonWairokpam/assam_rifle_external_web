@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 // import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -9,9 +9,12 @@ const MainContain = ({ images, t }) => {
   const [isHovered, setIsHovered] = useState(false);
   const intervalRef = useRef(null);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
-  };
+  },[images.length]);
+  // const nextSlide = () => {
+  //   setCurrentIndex((prev) => (prev + 1) % images.length);
+  // };
 
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
@@ -82,7 +85,7 @@ const MainContain = ({ images, t }) => {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="relative w-full h-[400px] md:h-[600px]">
+            <div className="relative w-full h-[590px] md:h-[600px]">
               {images.map((src, index) => (
                 <div
                   key={index}
@@ -95,7 +98,7 @@ const MainContain = ({ images, t }) => {
                   <img
                     src={src}
                     alt={t("carouselImage", { number: index + 1 })}
-                    className="absolute top-1/2 left-1/2 w-full h-full object-top object-cover lg:object-fill transform -translate-x-1/2 -translate-y-1/2 opacity-90"
+                    className="absolute top-1/2 left-1/2 w-full h-full object-center  object-contain lg:object-fill transform -translate-x-1/2 -translate-y-1/2 opacity-90"
                     draggable={false}
                   />
                 </div>
@@ -145,9 +148,9 @@ const MainContain = ({ images, t }) => {
                   <p className="text-lg font-bold text-secondaryYellow ">
                     {leader.name}
                   </p>
-                  <p className="text-lg font-semibold text-white">{leader.title}</p>
+                  <p className="text-xs md:text-lg lg:text-lg font-semibold text-white">{leader.title}</p>
                 </div>
-                <div className="w-40 sm:w-40 mb-9 md:mb-8 lg:mb-20 z-50 absolute right-0 bottom-0">
+                <div className="w-40 sm:w-40 mb-14 md:mb-8 lg:mb-20 z-50 absolute right-0 bottom-0">
                   <img
                     src={leader.img}
                     alt={leader.alt}

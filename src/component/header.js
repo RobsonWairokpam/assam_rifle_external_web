@@ -379,7 +379,6 @@ const Header = () => {
               {[...navItemLeft].map((section) => {
                 const sectionHasItems = section.items?.length;
                 const isSectionOpen = openDropdownsMobile[section.id];
-
                 return (
                   <div key={section.id}>
                     {sectionHasItems ? (
@@ -434,7 +433,7 @@ const Header = () => {
                       </>
                     ) : (
                       <a
-                        href="/"
+                        href={section.path}
                         className="block px-3 py-2  bg-gray-500  text-gray-300 font-semibold hover:text-white  text-base text-start"
                       >
                         {t(section.title)}
