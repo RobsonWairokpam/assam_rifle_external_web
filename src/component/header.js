@@ -322,10 +322,18 @@ const Header = () => {
                   className="search-input px-2 py-0 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   aria-label="Search"
                   aria-expanded={true}
+                  id="main-search-input"
                 />
               </div>{" "}
               <button
                 // onClick={handleSearchClick}
+                onClick={() => {
+                  const val =
+                    document.getElementById("main-search-input").value;
+                  alert(
+                    val ? `No result found for "${val}"` : "No result found"
+                  );
+                }}
                 className="p-2 bg-transparent border-none"
               >
                 <FaSearch className="text-white hover:text-emerald-500 " />
