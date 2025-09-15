@@ -13,7 +13,7 @@ export const useQueryArRecruitments = () => {
         addInfo: {},
       });
       // console.log({ "res...": res.data });
-      return res.data.rData.rData;
+      return res?.data?.rData?.rData ?? [];
     },
   });
   return { data, isLoading, isError,error };

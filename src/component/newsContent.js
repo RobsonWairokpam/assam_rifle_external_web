@@ -16,7 +16,6 @@ import { useQueryPublication } from "../useHook/query/useQueryPublication";
 const NewsContent = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
-  console.log("faaa", data);
   const {
     data: publicationdata,
     isLoading: publicationIsLoading,
@@ -65,7 +64,7 @@ const NewsContent = () => {
               </div>
             </div>
           ) : (
-            <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
+            <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
               {data && (
                 <marquee
                   ref={marqueeRef}
@@ -78,7 +77,7 @@ const NewsContent = () => {
                   onMouseOut={() =>
                     marqueeRef.current && marqueeRef.current.start()
                   }
-                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
+                  className="leading-none h-[300px]  overflow-auto scrollbar-hide"
                 >
                   {[...data]
                     ?.sort((a, b) => {
@@ -134,7 +133,7 @@ const NewsContent = () => {
                           onClick={handleClick}
                         >
                           <h3
-                            className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                            className={` font-semibold text-[#0b2e1d] dark:text-white ${textBase}`}
                           >
                             {news?.SUBJECT !== "NA"
                               ? news?.SUBJECT
@@ -212,7 +211,7 @@ const NewsContent = () => {
               </div>
             </div>
           ) : (
-            <div className="mt-6 px-3 space-y-6 max-h-[300px] overflow-auto scrollbar-hide">
+            <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
               {publicationdata && (
                 <marquee
                   ref={marqueeRefAcheivement}
@@ -227,7 +226,7 @@ const NewsContent = () => {
                     marqueeRefAcheivement.current &&
                     marqueeRefAcheivement.current.start()
                   }
-                  className="leading-none max-h-[300px] overflow-auto scrollbar-hide"
+                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
                   // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
                 >
                   {[...publicationdata]
@@ -255,7 +254,7 @@ const NewsContent = () => {
                         // }}
                       >
                         <h3
-                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textxl}`}
+                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textBase}`}
                         >
                           {publication?.SUBJECT || t("noTitleAvailable")}
                         </h3>
