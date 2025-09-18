@@ -58,12 +58,12 @@ const NewsContent = () => {
               </div>
             </div>
           ) : isError ? (
-           <div className="w-full text-center text-gray-700 my-10">
+            <div className="w-full text-center text-gray-700 my-10">
               <div className="flex flex-col justify-center items-center">
                 {error?.message}
               </div>
             </div>
-          ) : (
+          ) : data && data?.length > 0 ? (
             <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
               {data && (
                 <marquee
@@ -155,6 +155,10 @@ const NewsContent = () => {
                 </marquee>
               )}
             </div>
+          ) : (
+            <div className="w-full h-[300px] flex items-center justify-center text-gray-600 text-lg">
+              {t("noDataAvailable")}
+            </div>
           )}
         </div>
         {/* History Section */}
@@ -205,12 +209,12 @@ const NewsContent = () => {
               </div>
             </div>
           ) : publicationIsError ? (
-          <div className="w-full text-center text-gray-700 my-10">
+            <div className="w-full text-center text-gray-700 my-10">
               <div className="flex flex-col justify-center items-center">
                 {publicationError?.message}
               </div>
             </div>
-          ) : (
+          ) : publicationdata && publicationdata?.length > 0 ? (
             <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
               {publicationdata && (
                 <marquee
@@ -272,6 +276,10 @@ const NewsContent = () => {
                     ))}
                 </marquee>
               )}
+            </div>
+          ) : (
+            <div className="w-full h-[300px] flex items-center justify-center text-gray-600 text-lg">
+              {t("noDataAvailable")}
             </div>
           )}
           {/* )} */}

@@ -46,34 +46,44 @@ const JoinAssamRifles = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
             {[...data]
               ?.sort((a, b) => {
-                const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
-                const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
+                const dateA = new Date(a?.DATE ?? 0).getTime();
+                const dateB = new Date(b?.DATE ?? 0).getTime();
                 return dateB - dateA; // latest first
               })
-              ?.map((item) => (
+              ?.map((item, index) => (
                 <div
-                  className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col justify-between"
+                  className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col items-center justify-center"
                   key={item?.CONTENT_ID || Math.random().toString()}
                 >
                   <div className="p-4 flex flex-col h-full">
                     {/* <div className="mb-2 text-right text-sm text-gray-700">
-                      {formatDate(item?.DATE_UPLOADED)}
+                      {formatDate(item?.DATE)}
                     </div> */}
                     <h5 className="text-lg font-semibold text-gray-800 mb-2">
                       {item?.SUBJECT ? (
-                        <p
-                          onClick={() =>
-                            window.open(
-                              `/ar-recruitment-pdf-viewer/${item?.CONTENT_ID}`,
-                              "_blank"
-                            )
-                          }
-                          className="text-indigo-600 hover:underline cursor-pointer"
-                          target="_self"
-                          rel="noopener noreferrer"
+                        <div
+                          key={index}
+                          className=" py-2 cursor-pointer text-start"
                         >
-                          {item?.SUBJECT || t("noTitleAvailable")}
-                        </p>
+                          <h4
+                            onClick={() =>
+                              window.open(
+                                `/ar-recruitment-pdf-viewer/${item?.CONTENT_ID}`,
+                                "_blank"
+                              )
+                            }
+                            className="text-indigo-600 hover:underline cursor-pointer"
+                            target="_self"
+                            rel="noopener noreferrer"
+                          >
+                            {item?.SUBJECT || t("noTitleAvailable")}
+                            <p
+                              className={` text-[#0b2e1d] dark:text-gray-400 text-sm`}
+                            >
+                              {item?.DATE}
+                            </p>
+                          </h4>
+                        </div>
                       ) : (
                         <span>{item?.SUBJECT || t("noTitleAvailable")}</span>
                       )}
@@ -96,7 +106,7 @@ const JoinAssamRifles = () => {
         ) : (
           <div className="text-center my-8">
             <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
-              {t("noUpdatesAvailable")}
+              {t("noDataAvailable")}
             </div>
           </div>
         )}

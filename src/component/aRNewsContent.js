@@ -81,12 +81,12 @@ const ARNewsContent = () => {
               </div>
             </div>
           ) : isError ? (
-          <div className="w-full text-center text-gray-700 my-10">
+            <div className="w-full text-center text-gray-700 my-10">
               <div className="flex flex-col justify-center items-center">
                 {error?.message}
               </div>
             </div>
-          ) : (
+          ) : data && data?.length > 0 ? (
             <div className="h-[340px] px-4 overflow-hidden relative">
               <marquee
                 ref={marqueeRef}
@@ -97,19 +97,26 @@ const ARNewsContent = () => {
                 onMouseOut={() => marqueeRef.current?.start()}
                 className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 h-[340px] min-[300px]:"
               >
-                {data?.map((news, index) => (
-                  <div
-                    key={index}
-                    className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
-                    // onClick={() => navigate(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`)}
-                    onClick={() =>
-                      window.open(
-                        `/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`,
-                        "_blank"
-                      )
-                    }
-                  >
-                    {/* <h3
+                {[...data]
+                  ?.sort((a, b) => {
+                    const dateA = new Date(a?.DATE ?? 0).getTime();
+                    const dateB = new Date(b?.DATE ?? 0).getTime();
+                    return dateB - dateA; // latest first
+                  })
+                  ?.slice(0, 10)
+                  ?.map((news, index) => (
+                    <div
+                      key={index}
+                      className="border-b border-gray-700  pb-4 cursor-pointer hover:underline text-start"
+                      // onClick={() => navigate(`/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`)}
+                      onClick={() =>
+                        window.open(
+                          `/ar-recruitment-pdf-viewer/${news?.CONTENT_ID}`,
+                          "_blank"
+                        )
+                      }
+                    >
+                      {/* <h3
                       className={`${textlg} font-semibold  text-[#0b2e1d] dark:text-gray-300`}
                     >
                       {news?.subject !== "NA" ? news.subject : "No Title"}
@@ -119,14 +126,23 @@ const ARNewsContent = () => {
                     >
                       {news?.date_uploaded}
                     </p> */}
-                    <p
-                      className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2 hover:underline`}
-                    >
-                      {t(news?.SUBJECT)}
-                    </p>
-                  </div>
-                ))}
+                      <p
+                        className={`${textBase}  text-[#0b2e1d] dark:text-gray-300 mt-2 hover:underline`}
+                      >
+                        {t(news?.SUBJECT)}
+                      </p>
+                      <p
+                        className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                      >
+                        {news?.DATE}
+                      </p>
+                    </div>
+                  ))}
               </marquee>
+            </div>
+          ) : (
+            <div className="w-full h-[300px] flex items-center justify-center text-gray-600 text-lg">
+              {t("noDataAvailable")}
             </div>
           )}
         </div>

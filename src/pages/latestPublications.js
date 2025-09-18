@@ -101,7 +101,7 @@ function Latestdata() {
         ) : (
           <div className="text-center my-8">
             <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
-              {t("noUpdatesAvailable")}
+              {t("noDataAvailable")}
             </div>
           </div>
         )}
