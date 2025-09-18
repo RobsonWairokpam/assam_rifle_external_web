@@ -26,7 +26,7 @@ const JoinAssamRifles = () => {
       <div className="container mt-5 md:mt-10 mx-auto bg-bgOffWhite py-8 ">
         <div className="flex justify-center">
           <h1 className="text-4xl font-bold mb-8 text-gray-800">
-            {t("Operational Achievement")}
+            {t("recruitment")}
           </h1>
         </div>
 
