@@ -35,8 +35,14 @@ function NewsPDFViewer() {
   };
 
   useEffect(() => {
-    if (pdfBase64?.startsWith("data:application/pdf;base64,")) {
-      const base64 = pdfBase64.split(",")[1];
+    if (
+      pdfBase64 &&
+      (pdfBase64.startsWith("data:application/pdf;base64,") ||
+        pdfBase64.startsWith("application/pdf;base64,"))
+    ) {
+      const base64 = pdfBase64.includes(",")
+        ? pdfBase64.split(",")[1]
+        : pdfBase64.replace("application/pdf;base64,", "");
       const blobUrl = base64ToBlobUrl(base64);
       setAttachmentUrl(blobUrl);
 
