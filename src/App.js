@@ -59,6 +59,7 @@ import PressReleaseDetails from "./pages/pressReleaseDetails";
 import HarGharTiranga from "./pages/hargartiranga";
 import WebsitePolicy from "./pages/websitePolicy";
 import NewsPDFViewer from "./pages/newsPdfViewer";
+import DisableInspect from "./component/DisableInspect";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -803,6 +804,7 @@ const App = () => {
       <Provider store={store}>
         <BrowserRouter>
           <ThemeHandler />
+          <DisableInspect />
           <VisitorTracker />
           <AppRoutes />
         </BrowserRouter>

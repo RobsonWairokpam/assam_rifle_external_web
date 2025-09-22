@@ -12,7 +12,7 @@ export const useQueryPublication = () => {
         eventID: "1002",
         addInfo: {},
       });
-      return response.data?.rData?.rData;
+      return response.data?.rData?.rData ?? [];
       // console.log({ "res...": response.data });
       // if (response.data.rStatus === 0 && response.data.rData?.press) {
       //   // Process image data with new attachment structure

@@ -13,7 +13,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   // const dispatch = useDispatch();
-  const savedLanguage = localStorage.getItem("language");
+  const savedLanguage = sessionStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
@@ -32,6 +32,9 @@ const Header = () => {
 
   useEffect(() => {
     i18n.changeLanguage(savedLanguage ? savedLanguage : currentLanguage);
+    if (!savedLanguage) {
+      sessionStorage.setItem("language", currentLanguage);
+    }
   }, [savedLanguage, currentLanguage, i18n]);
 
   useEffect(() => {

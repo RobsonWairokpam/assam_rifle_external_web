@@ -24,7 +24,7 @@ const images = Array.from({ length: 28 }).map(
 );
 const Dashboard = () => {
   const { t, i18n } = useTranslation();
-  const savedLanguage = localStorage.getItem("language");
+  const savedLanguage = sessionStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

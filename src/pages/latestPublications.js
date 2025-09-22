@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryPublication } from "../useHook/query/useQueryPublication";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 function Latestdata() {
   //   const dispatch = useDispatch();
@@ -11,6 +12,18 @@ function Latestdata() {
   const navigate = useNavigate();
 
   const { data, isLoading, error, isError } = useQueryPublication();
+  const savedLanguage = sessionStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const pressReleaseLang = data?.filter((item) => {
+    if ( savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
 
   const formatDate = (date) => {
     const options = { year: "numeric", month: "short", day: "numeric" };
@@ -47,9 +60,9 @@ function Latestdata() {
           </div>
         ) : isError ? (
           <>{error?.message}</>
-        ) : data && data?.length > 0 ? (
+        ) : pressReleaseLang && pressReleaseLang?.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-            {[...data]
+            {[...pressReleaseLang]
               ?.sort((a, b) => {
                 const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
                 const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();

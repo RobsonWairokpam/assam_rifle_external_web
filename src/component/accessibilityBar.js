@@ -8,7 +8,7 @@ import { decreaseSize, defaultSize, increaseSize } from "../redux/slicer/textSli
 const AccessibilityBar = () => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const savedLanguage = localStorage.getItem("language");
+  const savedLanguage = sessionStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

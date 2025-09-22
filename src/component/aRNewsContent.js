@@ -21,6 +21,18 @@ const ARNewsContent = () => {
   const textxl = getTextSizeForxl(textSize);
   const textlg = getTextSizeForlg(textSize);
   const textsm = getTextSizeForsm(textSize);
+    const savedLanguage = sessionStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const recruitmentLang = data?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
   return (
     <section className="text-white py-10 px-4 md:px-4 border-t border-white/20">
       <div className=" mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
@@ -86,7 +98,7 @@ const ARNewsContent = () => {
                 {error?.message}
               </div>
             </div>
-          ) : data && data?.length > 0 ? (
+          ) : recruitmentLang && recruitmentLang?.length > 0 ? (
             <div className="h-[340px] px-4 overflow-hidden relative">
               <marquee
                 ref={marqueeRef}
@@ -97,7 +109,7 @@ const ARNewsContent = () => {
                 onMouseOut={() => marqueeRef.current?.start()}
                 className="text-[clamp(0.75rem,1.1vw,1rem)] space-y-4 h-[340px] min-[300px]:"
               >
-                {[...data]
+                {[...recruitmentLang]
                   ?.sort((a, b) => {
                     const dateA = new Date(a?.DATE ?? 0).getTime();
                     const dateB = new Date(b?.DATE ?? 0).getTime();

@@ -674,5 +674,9 @@
   "terms&condition": "Terms and Condition",
   "copyrightPolicy": "Copyright Policy",
   "privacyPolicy": "Privacy Policy",
-  "hyperlinkPolicy": "Hyper Linking Policy"
+  "hyperlinkPolicy": "Hyper Linking Policy",
+  "feelLike": "Feels Like",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "wind": "Wind"
 }

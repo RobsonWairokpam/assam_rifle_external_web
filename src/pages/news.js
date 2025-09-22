@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useQueryNews } from "../useHook/query/useQueryNews";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const News = () => {
   const { t } = useTranslation();
@@ -9,7 +10,18 @@ const News = () => {
   const { data, isLoading, isError, error } = useQueryNews();
 
   console.log({ NEWS_data: data });
+  const savedLanguage = sessionStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
 
+  const newsLang = data?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
   const formatDate = (date) => {
     const options = { year: "numeric", month: "short", day: "numeric" };
     return new Date(date).toLocaleDateString("en-IN", options);
@@ -43,9 +55,9 @@ const News = () => {
           </div>
         ) : isError ? (
           <>{error?.message}</>
-        ) : data && data?.length > 0 ? (
+        ) : newsLang && newsLang?.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-            {[...data]
+            {[...newsLang]
               ?.sort((a, b) => {
                 const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
                 const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();

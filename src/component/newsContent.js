@@ -31,6 +31,26 @@ const NewsContent = () => {
   const textsm = getTextSizeForsm(textSize);
 
   const navigate = useNavigate();
+  const savedLanguage = sessionStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const newsLang = data?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
+
+  const pressReleaseLang = publicationdata?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
 
   return (
     <section className=" dark:bg-gray-800 py-10 px-4 md:px-4 flex flex-col md:flex-row gap-12 border-t border-white/20">
@@ -63,9 +83,9 @@ const NewsContent = () => {
                 {error?.message}
               </div>
             </div>
-          ) : data && data?.length > 0 ? (
+          ) : newsLang && newsLang?.length > 0 ? (
             <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
-              {data && (
+              {newsLang && (
                 <marquee
                   ref={marqueeRef}
                   behavior="scroll"
@@ -77,9 +97,9 @@ const NewsContent = () => {
                   onMouseOut={() =>
                     marqueeRef.current && marqueeRef.current.start()
                   }
-                  className="leading-none h-[300px]  overflow-auto scrollbar-hide"
+                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
                 >
-                  {[...data]
+                  {[...newsLang]
                     ?.sort((a, b) => {
                       const dateA = new Date(a?.date_uploaded ?? 0).getTime();
                       const dateB = new Date(b?.date_uploaded ?? 0).getTime();
@@ -214,9 +234,9 @@ const NewsContent = () => {
                 {publicationError?.message}
               </div>
             </div>
-          ) : publicationdata && publicationdata?.length > 0 ? (
+          ) : pressReleaseLang && pressReleaseLang?.length > 0 ? (
             <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
-              {publicationdata && (
+              {pressReleaseLang && (
                 <marquee
                   ref={marqueeRefAcheivement}
                   behavior="scroll"
@@ -233,7 +253,7 @@ const NewsContent = () => {
                   className="leading-none h-[300px] overflow-auto scrollbar-hide"
                   // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
                 >
-                  {[...publicationdata]
+                  {[...pressReleaseLang]
                     ?.sort((a, b) => {
                       const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
                       const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();

@@ -1,11 +1,24 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryArRecruitments } from "../useHook/query/useQueryArRecruitment";
+import { useSelector } from "react-redux";
 
 const JoinAssamRifles = () => {
   const { t } = useTranslation();
 
   const { data, isLoading, isError, error } = useQueryArRecruitments();
+   const savedLanguage = sessionStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const recruitmentLang = data?.filter((item) => {
+    if ( savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
 
   const formatDate = (date) => {
     const options = { year: "numeric", month: "short", day: "numeric" };
@@ -42,9 +55,9 @@ const JoinAssamRifles = () => {
           </div>
         ) : isError ? (
           <>{error?.message}</>
-        ) : data && data?.length > 0 ? (
+        ) : recruitmentLang && recruitmentLang?.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-            {[...data]
+            {[...recruitmentLang]
               ?.sort((a, b) => {
                 const dateA = new Date(a?.DATE ?? 0).getTime();
                 const dateB = new Date(b?.DATE ?? 0).getTime();

@@ -636,5 +636,9 @@
   "terms&condition": "नियम और शर्तें",
   "copyrightPolicy": "कॉपीराइट नीति",
   "privacyPolicy": "गोपनीयता नीति",
-  "hyperlinkPolicy": "हाइपरलिंकिंग नीति"
+  "hyperlinkPolicy": "हाइपरलिंकिंग नीति",
+  "feelLike": "ऐसा महसूस करना",
+  "temperature": "तापमान",
+  "humidity": "आर्द्रता",
+  "wind": "हवा"
 }
