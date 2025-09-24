@@ -13,25 +13,25 @@ export const useQueryFeaturePhoto = () => {
         addInfo: {},
       });
 
-      if (
-        response.data?.rStatus === 0 &&
-        Array.isArray(response.data?.rData?.dataList)
-      ) {
-        // Process the photos data
-        const photos = response.data.rData.dataList.map((item) => ({
-          id: item.id,
-          src: `data:image/jpeg;base64,${item.file_data}`,
-          alt: `Featured Photo ${item.id}`,
-          type: item.data_type,
-        }));
+      // if (
+      //   response.data?.rStatus === 0 &&
+      //   Array.isArray(response.data?.rData?.dataList)
+      // ) {
+      //   // Process the photos data
+      //   const photos = response.data.rData.dataList.map((item) => ({
+      //     id: item.id,
+      //     src: `data:image/jpeg;base64,${item.file_data}`,
+      //     alt: `Featured Photo ${item.id}`,
+      //     type: item.data_type,
+      //   }));
 
-
-        return photos;
-      } else {
-        throw new Error(
-          response.data?.rData?.rMessage || "Failed to fetch featured photos"
-        );
-      }
+      //   return photos;
+      // } else {
+      //   throw new Error(
+      //     response.data?.rData?.rMessage || "Failed to fetch featured photos"
+      //   );
+      // }
+      return response.data.rData.rData ?? [];
     },
   });
   return { data, isLoading, isError, error };

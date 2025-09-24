@@ -2,16 +2,56 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 // import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useQueryFeaturePhoto } from "../useHook/query/useQueryFeaturePhoto";
 // import { useQueryDirectorGenerals } from "../useHook/query/useQueryDirectorGeneral";
 
 const MainContain = ({ images, t }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const intervalRef = useRef(null);
+  const { data, isLoading, isError, error } = useQueryFeaturePhoto();
+
+  console.log("Data from query:", data);
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const handlePrev = () => {
+    setSelectedIndex((prev) =>
+      prev === 0 ? (data?.length || 1) - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setSelectedIndex((prev) =>
+      prev === (data?.length || 1) - 1 ? 0 : prev + 1
+    );
+  };
+
+  // Auto slide every 3 seconds
+  useEffect(() => {
+    startAutoSlide();
+    return () => stopAutoSlide(); // Cleanup on unmount
+    // eslint-disable-next-line
+  }, [data?.length]); // Restart interval if data changes
+
+  const startAutoSlide = () => {
+    stopAutoSlide(); // Avoid duplicate intervals
+    if (!data?.length) return;
+    intervalRef.current = setInterval(() => {
+      setSelectedIndex((prev) => (prev === data.length - 1 ? 0 : prev + 1));
+    }, 3000); // Change every 3s
+  };
+
+  const stopAutoSlide = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  };
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
-  },[images.length]);
+  }, [images.length]);
   // const nextSlide = () => {
   //   setCurrentIndex((prev) => (prev + 1) % images.length);
   // };
@@ -80,49 +120,95 @@ const MainContain = ({ images, t }) => {
           </div>
 
           {/* Carousel */}
-          <div
-            className="relative w-full  lg:w-[55%] overflow-hidden select-none flex justify-center items-center "
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            <div className="relative w-full h-[590px] md:h-[600px]">
-              {images.map((src, index) => (
-                <div
-                  key={index}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    index === currentIndex
-                      ? "opacity-100 z-10"
-                      : "opacity-0 z-0"
-                  }`}
-                >
-                  <img
-                    src={src}
-                    alt={t("carouselImage", { number: index + 1 })}
-                    className="absolute top-1/2 left-1/2 w-full h-full object-center  object-contain lg:object-fill transform -translate-x-1/2 -translate-y-1/2 opacity-90"
-                    draggable={false}
-                  />
-                </div>
-              ))}
+          {!isLoading && !isError && data?.length > 0 ? (
+            <div
+              className="relative w-full  lg:w-[55%] overflow-hidden select-none flex justify-center items-center "
+              onMouseEnter={stopAutoSlide}
+              onMouseLeave={startAutoSlide}
+            >
+              <div className="relative w-full h-[590px] md:h-[600px]">
+                {data?.map((src, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-700 ${
+                      index === currentIndex
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0"
+                    }`}
+                  >
+                    <img
+                      src={data[selectedIndex]?.THUMBNAIL_PATH}
+                      alt={data[selectedIndex]?.alt}
+                      className="absolute top-1/2 left-1/2 w-full h-full object-center  object-contain lg:object-fill transform -translate-x-1/2 -translate-y-1/2 opacity-90"
+                      draggable={false}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Prev Button */}
+              <button
+                onClick={handleNext}
+                className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center text-white z-20"
+                aria-label="Previous Slide"
+              >
+                <IoIosArrowBack className="text-white absolute" />
+              </button>
+
+              {/* Next Button */}
+              <button
+                onClick={handlePrev}
+                className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
+                aria-label="Next Slide"
+              >
+                <IoIosArrowForward className="text-white absolute" />
+              </button>
             </div>
-
-            {/* Prev Button */}
-            <button
-              onClick={prevSlide}
-              className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center text-white z-20"
-              aria-label="Previous Slide"
+          ) : (
+            <div
+              className="relative w-full  lg:w-[55%] overflow-hidden select-none flex justify-center items-center "
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
             >
-              <IoIosArrowBack className="text-white absolute" />
-            </button>
+              <div className="relative w-full h-[590px] md:h-[600px]">
+                {images.map((src, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-700 ${
+                      index === currentIndex
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0"
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={t("carouselImage", { number: index + 1 })}
+                      className="absolute top-1/2 left-1/2 w-full h-full object-center  object-contain lg:object-fill transform -translate-x-1/2 -translate-y-1/2 opacity-90"
+                      draggable={false}
+                    />
+                  </div>
+                ))}
+              </div>
 
-            {/* Next Button */}
-            <button
-              onClick={nextSlide}
-              className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
-              aria-label="Next Slide"
-            >
-              <IoIosArrowForward className="text-white absolute" />
-            </button>
-          </div>
+              {/* Prev Button */}
+              <button
+                onClick={prevSlide}
+                className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center text-white z-20"
+                aria-label="Previous Slide"
+              >
+                <IoIosArrowBack className="text-white absolute" />
+              </button>
+
+              {/* Next Button */}
+              <button
+                onClick={nextSlide}
+                className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center  text-white z-20"
+                aria-label="Next Slide"
+              >
+                <IoIosArrowForward className="text-white absolute" />
+              </button>
+            </div>
+          )}
 
           {/* PM & HM Section */}
           <div className="w-full lg:w-[23%] h-full  lg:pt-0 flex flex-col justify-center gap-0 items-center">
@@ -148,7 +234,9 @@ const MainContain = ({ images, t }) => {
                   <p className="text-lg font-bold text-secondaryYellow ">
                     {leader.name}
                   </p>
-                  <p className="text-xs md:text-lg lg:text-lg font-semibold text-white">{leader.title}</p>
+                  <p className="text-xs md:text-lg lg:text-lg font-semibold text-white">
+                    {leader.title}
+                  </p>
                 </div>
                 <div className="w-40 sm:w-40 mb-14 md:mb-8 lg:mb-20 z-50 absolute right-0 bottom-0">
                   <img

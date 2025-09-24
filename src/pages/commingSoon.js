@@ -4,7 +4,7 @@ const ComingSoon = () => {
   return (
     <div className="min-h-screen flex items-center justify-center  px-4">
       <div className="bg-gray-200 rounded-2xl shadow-xl p-10 text-center max-w-md w-full">
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">Coming Soon</h1>
+        <h1 className="text-4xl font-bold text-gray-800 mb-4">Site Under Construction</h1>
         <p className="text-gray-600 mb-6">
           We're working hard to bring you something amazing. Stay tuned!
         </p>

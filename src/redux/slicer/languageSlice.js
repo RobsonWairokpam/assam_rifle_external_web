@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  currentLanguage: "hi", // Default language is Hindi
+  currentLanguage: "en", // Default language is Hindi
 };
 
 const languageSlice = createSlice({

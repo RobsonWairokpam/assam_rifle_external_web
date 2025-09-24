@@ -115,9 +115,20 @@ export default SlidingCards;
 
 const originalItems = [
   // { title: "aresa", icon: "/images/icons/ARESA.png", path: "/aresa" },
-  { title: "arwwa", icon: "/images/icons/ARWWA.png", path: "/arwwa" },
-  { title: "argis", icon: "/images/icons/logo_01.webp", path: "/argis" },
+  { title: "arwwa", icon: "/images/icons/ARWWA.png", path: "/coming-soon" },
+  {
+    title: "sampark",
+    icon: "/images/icons/samparkSetu.png",
+    path: "https://samparksetu.assamrifles.gov.in/",
+    external: true,
+  },
   { title: "warb", icon: "/images/icons/WARB.jpeg", path: "/warb" },
+  {
+    title: "abpmjay(ayushman)",
+    icon: "/images/icons/logo_01.webp",
+    path: "https://ar-abpmjay.sourceinfosys.com:444/",
+    external: true,
+  },
   {
     title: "AR_SPARSH",
     icon: "/images/icons/logo_01.webp",
@@ -143,8 +154,6 @@ const originalItems = [
     external: true,
   },
 ];
-
-
 
 // import { useCallback, useEffect, useRef } from "react";
 // import { useTranslation } from "react-i18next";
