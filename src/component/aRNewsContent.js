@@ -21,7 +21,7 @@ const ARNewsContent = () => {
   const textxl = getTextSizeForxl(textSize);
   const textlg = getTextSizeForlg(textSize);
   const textsm = getTextSizeForsm(textSize);
-    const savedLanguage = sessionStorage.getItem("language");
+    const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

@@ -60,6 +60,11 @@ import HarGharTiranga from "./pages/hargartiranga";
 import WebsitePolicy from "./pages/websitePolicy";
 import NewsPDFViewer from "./pages/newsPdfViewer";
 import DisableInspect from "./component/DisableInspect";
+import ShiroiPDFViewer from "./pages/siroiPdfViewer";
+import ARInSportPDFViewer from "./pages/arInSportPdfViewer";
+import OurHerosPDFViewer from "./pages/ourHerosPdfViewer";
+import UserManualPDFViewer from "./pages/userManualPdfViewer";
+import HospitalPDFViewer from "./pages/hospitalPdfViewer";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -448,12 +453,46 @@ function AppRoutes() {
           // <ProtectedRoute
           //   element={
           <div className="app">
-            {/* <Header /> */}
             <ArRegulationPdfViewer />
-            {/* <Footer /> */}
           </div>
           //   }
           // />
+        }
+      />
+      <Route
+        path="/siroi-pdf-viewer"
+        element={
+          <div className="app">
+            <ShiroiPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/ar-in-sport-pdf-viewer"
+        element={
+          <div className="app">
+            <ARInSportPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/hero-pdf-viewer"
+        element={
+          <div className="app">
+            <OurHerosPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/hospital-pdf-viewer"
+        element={
+          <div className="app">
+            <HospitalPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/user-manual-pdf-viewer"
+        element={
+          <div className="app">
+            <UserManualPDFViewer />
+          </div>
         }
       />
       <Route

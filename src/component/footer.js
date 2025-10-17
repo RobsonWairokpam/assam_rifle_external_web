@@ -25,7 +25,7 @@ const Footer = () => {
         className="flex items-center justify-between h-[35px] w-full px-2 bg-black/30 mt-0"
       >
         <img
-          src="https://assamrifles.gov.in/english/IMAGES/FREQUENT/sigsSmall.gif"
+          src="images/icons/sigsSmall.gif"
           alt={t("leftLogo")}
           className="hidden sm:block h-6 w-auto"
         />
@@ -46,7 +46,7 @@ const Footer = () => {
         </marquee>
 
         <img
-          src="https://assamrifles.gov.in/english/IMAGES/FREQUENT/sigsSmall.gif"
+          src="images/icons/sigsSmall.gif"
           alt={t("rightLogo")}
           className="hidden sm:block h-6 w-auto"
         />
@@ -118,13 +118,13 @@ const Footer = () => {
             {t("home")}
           </Link>
           <span className="text-gray-500">|</span>
-          <Link
+          {/* <Link
             to="/contact"
             className="text-white text-sm hover:text-red-600 font-bold px-1"
           >
             {t("contact")}
-          </Link>
-          <span className="text-gray-500">|</span>
+          </Link> */}
+          {/* <span className="text-gray-500">|</span> */}
           <a
             href="/website-policy"
             target="_blank"

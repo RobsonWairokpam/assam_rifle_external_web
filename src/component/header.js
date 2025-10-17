@@ -13,7 +13,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   // const dispatch = useDispatch();
-  const savedLanguage = sessionStorage.getItem("language");
+  const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
@@ -33,7 +33,7 @@ const Header = () => {
   useEffect(() => {
     i18n.changeLanguage(savedLanguage ? savedLanguage : currentLanguage);
     if (!savedLanguage) {
-      sessionStorage.setItem("language", currentLanguage);
+      localStorage.setItem("language", currentLanguage);
     }
   }, [savedLanguage, currentLanguage, i18n]);
 
@@ -471,7 +471,7 @@ const navItemLeft = [
       { path: "/director-generals", label: "Director Generals" },
       { path: "/commanders", label: "Leaders" },
       { path: "/role-ar", label: "Role of Assam Rifles" },
-      { path: "/docs/HEROES.pdf", label: "Martyr's Gallery", external: true },
+      { path: "/docs/hero-pdf-viewer", label: "Martyr's Gallery", external: true },
     ],
   },
   {
@@ -488,7 +488,7 @@ const navItemLeft = [
       // { path: "/cyber-security", label: "Cyber Security policies" },
       // { path: "/ar-policies-and-acts", label: "Policies" },
       { path: "/jankariPdfViewer", label: "Jankari", external: true },
-      { path: "/docs/Siroi 2024.pdf", label: "siroi", external: true },
+      { path: "/siroi-pdf-viewer", label: "siroi", external: true },
       { path: "/ar_regulation", label: "ARRegulation", external: true },
     ],
   },
@@ -511,12 +511,12 @@ const navItemLeft = [
         label: "ayushmanCAPF",
         items: [
           {
-            path: "/docs/ayushman caf/CGHS-EMPANELED-HCOs-FOR-CONVERGENCE-SCHEME.pdf",
+            path: "/hospital-pdf-viewer",
             label: "List of Emplaned Hospitals",
             external: true,
           },
           {
-            path: "/docs/ayushman caf/User-Manual-for-Reimbursement-Module.pdf",
+            path: "/user-manual-pdf-viewer",
             label: "Re-inbursement user manual",
             external: true,
           },

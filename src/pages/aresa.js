@@ -1,11 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryMenuAttachment } from "../useHook/query/useQueryMenuAttachment";
 
-const ARESA = () => {
+const ARESAPdfs = () => {
   const { t } = useTranslation();
+  const { data, isLoading, isError, error } = useQueryMenuAttachment("aresa");
 
   return (
-    <div className="max-w-6xl mx-auto  w-full py-6">
+    <div className="max-w-6xl mx-auto min-h-screen  w-full py-6">
       <div className="mb-8  min-w-[90%] md:min-w-[70%]  p-5 md:p-10 ">
         {/* <div
         className="h-[400px] bg-black bg-[url('/images/features-photos.jpg')] bg-cover bg-center bg-no-repeat rounded-md mb-6 shadow-lg overflow-hidden"
@@ -24,7 +26,7 @@ const ARESA = () => {
           {/* <h5 className="mt-4 font-semibold underline text-gray-200">{t("aresaChairman")}</h5> */}
         </div>
 
-        <div className="mb-8 bg-gray-700  p-10 ">
+        <div className="mb-8 bg-gray-700 min-w-[70%] p-10">
           <p className="text-[1.1rem] leading-7 text-gray-200 text-justify my-6">
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {t("aresaIntro")}
           </p>
@@ -107,7 +109,7 @@ const ARESA = () => {
             </a>
           </address>
 
-          <div className="my-8">
+          <div className="my-8 text-start">
             <h5 className=" text-yellow-400 text-center font-bold underline mb-6">
               {t("aresaDocumentsTitle")}
             </h5>
@@ -207,23 +209,45 @@ const ARESA = () => {
             </div>
           </div>
 
-          <div className="mt-8 md:ml-10">
+          <div className=" md:ml-10">
             <h5 className="font-semibold text-xl mb-4 text-yellow-400">
               {t("aresaImportantLinks")}
             </h5>
-            <ul className="list-none pl-0 text-gray-200 ">
-              {impLinks.map((e, i) => (
-                <li key={i} className="mb-2 text-start">
-                  <a
-                    href={e.path}
-                    className="hover:underline text-indigo-300 hover:text-indigo-500"
-                  >
-                    {i + 1}, {t(`${e.title}`)}
-                    {e.sub ? ` (${e.sub})` : ""}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {isLoading ? (
+              <div className="w-full text-center my-10">
+                <div className="flex flex-col justify-center items-center">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                  <p className=" text-[#0b2e1d] dark:text-gray-300">
+                    {t("loading")}
+                  </p>
+                </div>
+              </div>
+            ) : isError ? (
+              <>{error?.message}</>
+            ) : data && data?.length > 0 ? (
+              <ul className="list-none pl-0 text-gray-200 ">
+                {data?.map((e, i) => (
+                  <li key={i} className="mb-2 text-start">
+                    <a
+                      href={e.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline text-indigo-300 hover:text-indigo-500"
+                    >
+                      {/* {i + 1}. {t(`${e.name}`)} */}
+                      {i + 1}. {t(`${e.subject}`)}
+                      {/* {e.sub ? ` (${e.sub})` : ""} */}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="text-center my-8">
+                <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
+                  {t("noDataAvailable")}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -231,95 +255,79 @@ const ARESA = () => {
   );
 };
 
-export default ARESA;
-
+export default ARESAPdfs;
 const impLinks = [
   {
-    path: "/docs/ARESA/ARESA -Appln Forms.pdf",
-    title: "aresaFormsForClaiming",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Aid to AR.pdf",
+    title: "Aid to AR",
   },
   {
-    path: "/docs/ARESA/ASDLRS.pdf",
-    title: "aresaCanteenServices",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Application Form for Dependent Identity Card.pdf",
+    title: "Application Form for Dependent Identity Card",
   },
   {
-    path: "/docs/ARESA/PMSS 22.pdf",
-    title: "aresaPMScholarship",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Application Form for Ex-Servicemen Identity Card.pdf",
+    title: "Application Form for Ex-Servicemen Identity Card",
   },
   {
-    path: "/docs/ARESA/ARESA Pamphlets.pdf",
-    title: "aresaPamphlets",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Application Form for Widow Identity Card.pdf",
+    title: "AdivsApplication Form for Widow Identity Cardory4",
   },
   {
-    path: "/docs/ARESA/Photographs of AR ESM Rallies  SEP 27 2019.pdf",
-    title: "aresaRallyPhotos",
+    path: "/impDocs/Organisation/PersBranch/ARESA/AR ESM Rally outside NE.pdf",
+    title: "AR ESM Rally outside NE",
   },
   {
-    path: "/docs/ARESA/REVISED ARESA SOP - 2016 (FINAL).pdf",
-    title: "aresaRevisedSOP",
+    path: "/impDocs/Organisation/PersBranch/ARESA/ARESA AGENDA POINT.pdf",
+    title: "ARESA AGENDA POINT",
   },
   {
-    path: "/docs/ARESA/ Progress report of grievances recorded during AR ESM Rally Kakching.pdf",
-    title: "aresaGrievanceProgress",
-    sub: " KAKCHING",
+    path: "/impDocs/Organisation/PersBranch/ARESA/ARESA -Appln Forms.pdf",
+    title: "ARESA -Appln Forms",
   },
   {
-    path: "/docs/ARESA/AR ESM Rally held at  Kohima on 22 May 2018.pdf",
-    title: "aresaGrievanceProgress",
-    sub: " KOHIMA",
+    path: "/impDocs/Organisation/PersBranch/ARESA/ASDLRS.pdf",
+    title: "ASDLRS",
   },
   {
-    path: "/docs/ARESA/Settled Grievances of pensioners recorded during the AR ESM Rally held at Nepal.pdf",
-    title: "aresaGrievanceSettled",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Corrigendum ARESA.pdf",
+    title: "Corrigendum ARESA",
   },
   {
-    path: "/docs/ARESA/Pending Grievances of pensioners recorded during AR ESM Rally held at Nepal.pdf",
-    title: "aresaGrievancePending",
+    path: "/impDocs/Organisation/PersBranch/ARESA/ECHS LETTER.pdf",
+    title: "ECHS LETTER",
   },
   {
-    path: "/docs/ARESA/AR ESM Rally held at Churachandpur.pdf",
-    title: "aresaGrievanceProgress",
-    sub: " CHURACHANDPUR",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Grant of CEA & Hostel Subsidy.pdf",
+    title: "Grant of CEA & Hostel Subsidy",
   },
   {
-    path: "/docs/ARESA/AR ESM Rally held at Mahendragarh Haryana.pdf",
-    title: "aresaGrievanceProgress",
-    sub: " MAHENDRAGARH, HARYANA",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Guidlines for applying online applications to avail ECHS facilities by AR ESM.pdf",
+    title:
+      "Guidlines for applying online applications to avail ECHS facilities by AR ESM",
   },
   {
-    path: "/docs/ARESA/Application Form for Ex-Servicemen Identity Card.pdf",
-    title: "aresaIdentityCard",
+    path: "/impDocs/Organisation/PersBranch/ARESA/ORG CHART ARESA.pdf",
+    title: "ORG CHART ARESA",
   },
   {
-    path: "/docs/ARESA/Application Form for Widow Identity Card.pdf",
-    title: "aresaWidowCard",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Policy AR ESM Rally.pdf",
+    title: "Policy AR ESM Rally",
   },
   {
-    path: "/docs/ARESA/Application Form for Dependent Identity Card.pdf",
-    title: "aresaDependentCard",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Prime Minister Scholarship Scheme 2020-21.pdf",
+    title: "Prime Minister Scholarship Scheme 2020-21",
   },
   {
-    path: "/docs/ARESA/vacancy of wards serving pers of uttarakhand.pdf",
-    title: "aresaVacancy",
+    path: "/impDocs/Organisation/PersBranch/ARESA/REVISED ARESA SOP 2020.pdf",
+    title: "REVISED ARESA SOP 2020",
   },
   {
-    path: "/docs/ARESA/Details of Grant Paid to ARESM-NOK (2).pdf",
-    title: "aresaGrantDetails",
+    path: "/impDocs/Organisation/PersBranch/ARESA/TELEPHONE FACILITIES TO WIDOWS OF CAPF, ASSAM RIFLES.pdf",
+    title: "TELEPHONE FACILITIES TO WIDOWS OF CAPF, ASSAM RIFLES",
   },
   {
-    path: "/docs/ARESA/Implementation of ECHS facilities.pdf",
-    title: "aresaECHS",
-  },
-  {
-    path: "/docs/ARESA/Advertisement Regarding Hiring of Retired Offrs and JCOs.pdf",
-    title: "aresaUIDAI",
-  },
-  {
-    path: "/docs/ARESA/Aid to AR.pdf",
-    title: "aresaGrantsAid",
-  },
-  {
-    path: "/docs/ARESA/Welfare Expenses Aug 2023.pdf",
-    title: "aresaWelfareExpenses",
+    path: "/impDocs/Organisation/PersBranch/ARESA/Welfare Expenses Feb 2024.pdf",
+    title: "Welfare Expenses Feb 2024",
   },
 ];

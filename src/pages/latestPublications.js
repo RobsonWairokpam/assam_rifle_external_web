@@ -12,7 +12,7 @@ function Latestdata() {
   const navigate = useNavigate();
 
   const { data, isLoading, error, isError } = useQueryPublication();
-  const savedLanguage = sessionStorage.getItem("language");
+  const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

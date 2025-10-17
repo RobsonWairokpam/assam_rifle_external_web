@@ -148,7 +148,7 @@ const originalItems = [
   {
     title: "arInSports",
     icon: "/images/ar-in-sport.jpg",
-    path: "/docs/AR_Sports/Sports Achievement 2023.pdf",
+    path: "/ar-in-sport-pdf-viewer",
     external: true,
   },
   {

@@ -31,7 +31,7 @@ const NewsContent = () => {
   const textsm = getTextSizeForsm(textSize);
 
   const navigate = useNavigate();
-  const savedLanguage = sessionStorage.getItem("language");
+  const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

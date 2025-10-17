@@ -7,7 +7,7 @@ const JoinAssamRifles = () => {
   const { t } = useTranslation();
 
   const { data, isLoading, isError, error } = useQueryArRecruitments();
-   const savedLanguage = sessionStorage.getItem("language");
+   const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );

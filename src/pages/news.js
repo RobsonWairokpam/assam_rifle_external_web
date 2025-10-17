@@ -10,7 +10,7 @@ const News = () => {
   const { data, isLoading, isError, error } = useQueryNews();
 
   console.log({ NEWS_data: data });
-  const savedLanguage = sessionStorage.getItem("language");
+  const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
