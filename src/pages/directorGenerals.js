@@ -22,7 +22,7 @@ const GeneralImage = ({ src, alt, name }) => {
       alt={alt || name}
       loading="lazy"
       onError={() => setHasError(true)}
-      className="w-full h-full object-cover "
+      className="w-full h-full object-cover  object-top"
       // className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
   );
@@ -111,7 +111,7 @@ const LeaderGrid = ({ leaders }) => {
           key={index}
           className="relative overflow-hidden  bg-white shadow-xl group transition-transform duration-300  hover:shadow-2xl"
         >
-          <div className="w-full h-[260px] overflow-hidden relative">
+          <div className="w-full h-[300px] overflow-hidden relative">
             <div className="w-full h-full">
               <GeneralImage
                 src={leader.THUMBNAIL_PATH}
@@ -119,11 +119,11 @@ const LeaderGrid = ({ leaders }) => {
                 name={leader.CAPTION}
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-b from-gray-200 via-transparent to-black opacity-70" />
-            <div className="absolute bottom-0 w-full p-4 text-gray-100 z-10">
+            {/* <div className="absolute inset-0 bg-gradient-to-b from-gray-200 via-transparent to-black opacity-70" /> */}
+            <div className="absolute bottom-0 w-full p-2 bg-gray-700/50 text-bgOffWhite z-10">
               <h6 className="text-base font-bold m-0">{leader.CAPTION}</h6>
-              <p className="text-sm mt-1 mb-1">{leader.DESCRIPTION}</p>
-              <span className="inline-block mt-2  text-gray-300 text-xs px-2 py-1 rounded-full font-semibold">
+              <p className="text-sm ">{leader.DESCRIPTION}</p>
+              <span className="inline-block   text-bgOffWhite text-xs px-2 py-1 rounded-full font-semibold">
                 {leader.TENURE}
               </span>
             </div>
