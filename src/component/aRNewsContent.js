@@ -21,7 +21,7 @@ const ARNewsContent = () => {
   const textxl = getTextSizeForxl(textSize);
   const textlg = getTextSizeForlg(textSize);
   const textsm = getTextSizeForsm(textSize);
-    const savedLanguage = localStorage.getItem("language");
+  const savedLanguage = localStorage.getItem("language");
   const currentLanguage = useSelector(
     (state) => state.language.currentLanguage
   );
@@ -51,20 +51,37 @@ const ARNewsContent = () => {
             />
 
             <div
-              className="p-2 cursor-pointer"
+              className="p-2 flex md:justify-around flex-col md:flex-row"
+              // className="p-2 cursor-pointer"
               // onClick={() => navigate("/join-assam-rifles")}
             >
               <a
                 href="https://www.assamrifles.gov.in/onlineapp/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${textxl} font-semibold text-yellow-300 mb-1 hover:text-yellow-400 `}
+                className={`${textxl}  cursor-pointer  font-semibold text-yellow-300 mb-1 hover:text-yellow-400 `}
               >
                 {t(`joinAssamRifles`)}
               </a>
+              <a
+                href="https://cdn.digialm.com//EForms/configuredHtml/1258/96378/login.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-yellow-200 ${textlg} mt-1 hover:underline  hover:text-yellow-400 cursor-pointer`}
+              >
+                {t("CBT Exam Admit Card")}
+              </a>
               {/* <p className="text-gray-300 text-sm">{item.summary}</p> */}
-              {/* <p className={`text-yellow-300 ${textsm} mt-1 hover:underline`}>
-                {t("readMore")}
+              {/* <p
+                onClick={() =>
+                  window.open(
+                    `https://cdn4.digialm.com//OnlineAssessment/index.html?1258@@M577`,
+                    "_blank"
+                  )
+                }
+                className={`text-yellow-200 ${textsm} mt-1 hover:underline`}
+              >
+                {t("CBT Exam Admit Card")}
               </p> */}
             </div>
           </div>

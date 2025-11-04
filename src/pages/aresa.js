@@ -50,7 +50,8 @@ const ARESAPdfs = () => {
               className="text-blue-600 underline"
             >
               aresa.warb-dgar@gov.in
-            </a>
+            </a>{" "}
+            {t("aresaGrievance02")}
           </p>
 
           <h5 className="text-2xl font-semibold mb-4 text-emerald-400">
@@ -69,13 +70,13 @@ const ARESAPdfs = () => {
             </thead>
             <tbody>
               {[
-                ["aresaGrantsNaturalCalamities", "Rs. 12,000/-"],
+                ["aresaGrantsNaturalCalamities", "Rs. 15,000/-"],
                 ["aresaGrantsFuneral", "Rs. 12,000/-"],
-                ["aresaGrantsMarriage", "Rs. 30,000/-"],
-                ["aresaGrantsMedical", "Rs. 90,000/-"],
-                ["aresaGrantsSchool", "Rs. 10,000/-"],
-                ["aresaGrantsHigher", "Rs. 20,000/-"],
-                ["aresaGrantsOldAge", "Rs. 35,000/-"],
+                ["aresaGrantsMarriage", "Rs. 50,000/-"],
+                // ["aresaGrantsMedical", "Rs. 90,000/-"],
+                // ["aresaGrantsSchool", "Rs. 10,000/-"],
+                // ["aresaGrantsHigher", "Rs. 20,000/-"],
+                ["aresaGrantsOldAge", "Rs. 50,000/-"],
               ].map(([type, amount], idx) => (
                 // <tr key={idx} className={idx % 2 ? "bg-gray-200" : "bg-gray-300"}>
                 <tr key={idx}>
@@ -155,7 +156,7 @@ const ARESAPdfs = () => {
                 photocopy of passbook (Preferably SBI).
               </p>
             </div>{" "}
-            <div className="mb-6   md:ml-10">
+            {/* <div className="mb-6   md:ml-10">
               <b className="underline text-emerald-400 block mb-2">
                 {t("aresaDocumentsMedical")}
               </b>
@@ -185,7 +186,7 @@ const ARESAPdfs = () => {
                 (d) Photocopy of discharge certificate and PPO along with a
                 photocopy of passbook (Preferably SBI).
               </p>
-            </div>{" "}
+            </div>{" "} */}
             <div className="mb-6   md:ml-10">
               <b className="underline text-emerald-400 block mb-2">
                 {t("aresaDocumentsOldAge")}
@@ -196,7 +197,7 @@ const ARESAPdfs = () => {
                 photocopy of passbook (Preferably SBI).
               </p>
             </div>{" "}
-            <div className="mb-6   md:ml-10">
+            {/* <div className="mb-6   md:ml-10">
               <b className="underline text-emerald-400 block mb-2">
                 {t("aresaDocumentsAttendant")}
               </b>
@@ -206,7 +207,7 @@ const ARESAPdfs = () => {
                 (c) Photocopy of discharge certificate and PPO along with a
                 photocopy of passbook (Preferably SBI).
               </p>
-            </div>
+            </div> */}
           </div>
 
           <div className=" md:ml-10">
