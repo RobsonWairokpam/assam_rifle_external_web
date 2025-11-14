@@ -115,7 +115,7 @@ export default SlidingCards;
 
 const originalItems = [
   // { title: "aresa", icon: "/images/icons/ARESA.png", path: "/aresa" },
-  { title: "arwwa", icon: "/images/icons/ARWWA.png", path: "/coming-soon" },
+  { title: "arwwa", icon: "/images/icons/ARWWA.png", path: "https://arwwa.org/" },
   {
     title: "sampark",
     icon: "/images/icons/samparkSetu.png",
@@ -138,7 +138,7 @@ const originalItems = [
   {
     title: "List of Emplaned Hospitals",
     icon: "/images/icons/hospital.png",
-    path: "/docs/ayushman caf/CGHS-EMPANELED-HCOs-FOR-CONVERGENCE-SCHEME.pdf",
+    path: "/hospital-pdf-viewer",
     external: true,
   },
   { title: "FAQS", icon: "/images/icons/faq.png", path: "/faqs-ayushman" },

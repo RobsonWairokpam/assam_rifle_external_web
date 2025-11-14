@@ -39,6 +39,22 @@ const Commanders = () => {
     });
   }
   const groupedArr = Object.values(grouped);
+  groupedArr.forEach((group) => {
+    group.commanders.sort((a, b) => {
+      const sectorA = Number(a.sector);
+      const sectorB = Number(b.sector);
+
+      // If both have numeric sector values, sort ascending
+      if (!isNaN(sectorA) && !isNaN(sectorB)) {
+        return sectorA - sectorB;
+      }
+
+      // Move missing or invalid sectors to the end
+      if (isNaN(sectorA)) return 1;
+      if (isNaN(sectorB)) return -1;
+      return 0;
+    });
+  });
 
   return (
     <div className=" min-h-screen pb-8">
@@ -76,7 +92,7 @@ const Commanders = () => {
                 key={index}
                 className="bg-gray-700 rounded-lg shadow-md p-6 mb-6 transition-transform hover:-translate-y-1 hover:shadow-lg"
               >
-                <h3 className="text-xl font-semibold border-b border-gray-700 pb-2 mb-4 text-emerald-400">
+                <h3 className="text-2xl font-semibold border-b border-gray-700 pb-2 mb-4 text-emerald-400">
                   {t(section?.category)}
                 </h3>
                 {section?.commanders && section?.commanders.length > 0 ? (
@@ -86,6 +102,11 @@ const Commanders = () => {
                         key={idx}
                         className="mb-6 pb-6 border-b last:border-none"
                       >
+                        {commander?.sector && (
+                          <p className="text-lg  p-3 text-emerald-300 font-semibold">
+                            HQ {commander?.sector} Sector.
+                          </p>
+                        )}
                         <div className="flex flex-col md:flex-row md:items-center gap-6">
                           <div className="flex-shrink-0 mx-auto md:mx-0">
                             <div className="w-44 h-52 bg-gray-300 border p-2 shadow-sm rounded-lg flex items-center justify-center overflow-hidden">
@@ -106,15 +127,15 @@ const Commanders = () => {
                             </div>
                           </div>
                           <div className=" p-4 rounded-lg w-full transition-all">
-                            <h4 className="text-lg font-bold text-yellow-400 mb-1">
+                            <h4 className="text-xl font-bold text-yellow-400 ">
                               {t(commander?.name)}
                             </h4>
-                            <p className="text-sm text-gray-200 mb-1">
+                            <p className="text-lg text-gray-200  pt-4 ">
                               {t(commander?.title)}
                             </p>
-                            <p className="text-sm text-gray-200 font-medium mt-2">
+                            {/* <p className="text-sm text-gray-200 font-medium mt-2">
                               {t(section?.category)}
-                            </p>
+                            </p> */}
                           </div>
                         </div>
                       </div>

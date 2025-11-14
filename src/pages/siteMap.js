@@ -47,9 +47,8 @@ const SiteMap = () => {
                 links: [
                   { path: "/director-generals", label: "Director Generals" },
                   { path: "/commanders", label: "Leaders" },
-                  { path: "/role-ar", label: "Role of Assam Rifles" },
                   {
-                    path: "/docs/HEROES.pdf",
+                    path: "/hero-pdf-viewer",
                     label: "Martyr's Gallery",
                     external: true,
                   },
@@ -58,10 +57,6 @@ const SiteMap = () => {
               {
                 title: t("organizations"),
                 links: [
-                  { path: "/argis", label: t("argis") },
-                  { path: "/aresa", label: t("aresa") },
-                  { path: "/arwwa", label: t("arwwa") },
-                  { path: "/warb", label: t("warb") },
                   {
                     path: "/organisational-structure",
                     label: "Organisational Structure",
@@ -78,7 +73,7 @@ const SiteMap = () => {
                     external: true,
                   },
                   {
-                    path: "/docs/Siroi 2024.pdf",
+                    path: "/siroi-pdf-viewer",
                     label: "siroi",
                     external: true,
                   },
@@ -94,12 +89,12 @@ const SiteMap = () => {
                 title: t("Veteran Cell"),
                 links: [
                   {
-                    path: "/docs/ayushman caf/CGHS-EMPANELED-HCOs-FOR-CONVERGENCE-SCHEME.pdf",
+                    path: "/hospital-pdf-viewer",
                     label: "List of Emplaned Hospitals",
                     external: true,
                   },
                   {
-                    path: "/docs/ayushman caf/User-Manual-for-Reimbursement-Module.pdf",
+                    path: "/user-manual-pdf-viewer",
                     label: "Re-inbursement user manual",
                     external: true,
                   },
@@ -124,15 +119,15 @@ const SiteMap = () => {
               //     },
               //   ],
               // },
-              {
-                title: t("karmyogiBharat"),
-                links: [
-                  {
-                    external: "https://igotkarmyogi.gov.in/#/",
-                    label: t("karmyogiBharat"),
-                  },
-                ],
-              },
+              // {
+              //   title: t("karmyogiBharat"),
+              //   links: [
+              //     {
+              //       external: "https://igotkarmyogi.gov.in/#/",
+              //       label: t("karmyogiBharat"),
+              //     },
+              //   ],
+              // },
             ].map((section, i) => (
               <div key={i}>
                 <h3 className="text-lg font-medium text-gray-200 mb-2">

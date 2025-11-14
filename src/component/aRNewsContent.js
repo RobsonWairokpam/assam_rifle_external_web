@@ -64,12 +64,12 @@ const ARNewsContent = () => {
                 {t(`joinAssamRifles`)}
               </a>
               <a
-                href="https://cdn.digialm.com//EForms/configuredHtml/1258/96378/login.html"
+                href="https://www.digialm.com/EForms/configuredHtml/1258/96378/login.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`text-yellow-200 ${textlg} mt-1 hover:underline  hover:text-yellow-400 cursor-pointer`}
               >
-                {t("CBT Exam Admit Card")}
+                {t("CBT - Objection Link")}
               </a>
               {/* <p className="text-gray-300 text-sm">{item.summary}</p> */}
               {/* <p

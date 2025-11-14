@@ -26,6 +26,7 @@ export const useQueryLeader = () => {
               name: leader.NAME,
               title: leader.TITLE,
               image: leader.THUMBNAIL_PATH,
+              sector: leader.SECTOR,
               // dateUploaded: new Date().toISOString().split('T')[0]
             });
           });

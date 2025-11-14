@@ -6,9 +6,9 @@ import { useQueryMenuAttachment } from "../useHook/query/useQueryMenuAttachment"
 
 // Base64PDFViewer.jsx
 function UserManualPDFViewer() {
-  const savedLanguage = localStorage.getItem("user_manual");
+  const savedLanguage = localStorage.getItem("language");
   const { data, isLoading, isError, error } =
-    useQueryMenuAttachment("ar_in_sport");
+    useQueryMenuAttachment("user_manual");
   const { t } = useTranslation();
 
   const hindiData = data?.find((e) => e?.language === "hi");

@@ -470,8 +470,8 @@ const navItemLeft = [
     items: [
       { path: "/director-generals", label: "Director Generals" },
       { path: "/commanders", label: "Leaders" },
-      { path: "/role-ar", label: "Role of Assam Rifles" },
-      { path: "/docs/hero-pdf-viewer", label: "Martyr's Gallery", external: true },
+      // { path: "/role-ar", label: "Role of Assam Rifles" },
+      { path: "/hero-pdf-viewer", label: "Martyr's Gallery", external: true },
     ],
   },
   {
