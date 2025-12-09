@@ -41,18 +41,33 @@ const Commanders = () => {
   const groupedArr = Object.values(grouped);
   groupedArr.forEach((group) => {
     group.commanders.sort((a, b) => {
-      const sectorA = Number(a.sector);
-      const sectorB = Number(b.sector);
+      const sectorA = a.sector;
+      const sectorB = b.sector;
 
-      // If both have numeric sector values, sort ascending
-      if (!isNaN(sectorA) && !isNaN(sectorB)) {
-        return sectorA - sectorB;
-      }
+      const isEmptyA =
+        sectorA === "" || sectorA === null || sectorA === undefined;
+      const isEmptyB =
+        sectorB === "" || sectorB === null || sectorB === undefined;
 
-      // Move missing or invalid sectors to the end
-      if (isNaN(sectorA)) return 1;
-      if (isNaN(sectorB)) return -1;
-      return 0;
+      if (isEmptyA && !isEmptyB) return -1; // A first
+      if (!isEmptyA && isEmptyB) return 1; // B first
+      if (isEmptyA && isEmptyB) return 0; // Both empty → equal
+
+      const numA = Number(sectorA);
+      const numB = Number(sectorB);
+
+      const isNumA = !isNaN(numA);
+      const isNumB = !isNaN(numB);
+
+      // Text comes before numbers
+      if (!isNumA && isNumB) return -1;
+      if (isNumA && !isNumB) return 1;
+
+      // Both text → alphabetical order
+      if (!isNumA && !isNumB) return sectorA.localeCompare(sectorB);
+
+      // Both numbers → ascending
+      return numA - numB;
     });
   });
 

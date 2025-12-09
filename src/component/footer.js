@@ -147,7 +147,9 @@ const Footer = () => {
       <div className="grid grid-cols-12 w-full px-4 bg-gray-800 border-t border-white/20 py-3 text-center text-sm shadow-[0px_-2px_8px_rgba(0,0,0,0.2)]">
         <div className=" col-span-12 md:col-span-3 flex flex-col  items-center md:items-start justify-center gap-1">
           <div>{t("web_oned_provided")}</div>
-          <div>{t("lastUpdated")} : 21/07/2025</div>
+          <div>
+            {t("lastUpdated")} :{lastEntryDate}
+          </div>
         </div>
         <div className="col-span-12 md:col-span-6 text-center mt-2 md:mt-0 text-gray-400 text-xs md:text-sm">
           <span id="visitCounter">
