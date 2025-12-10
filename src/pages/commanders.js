@@ -119,7 +119,9 @@ const Commanders = () => {
                       >
                         {commander?.sector && (
                           <p className="text-lg  p-3 text-emerald-300 font-semibold">
-                            HQ {commander?.sector} Sector.
+                            {commander?.sector.startsWith("Add")
+                              ? commander?.sector
+                              : `HQ ${commander?.sector} Sector.`}
                           </p>
                         )}
                         <div className="flex flex-col md:flex-row md:items-center gap-6">
