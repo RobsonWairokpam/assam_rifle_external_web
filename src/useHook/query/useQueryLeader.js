@@ -3,7 +3,7 @@ import api from "../../utils/axios";
 // import axios from "axios";
 
 export const useQueryLeader = () => {
-  const { data, isLoading, isError,error } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["Leader"],
     queryFn: async () => {
       //   const res = await api.get("/news");
@@ -12,32 +12,29 @@ export const useQueryLeader = () => {
         eventID: "1002",
         addInfo: {},
       });
+      const leaderListObj = response.data.rData.rData;
+      const formattedLeaders = [];
 
-      if (response.data?.rStatus === 0 && response.data?.rData?.leaderList) {
-        const leaderList = response.data.rData.leaderList;
+      // Process each category and its leaders
+      Object.keys(leaderListObj).forEach((ALBUM_NAME) => {
+        if (Array.isArray(leaderListObj[ALBUM_NAME])) {
+          leaderListObj[ALBUM_NAME].forEach((leader) => {
+            formattedLeaders.push({
+              categoryId: leader.ALBUM_ID,
+              photo_id: leader.PHOTO_ID,
+              category: ALBUM_NAME,
+              name: leader.NAME,
+              title: leader.TITLE,
+              image: leader.THUMBNAIL_PATH,
+              sector: leader.SECTOR,
+              // dateUploaded: new Date().toISOString().split('T')[0]
+            });
+          });
+        }
+      });
 
-        // Convert API response object format to the expected array format
-        const formattedData = Object.keys(leaderList)
-          .map((category) => ({
-            category,
-            commanders: leaderList[category].map((leader) => ({
-              id: leader.id,
-              name: leader.name,
-              title: leader.title,
-              image: leader.image
-                ? `data:image/jpeg;base64,${leader.image}`
-                : null,
-            })),
-          }))
-          .filter((category) => category.commanders.length > 0);
-
-        return formattedData;
-      } else {
-        throw new Error(
-          response.data?.rData?.rMessage || "Failed to fetch leaders data"
-        );
-      }
+      return formattedLeaders;
     },
   });
-  return { data, isLoading, isError,error };
+  return { data, isLoading, isError, error };
 };

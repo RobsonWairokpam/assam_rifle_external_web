@@ -48,7 +48,7 @@ const OrganisationalStructure = () => {
       <div
         // className="bg-[url('../../images/marchingbanner.png')] h-[480px] bg-black bg-cover bg-center bg-no-repeat rounded-lg shadow-md mb-8"
 
-        className="bg-top bg-[url('../../images/organisationStructure.png')] h-[480px] bg-black bg-cover  bg-no-repeat rounded-lg shadow-md mb-8"
+        className="bg-bottom bg-[url('../../images/organisationStructure.png')] h-[480px] bg-black bg-cover  bg-no-repeat rounded-lg shadow-md mb-8"
         // style={{ backgroundImage: "url('../../images/marchingbanner.png')" }}
         aria-label="Assam Rifles marching banner"
       ></div>

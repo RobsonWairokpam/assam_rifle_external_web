@@ -1,9 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryMenuAttachment } from "../useHook/query/useQueryMenuAttachment";
 
 const RTIInformation = () => {
   const { t } = useTranslation();
-
+const { data, isLoading, isError, error } = useQueryMenuAttachment("rti");
   return (
     <div className="py-6 mt-6 ">
       <div className="max-w-7xl mx-auto px-4">
@@ -21,81 +22,65 @@ const RTIInformation = () => {
             {t("rtiInfo")}
           </h1>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* First PDF Block */}
-            <div className="flex flex-col items-center text-center">
-              <a
-                href="/docs/RTI/CENTRAL PUBLIC INFO OFFICERS NEW.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="/images/pdf-thumbnail.png"
-                  alt="PDF Preview"
-                  className="rounded shadow-sm mb-3 max-h-[400px] object-cover"
-                />
-              </a>
-              <h6 className="text-lg font-medium mb-3 text-gray-200">
-                Central Public Information Officers & 1st Appellate Authorities in AR
-              </h6>
-              <div className="flex gap-3">
-                <a
-                  href="/docs/RTI/CENTRAL PUBLIC INFO OFFICERS NEW.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 border border-blue-500 text-blue-500 px-4 py-2 rounded hover:bg-blue-50"
-                >
-                  <i className="bi bi-box-arrow-up-right"></i>
-                  {t("view")}
-                </a>
-                <a
-                  href="/docs/RTI/CENTRAL PUBLIC INFO OFFICERS NEW.pdf"
-                  download
-                  className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-                >
-                  <i className="bi bi-download"></i>
-                  {t("download")}
-                </a>
+          {isLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dark:text-gray-300">
+                  {t("loading")}
+                </p>
               </div>
             </div>
-
-            {/* Second PDF Block */}
-            <div className="flex flex-col items-center text-center">
-              <a
-                href="/docs/RTI/Exception of AR under RTI ACT.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="/images/pdf-thumbnail.png"
-                  alt="PDF Preview"
-                  className="rounded shadow-sm mb-3 max-h-[400px] object-cover"
-                />
-              </a>
-              <h6 className="text-lg font-medium mb-3 text-gray-200">
-                Exception of Assam Rifles under Right To Information ACT 2005
-              </h6>
-              <div className="flex gap-3">
-                <a
-                  href="/docs/RTI/Exception of AR under RTI ACT.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 border border-blue-500 text-blue-500 px-4 py-2 rounded hover:bg-blue-50"
-                >
-                  <i className="bi bi-box-arrow-up-right"></i>
-                  {t("view")}
-                </a>
-                <a
-                  href="/docs/RTI/Exception of AR under RTI ACT.pdf"
-                  download
-                  className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-                >
-                  <i className="bi bi-download"></i>
-                  {t("download")}
-                </a>
+          ) : isError ? (
+            <>{error?.message}</>
+          ) : data && data?.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:px-20">
+              {data?.map((e, i) => (
+                <div className="flex flex-col">
+                  <a
+                    href="/docs/ayushman caf/AB-CAPF-FAQs.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-4"
+                  >
+                    <img
+                      src="/images/pdf-thumbnail.png"
+                      alt="PDF Preview"
+                      className="rounded shadow-sm max-h-[360px] object-cover"
+                    />
+                  </a>
+                  <h6 className="text-lg font-medium mb-3 text-gray-800">
+                    {e?.subject}
+                  </h6>
+                  <div className="flex flex-wrap gap-4  justify-center">
+                    <a
+                      href={e?.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline-primary flex items-center gap-2 border border-blue-500 text-blue-500 px-4 py-2 rounded hover:bg-blue-50"
+                    >
+                      <i className="bi bi-box-arrow-up-right"></i>
+                      {t("view")}
+                    </a>
+                    <a
+                      href={e?.path}
+                      download
+                      className="btn btn-primary flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                    >
+                      <i className="bi bi-download"></i>
+                      {t("download")}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center my-8">
+              <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
+                {t("noDataAvailable")}
               </div>
             </div>
-          </div>
+          )}
 
           {/* Placeholder for additional content */}
           <div className="mt-10"></div>

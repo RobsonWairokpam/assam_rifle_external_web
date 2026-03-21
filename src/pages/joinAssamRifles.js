@@ -1,70 +1,128 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryArRecruitments } from "../useHook/query/useQueryArRecruitment";
+import { useSelector } from "react-redux";
 
 const JoinAssamRifles = () => {
   const { t } = useTranslation();
 
+  const { data, isLoading, isError, error } = useQueryArRecruitments();
+   const savedLanguage = localStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const recruitmentLang = data?.filter((item) => {
+    if ( savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
+
+  const formatDate = (date) => {
+    const options = { year: "numeric", month: "short", day: "numeric" };
+    return new Date(date).toLocaleDateString("en-IN", options);
+  };
+
+  console.log({ DATATA: data });
+
   return (
-    <div className="recruitment-page py-8 min-h-screen">
-      <div className="max-w-5xl mx-auto px-4">
-        {/* Header Image Section */}
-        <div className="mb-6">
-          <div
-            className="bg-[url('/images/features-photos.jpg')] w-full h-64 bg-cover bg-center rounded shadow-sm mx-auto"
-            // style={{ backgroundImage: "url('/images/features-photos.jpg')" }}
-            aria-label={t("joinAssamRifles")}
-          ></div>
-        </div>
+    <div className="w-[95%] md:w-[75%] mx-auto px-6 py-6 min-h-screen ">
+      {/* Header Image */}
+      {/* <div
+        className="bg-[url('/images/pressRelease.jpg')] w-full h-[380px] bg-cover bg-center bg-no-repeat"
+        // style={{ backgroundImage: "url('/images/features-photos.jpg')" }}
+      ></div> */}
 
-        {/* Recruitment Content */}
-        <div className="bg-gray-700 rounded-lg shadow-md p-6">
-          <h1 className="text-3xl font-bold text-center text-yellow-400 mb-6 relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-[3px] after:bg-[#3b5998]">
-            {t("welcomeToRecruitmentRally")}
+      {/* Page Content */}
+      <div className="container mt-5 md:mt-10 mx-auto bg-bgOffWhite py-8 ">
+        <div className="flex justify-center">
+          <h1 className="text-4xl font-bold mb-8 text-gray-800">
+            {t("recruitment")}
           </h1>
-
-          <ul className="space-y-4 list-disc list-inside font-medium text-start">
-            <li>
-              <a
-                href="https://www.assamrifles.gov.in/DOCS/RECRUITMENT/1215%20dt%2004%20Nov%202024.pdf"
-                className="hover:underline text-indigo-400"
-              >
-                {t("downloadCallLetterPST")}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Notification%20431%20dt%2006%20Sep%202024.pdf"
-                className="hover:underline text-indigo-400"
-              >
-                {t("meritoriousSportsPersonsRally")}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20325%20dt%2018%20Jun%202024.pdf"
-                className="hover:underline text-indigo-400"
-              >
-                {t("joiningInstructionsSelectedCandidates")}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.assamrifles.gov.in/DOCS/RECRUITMENT/308%20dt%2007%20Jun%202024.pdf"
-                className="hover:underline text-indigo-400"
-              >
-                {t("finalResultCompassionateGround")}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.assamrifles.gov.in/DOCS/RECRUITMENT/Ltr%20No.%20274%20dt%2020%20May%202024.pdf"
-                className="hover:underline text-indigo-400"
-              >
-                {t("joiningInstructionsConstableRifleman")}
-              </a>
-            </li>
-          </ul>
         </div>
+
+        {/* isLoading Spinner */}
+        {isLoading ? (
+          <div className="w-full text-center my-10">
+            <div className="flex flex-col justify-center items-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+              <p className=" text-[#0b2e1d] dark:text-gray-300">
+                {t("loading")}
+              </p>
+            </div>
+          </div>
+        ) : isError ? (
+          <>{error?.message}</>
+        ) : recruitmentLang && recruitmentLang?.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+            {[...recruitmentLang]
+              ?.sort((a, b) => {
+                const dateA = new Date(a?.DATE ?? 0).getTime();
+                const dateB = new Date(b?.DATE ?? 0).getTime();
+                return dateB - dateA; // latest first
+              })
+              ?.map((item, index) => (
+                <div
+                  className="bg-gray-300 rounded-lg shadow hover:shadow-md transition-all h-full flex flex-col items-center justify-center"
+                  key={item?.CONTENT_ID || Math.random().toString()}
+                >
+                  <div className="p-4 flex flex-col h-full">
+                    {/* <div className="mb-2 text-right text-sm text-gray-700">
+                      {formatDate(item?.DATE)}
+                    </div> */}
+                    <h5 className="text-lg font-semibold text-gray-800 mb-2">
+                      {item?.SUBJECT ? (
+                        <div
+                          key={index}
+                          className=" py-2 cursor-pointer text-start"
+                        >
+                          <h4
+                            onClick={() =>
+                              window.open(
+                                `/ar-recruitment-pdf-viewer/${item?.CONTENT_ID}`,
+                                "_blank"
+                              )
+                            }
+                            className="text-indigo-600 hover:underline cursor-pointer"
+                            target="_self"
+                            rel="noopener noreferrer"
+                          >
+                            {item?.SUBJECT || t("noTitleAvailable")}
+                            <p
+                              className={` text-[#0b2e1d] dark:text-gray-400 text-sm`}
+                            >
+                              {item?.DATE}
+                            </p>
+                          </h4>
+                        </div>
+                      ) : (
+                        <span>{item?.SUBJECT || t("noTitleAvailable")}</span>
+                      )}
+                    </h5>
+                    {/* <div className="text-sm text-gray-700 mt-auto">
+                      {item?.DETAILS ? (
+                        <p>
+                          {item?.DETAILS?.length > 100
+                            ? `${item?.DETAILS.substring(0, 100)}...`
+                            : item?.DETAILS}
+                        </p>
+                      ) : (
+                        <p>{t("noDescriptionAvailable")}</p>
+                      )}
+                    </div> */}
+                  </div>
+                </div>
+              ))}
+          </div>
+        ) : (
+          <div className="text-center my-8">
+            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded shadow">
+              {t("noDataAvailable")}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

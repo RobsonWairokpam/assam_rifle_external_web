@@ -1,105 +1,309 @@
-import React, { use, useRef } from "react";
+import React, { useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { useQueryNews } from "../useHook/query/useQueryNews";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AiOutlineForward, AiOutlineRight } from "react-icons/ai";
+import { useSelector } from "react-redux";
+import {
+  getTextSizeFor2xl,
+  getTextSizeForbase,
+  getTextSizeForsm,
+  getTextSizeForxl,
+} from "../utils/textSize";
+import { useQueryPublication } from "../useHook/query/useQueryPublication";
 
 const NewsContent = () => {
-  const lang = localStorage.getItem("language");
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useQueryNews();
+  const {
+    data: publicationdata,
+    isLoading: publicationIsLoading,
+    error: publicationError,
+    isError: publicationIsError,
+  } = useQueryPublication();
   const marqueeRef = useRef(null);
+  const marqueeRefAcheivement = useRef(null);
+  const textSize = useSelector((state) => state.text.size);
+  const textBase = getTextSizeForbase(textSize);
+  const textxl = getTextSizeForxl(textSize);
+  const text2xl = getTextSizeFor2xl(textSize);
+  const textsm = getTextSizeForsm(textSize);
 
   const navigate = useNavigate();
+  const savedLanguage = localStorage.getItem("language");
+  const currentLanguage = useSelector(
+    (state) => state.language.currentLanguage
+  );
+
+  const newsLang = data?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
+
+  const pressReleaseLang = publicationdata?.filter((item) => {
+    if (savedLanguage === "hi") {
+      return item?.LANGUAGE === "hi";
+    } else {
+      return item?.LANGUAGE === "en";
+    }
+  });
 
   return (
-    <section className="bg-black text-white py-16 px-6 md:px-12 flex flex-col md:flex-row gap-12 border-t border-white/20">
-      {/* News Block */}
-      <div className="flex flex-1 flex-col align-items-center justify-center">
-        <p className="text-yellow-400 uppercase tracking-widest mb-4">
-          {/* <span className="text-yellow-400">―</span> */}
-          {t("news")}
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-          News
-          <br />
-          Update
-        </h1>
-        <span className="text-yellow-400 text-5xl">―</span>
-        <p
-          onClick={() => navigate("/news")}
-          className="text-yellow-400 text-lg font-semibold mt-4 cursor-pointer hover:text-emerald-400 hover:underline "
-        >
-          {t("readMore")}
-          {/* <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1" /> */}
-        </p>
-
-        {/* Static News Items */}
-      </div>
-
-      {/* Mission Statement */}
-      <div className="flex-1 md:px-20">
-        <p className="text-yellow-400 text-2xl uppercase tracking-widest mb-4">
-          {t("latest")}
-        </p>
-        {isLoading ? (
-          <div className="w-full text-center my-10">
-            <div className="flex flex-col justify-center items-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
-              <p className="text-gray-300">{t("loading")}</p>
-            </div>
+    <section className=" dark:bg-gray-800 py-10 px-4 md:px-4 flex flex-col md:flex-row gap-12 border-t border-white/20">
+      <div className="grid grid-cols-12 gap-4">
+        {/* News Section */}
+        <div className=" dark:bg-gray-800 flex-1 col-span-12 md:col-span-12 bg-bgOffWhite lg:col-span-3 border">
+          <div className="flex flex-row items-center justify-between p-2 px-3  bg-blue-900">
+            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+              {t("latest")} {t("news")}
+            </p>
+            {/* <AiOutlineForward className="text-white" /> */}
+            <AiOutlineRight
+              className="text-white cursor-pointer "
+              onClick={() => navigate("/news")}
+            />
           </div>
-        ) : isError ? (
-          <>{error?.message}</>
-        ) : (
-          <div className="mt-6 space-y-6 max-h-[300px] overflow-auto">
-            <marquee
-              ref={marqueeRef}
-              behavior="scroll"
-              direction="up"
-              scrollamount="6"
-              onMouseOver={() =>
-                marqueeRef.current && marqueeRef.current.stop()
-              }
-              onMouseOut={() =>
-                marqueeRef.current && marqueeRef.current.start()
-              }
-              className="leading-none"
-              // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+
+          {isLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dark:text-gray-300">
+                  {t("loading")}
+                </p>
+              </div>
+            </div>
+          ) : isError ? (
+            <div className="w-full text-center text-gray-700 my-10">
+              <div className="flex flex-col justify-center items-center">
+                {error?.message}
+              </div>
+            </div>
+          ) : newsLang && newsLang?.length > 0 ? (
+            <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
+              {newsLang && (
+                <marquee
+                  ref={marqueeRef}
+                  behavior="scroll"
+                  direction="up"
+                  scrollamount="6"
+                  onMouseOver={() =>
+                    marqueeRef.current && marqueeRef.current.stop()
+                  }
+                  onMouseOut={() =>
+                    marqueeRef.current && marqueeRef.current.start()
+                  }
+                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
+                >
+                  {[...newsLang]
+                    ?.sort((a, b) => {
+                      const dateA = new Date(a?.date_uploaded ?? 0).getTime();
+                      const dateB = new Date(b?.date_uploaded ?? 0).getTime();
+                      return dateB - dateA; // latest first
+                    })
+                    ?.slice(0, 10)
+                    ?.map((news, index) => {
+                      // const handleClick = () => {
+                      //   if (news?.NAVIGATE_URL) {
+                      //     window.open(news.navigate_url, "_blank");
+                      //   } else if (news?.attachments?.length > 0) {
+                      //     // Look for first PDF attachment
+                      //     const pdfAttachment = news.attachments.find((att) =>
+                      //       att?.file_data?.startsWith("JVBER")
+                      //     );
+
+                      //     if (pdfAttachment) {
+                      //       const base64 = pdfAttachment.file_data;
+                      //       const byteCharacters = atob(base64);
+                      //       const byteNumbers = Array.from(byteCharacters).map(
+                      //         (char) => char.charCodeAt(0)
+                      //       );
+                      //       const byteArray = new Uint8Array(byteNumbers);
+                      //       const blob = new Blob([byteArray], {
+                      //         type: "application/pdf",
+                      //       });
+                      //       const blobUrl = URL.createObjectURL(blob);
+
+                      //       window.open(blobUrl, "_blank");
+
+                      //       // Optional: revoke blob URL later (after delay or on unmount)
+                      //       // setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                      //     }
+                      //   }
+                      // };
+                      const handleClick = () => {
+                        if (news?.NAVIGATE_URL) {
+                          window.open(news.navigate_url, "_blank");
+                        } else {
+                          window.open(
+                            `/news-pdf-viewer/${news?.CONTENT_ID}`,
+                            "_blank"
+                          );
+                        }
+                      };
+
+                      return (
+                        <div
+                          key={index}
+                          className="border-b border-gray-800 py-2 cursor-pointer text-start hover:underline"
+                          onClick={handleClick}
+                        >
+                          <h3
+                            className={` font-semibold text-[#0b2e1d] dark:text-white ${textBase}`}
+                          >
+                            {news?.SUBJECT !== "NA"
+                              ? news?.SUBJECT
+                              : "No Title"}
+                          </h3>
+                          <p
+                            className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                          >
+                            {news?.DATE_UPLOADED}
+                          </p>
+                          <p
+                            className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                          >
+                            {news?.DETAILS}
+                          </p>
+                        </div>
+                      );
+                    })}
+                </marquee>
+              )}
+            </div>
+          ) : (
+            <div className="w-full h-[300px] flex items-center justify-center text-gray-600 text-lg">
+              {t("noDataAvailable")}
+            </div>
+          )}
+        </div>
+        {/* History Section */}
+        <div className="col-span-12 md:col-span-12 lg:col-span-6 bg-bgOffWhite">
+          <div className="flex flex-1 flex-col align-items-center  max-h-[450px] overflow-auto text-justify p-4">
+            <h6
+              className={`text-[#0b2e1d]   font-bold leading-tight  ${text2xl} `}
             >
-              {" "}
-              {data?.rData?.newsList?.map((news, index) => {
-                return (
-                  // <div className="space-y-4 px-4 pt-1 pb-2">
-                    <div
-                      key={index}
-                      className="h-full border-b  border-gray-700 pb-4 cursor-pointer text-start hover:underline "
-                      onClick={() => {
-                        window.open(news?.navigate_url, "_blank");
-                      }}
-                    >
-                      <h3 className="text-xl font-semibold text-white">
-                        {news?.details !== "NA" ? news?.details : "No Title"}
-                      </h3>
-                      <p className="text-sm text-gray-400">
-                        {news?.date_uploaded}
-                      </p>
-                      <p className="text-gray-300 mt-2">{news?.subject}</p>
-                    </div>
-                  // </div>
-                );
-              })}
-            </marquee>
+              {t("historyTitle")}
+              {/* <span className="text-yellow-400">―</span> */}
+            </h6>
+            <br />
+            <p
+              className={` tracking-widest text-[#0b2e1d] dark:text-gray-400 ${textBase} `}
+            >
+              {/* <span className="text-yellow-400">―</span> */}
+              {t("historyParagraph1")} &nbsp;
+              <span
+                className={`text-blue-400 hover:underline cursor-pointer ${textBase}`}
+                onClick={() => navigate("/history")}
+              >
+                {t("readMore")}...
+              </span>
+            </p>
 
-            {/* {staticNews.slice(0, 3).map((news, index) => (
-            <div key={index} className="border-b border-gray-700 pb-4">
-              <h3 className="text-xl font-semibold text-white">{news.title}</h3>
-              <p className="text-sm text-gray-400">{news.date}</p>
-              <p className="text-gray-300 mt-2">{news.summary}</p>
-            </div>
-          ))} */}
+            {/* Static News Items */}
+          </div>{" "}
+        </div>
+        {/* Latest News Section */}
+        <div className=" dark:bg-gray-800 flex-1 col-span-12 md:col-span-12 bg-bgOffWhite lg:col-span-3 border">
+          <div className="flex flex-row items-center justify-between p-2 px-3 bg-blue-900">
+            <p className="text-gray-200 font-semibold text-xl  tracking-widest">
+              {t("opAcheivement")}
+            </p>
+            <AiOutlineRight
+              className="text-white cursor-pointer "
+              onClick={() => navigate("/latest-publications")}
+            />
           </div>
-        )}
+
+          {publicationIsLoading ? (
+            <div className="w-full text-center my-10">
+              <div className="flex flex-col justify-center items-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-3"></div>
+                <p className=" text-[#0b2e1d] dark:text-gray-300">
+                  {t("loading")}
+                </p>
+              </div>
+            </div>
+          ) : publicationIsError ? (
+            <div className="w-full text-center text-gray-700 my-10">
+              <div className="flex flex-col justify-center items-center">
+                {publicationError?.message}
+              </div>
+            </div>
+          ) : pressReleaseLang && pressReleaseLang?.length > 0 ? (
+            <div className="mt-6 px-3 space-y-6 h-[300px] overflow-auto scrollbar-hide">
+              {pressReleaseLang && (
+                <marquee
+                  ref={marqueeRefAcheivement}
+                  behavior="scroll"
+                  direction="up"
+                  scrollamount="6"
+                  onMouseOver={() =>
+                    marqueeRefAcheivement.current &&
+                    marqueeRefAcheivement.current.stop()
+                  }
+                  onMouseOut={() =>
+                    marqueeRefAcheivement.current &&
+                    marqueeRefAcheivement.current.start()
+                  }
+                  className="leading-none h-[300px] overflow-auto scrollbar-hide"
+                  // className="flex  items-center text-yellow-400 text-sm font-bold h-[50px] whitespace-nowrap w-full sm:text-base md:text-lg"
+                >
+                  {[...pressReleaseLang]
+                    ?.sort((a, b) => {
+                      const dateA = new Date(a?.DATE_UPLOADED ?? 0).getTime();
+                      const dateB = new Date(b?.DATE_UPLOADED ?? 0).getTime();
+                      return dateB - dateA; // latest first
+                    })
+                    ?.slice(0, 10)
+                    .map((publication, index) => (
+                      <div
+                        key={index}
+                        className={`border-b border-gray-800 py-2 cursor-pointer text-start hover:underline
+                    `}
+                        onClick={() =>
+                          window.open(
+                            `/press-release-deatials/${publication?.CONTENT_ID}`,
+                            "_blank"
+                          )
+                        }
+                        // onClick={() => {
+                        //   if (publication?.navigate_url) {
+                        //     window.open(publication.navigate_url, "_blank");
+                        //   }
+                        // }}
+                      >
+                        <h3
+                          className={` font-semibold text-[#0b2e1d] dark:text-white ${textBase}`}
+                        >
+                          {publication?.SUBJECT || t("noTitleAvailable")}
+                        </h3>
+                        <p
+                          className={` text-[#0b2e1d] dark:text-gray-400 ${textsm}`}
+                        >
+                          {publication?.DATE_UPLOADED || t("noDataAvailable")}
+                        </p>
+                        {/* <p
+                      className={`dark:text-gray-300 text-[#0b2e1d] mt-2 ${textBase}`}
+                    >
+                      {publication?.DETAILS || t("noDetailsAvailable")}
+                    </p> */}
+                      </div>
+                    ))}
+                </marquee>
+              )}
+            </div>
+          ) : (
+            <div className="w-full h-[300px] flex items-center justify-center text-gray-600 text-lg">
+              {t("noDataAvailable")}
+            </div>
+          )}
+          {/* )} */}
+        </div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./component/header";
 import Footer from "./component/footer";
 import Dashboard from "./component/dashboard";
-import { Provider } from "react-redux";
+import { Provider, useSelector } from "react-redux";
 import { store } from "./redux/store";
 import "../src/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -52,6 +52,19 @@ import SpecialUnits from "./pages/specialUnits";
 import MartyrGallery from "./pages/martyrGallery";
 import OperationAchievement from "./pages/operationAchievement";
 import CyberSecurity from "./pages/nationalCyberSecurity";
+import ARRecruitmentsPDFViewer from "./pages/arRecruitmentPdfViewer";
+import JankariPDFViewer from "./pages/jankariPdfViewer";
+import ArRegulationPdfViewer from "./pages/ARRegulationViewer";
+import PressReleaseDetails from "./pages/pressReleaseDetails";
+import HarGharTiranga from "./pages/hargartiranga";
+import WebsitePolicy from "./pages/websitePolicy";
+import NewsPDFViewer from "./pages/newsPdfViewer";
+import DisableInspect from "./component/DisableInspect";
+import ShiroiPDFViewer from "./pages/siroiPdfViewer";
+import ARInSportPDFViewer from "./pages/arInSportPdfViewer";
+import OurHerosPDFViewer from "./pages/ourHerosPdfViewer";
+import UserManualPDFViewer from "./pages/userManualPdfViewer";
+import HospitalPDFViewer from "./pages/hospitalPdfViewer";
 
 // const ProtectedRoute = ({ element }) => {
 //   const isVerified = localStorage.getItem("captchaVerified") === "true";
@@ -216,6 +229,14 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/news-pdf-viewer/:id"
+        element={
+          <div className="app">
+            <NewsPDFViewer />
+          </div>
+        }
+      />
+      <Route
         path="/latest-publications"
         element={
           // <ProtectedRoute
@@ -238,6 +259,20 @@ function AppRoutes() {
             <Header />
             <ARNews />
             <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/ar-recruitment-pdf-viewer/:id"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            {/* <Header /> */}
+            <ARRecruitmentsPDFViewer />
+            {/* <Footer /> */}
           </div>
           //   }
           // />
@@ -299,7 +334,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/role-ar"
         element={
@@ -313,7 +348,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/act-rule"
         element={
@@ -327,7 +362,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/officer-key-post"
         element={
@@ -341,7 +376,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/special-units"
         element={
@@ -355,7 +390,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/martyr-gallery"
         element={
@@ -369,7 +404,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/operation-achievement"
         element={
@@ -384,7 +419,7 @@ function AppRoutes() {
           // />
         }
       />
-        <Route
+      <Route
         path="/cyber-security"
         element={
           // <ProtectedRoute
@@ -393,6 +428,82 @@ function AppRoutes() {
             <Header />
             <CyberSecurity />
             <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/jankariPdfViewer"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            {/* <Header /> */}
+            <JankariPDFViewer />
+            {/* <Footer /> */}
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/ar_regulation"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            <ArRegulationPdfViewer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/siroi-pdf-viewer"
+        element={
+          <div className="app">
+            <ShiroiPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/ar-in-sport-pdf-viewer"
+        element={
+          <div className="app">
+            <ARInSportPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/hero-pdf-viewer"
+        element={
+          <div className="app">
+            <OurHerosPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/hospital-pdf-viewer"
+        element={
+          <div className="app">
+            <HospitalPDFViewer />
+          </div>
+        }
+      /><Route
+        path="/user-manual-pdf-viewer"
+        element={
+          <div className="app">
+            <UserManualPDFViewer />
+          </div>
+        }
+      />
+      <Route
+        path="/press-release-deatials/:id"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            {/* <Header /> */}
+            <PressReleaseDetails />
+            {/* <Footer /> */}
           </div>
           //   }
           // />
@@ -411,7 +522,35 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
+      <Route
+        path="/har-gar-tiranga"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            <Header />
+            <HarGharTiranga />
+            <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
+      <Route
+        path="/website-policy"
+        element={
+          // <ProtectedRoute
+          //   element={
+          <div className="app">
+            <Header />
+            <WebsitePolicy />
+            <Footer />
+          </div>
+          //   }
+          // />
+        }
+      />
       <Route
         path="/ig-east"
         element={
@@ -425,7 +564,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/ig-north"
         element={
@@ -439,7 +578,7 @@ function AppRoutes() {
           //   }
           // />
         }
-      />{" "}
+      />
       <Route
         path="/ig-south"
         element={
@@ -683,12 +822,28 @@ function AppRoutes() {
     </Routes>
   );
 }
+
+const ThemeHandler = () => {
+  const darkMode = useSelector((state) => state.theme.darkMode);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
+  return null;
+};
 const App = () => {
   const queryClient = new QueryClient();
   return (
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
         <BrowserRouter>
+          <ThemeHandler />
+          <DisableInspect />
           <VisitorTracker />
           <AppRoutes />
         </BrowserRouter>

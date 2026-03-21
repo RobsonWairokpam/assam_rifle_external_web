@@ -20,7 +20,7 @@ const SiteMap = () => {
         </h1>
 
         {/* Section: A. Home */}
-        <div className="mb-8">
+        {/* <div className="mb-8">
           <h2 className="text-2xl font-semibold text-gray-200 mb-2">
             A. {t("home")}
           </h2>
@@ -31,102 +31,103 @@ const SiteMap = () => {
               </Link>
             </p>
           </ul>
-        </div>
+        </div> */}
 
         {/* Section: B. Topics */}
         <div>
-          <h2 className="text-2xl font-semibold text-gray-200 mb-4">
+          {/* <h2 className="text-2xl font-semibold text-gray-200 mb-4">
             B. {t("topics")}
-          </h2>
+          </h2> */}
 
           <div className="space-y-8">
             {/* Subsection */}
             {[
               {
-                title: t("aboutAR"),
+                title: t("About Us"),
                 links: [
+                  { path: "/director-generals", label: "Director Generals" },
+                  { path: "/commanders", label: "Leaders" },
                   {
-                    path: "/organisational-structure",
-                    label: t("organisationalStructure"),
+                    path: "/hero-pdf-viewer",
+                    label: "Martyr's Gallery",
+                    external: true,
                   },
-                  { path: "/History", label: t("history") },
-                  { path: "/director-generals", label: t("directorGenerals") },
                 ],
               },
               {
                 title: t("organizations"),
                 links: [
-                  { path: "/argis", label: t("argis") },
-                  { path: "/aresa", label: t("aresa") },
-                  { path: "/arwwa", label: t("arwwa") },
-                  { path: "/warb", label: t("warb") },
+                  {
+                    path: "/organisational-structure",
+                    label: "Organisational Structure",
+                  },
                 ],
               },
-              {
-                title: t("procurement"),
-                links: [
-                  {
-                    path: "/info-for-prospective-bidders",
-                    label: t("infoForBidders"),
-                  },
-                  {
-                    path: "/grievance-redressal",
-                    label: t("grievanceRedressal"),
-                  },
-                  {
-                    external: "http://eprocure.gov.in/cppp/",
-                    label: t("onlineSubmission"),
-                  },
-                  { external: "https://elekha.nic.in/", label: t("elekha") },
-                  { path: "/contact", label: t("contact") },
-                  { path: "/faqs", label: t("faqs.title") },
-                ],
-              },
+
               {
                 title: t("publications"),
                 links: [
-                  { path: "/ar-policies-and-acts", label: t("arPolicies") },
+                  {
+                    path: "/jankariPdfViewer",
+                    label: "Jankari",
+                    external: true,
+                  },
+                  {
+                    path: "/siroi-pdf-viewer",
+                    label: "siroi",
+                    external: true,
+                  },
+                  {
+                    path: "/ar_regulation",
+                    label: "ARRegulation",
+                    external: true,
+                  },
+                ],
+              },
+
+              {
+                title: t("Veteran Cell"),
+                links: [
+                  {
+                    path: "/hospital-pdf-viewer",
+                    label: "List of Emplaned Hospitals",
+                    external: true,
+                  },
+                  {
+                    path: "/user-manual-pdf-viewer",
+                    label: "Re-inbursement user manual",
+                    external: true,
+                  },
+                  { path: "/faqs-ayushman", label: "FAQS" },
+                  {
+                    label: "aresa",
+                    path: "/aresa",
+                  },
                 ],
               },
               {
                 title: t("rti"),
                 links: [{ path: "/rti-information", label: t("rtiInfo") }],
               },
-              {
-                title: t("arSparsh"),
-                links: [
-                  {
-                    external: "/docs/apk/AR%20Sparsh%20google%20play.pdf",
-                    label: t("newLink"),
-                  },
-                ],
-              },
-              {
-                title: t("ayushmanCAPF"),
-                links: [
-                  { path: "#", label: t("empanelledHosp") },
-                  { path: "#", label: t("reimbursementManual") },
-                ],
-              },
-              {
-                title: t("arwes"),
-                links: [
-                  {
-                    external:
-                      "https://assamrifles.gov.in/english/arwesenglish/",
-                    label: t("arwes"),
-                  },
-                ],
-              },
-              {
-                title: t("karmyogiBharat"),
-                links: [
-                  {
-                    external: "https://igotkarmyogi.gov.in/#/",
-                    label: t("karmyogiBharat"),
-                  },
-                ],
-              },
+              // {
+              //   title: t("arwes"),
+              //   links: [
+              //     {
+              //       external:
+              //         "https://assamrifles.gov.in/english/arwesenglish/",
+              //       label: t("arwes"),
+              //     },
+              //   ],
+              // },
+              // {
+              //   title: t("karmyogiBharat"),
+              //   links: [
+              //     {
+              //       external: "https://igotkarmyogi.gov.in/#/",
+              //       label: t("karmyogiBharat"),
+              //     },
+              //   ],
+              // },
             ].map((section, i) => (
               <div key={i}>
                 <h3 className="text-lg font-medium text-gray-200 mb-2">

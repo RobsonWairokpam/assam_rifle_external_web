@@ -6,53 +6,19 @@ export const useQueryHarGharTiranga = () => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["HarGharTiranga"],
     queryFn: async () => {
-        // const res = await api.get("/HarGharTiranga");
-        // return res.data;
       const response = await api.post(`/HarGharTiranga`, {
         eventID: "1002",
         addInfo: {},
       });
+
       console.log({ "res...Harghar": response.data });
-      //   return response.data;
-      if (
-        response.data?.rStatus === 0 &&
-        Array.isArray(response.data?.rData?.dataList)
-      ) {
-        const mediaItems = response?.data?.rData?.dataList?.map(
-          (item, index) => {
-            // Determine if this is likely a video
-            const isVideo = detectMediaType(item);
 
-            console.log("checjcjc", isVideo);
-
-            return {
-              id: item.id,
-              title: item.title || `HarGharTiranga ${index + 1}`,
-              // Create data URL - explicitly set media type based on our detection
-              src: `data:${isVideo ? "video/mp4" : "image/jpeg"};base64,${
-                item?.file_data
-              }`,
-              // For videos, we'll either use a thumbnail if available or the same data
-              thumbnail: `data:image/jpeg;base64,${item?.file_data}`,
-              isVideo: isVideo,
-              rawData: item.file_data,
-              // Store original title to help with detection
-              originalTitle: item.title || "",
-            };
-          }
-        );
-
-        console.log("Processed media items:", mediaItems);
-
-        return mediaItems;
-      } else {
-        throw new Error(
-          response.data?.rData?.rMessage ||
-            "Failed to fetch HarGharTiranga data"
-        );
-      }
+      // Safely return with fallback
+      return response?.data?.rData?.rData ?? [];
+      // or return {} if you expect an object instead of an array
     },
   });
+
   return { data, isLoading, isError, error };
 };
 const detectMediaType = (item) => {

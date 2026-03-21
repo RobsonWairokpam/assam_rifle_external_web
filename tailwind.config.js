@@ -1,12 +1,18 @@
+import scrollbarHide from "tailwind-scrollbar-hide";
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary: "#FF0000",
-        secondary: "#00FF00",
-        tertiary: "#0000FF",
+        primaryGreen: "#07641C", // Primary - dark green (main brand color)
+        accentEmerald: "#34D399", // Accent - bright green highlight
+        secondaryYellow: "#FACC15", // Secondary - golden yellow for emphasis
+        supportTeal: "#0E7490", // Tertiary - teal/blue for balance
+        bgOffWhite: "#FAFAF9", // Background - light neutral
+        textLightGray: "#F3F4F6", // Text - light gray for contrast on dark bg
+        alertRed: "#EF4444", // Alerts/Errors - red for warnings
       },
       keyframes: {
         slideInZoom: {
@@ -61,5 +67,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [scrollbarHide],
 };

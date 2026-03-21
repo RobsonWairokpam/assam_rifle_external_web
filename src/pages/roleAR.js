@@ -5,7 +5,7 @@ const RoleOfAR = () => {
     name: "Coming Soon",
     title: "AVSM, SM",
     tenure: "1 August 2024 - Incumbent",
-    image: "/images/specialAr.webp",
+    image: "/images/arRole.png",
     message:
       "We're working hard to bring you something amazing. Stay tuned!",
   };
